@@ -15,6 +15,7 @@ from pydantic import BaseModel
 
 from research.clients.llm import LLMClient
 from research.errors import LLMError
+from research.i18n import answer_language
 from research.prompts import load_prompt
 from research.schemas import Claim, ClaimBasis, ClaimType, Source
 from research.text import isolate_page, numbers_supported, quote_context
@@ -41,7 +42,8 @@ class ContextDraft(BaseModel):
 
 
 def check_context(
-    claims: list[Claim], sources: list[Source], llm: LLMClient, model: str
+    claims: list[Claim], sources: list[Source], llm: LLMClient, model: str,
+    language: str | None = None,
 ) -> tuple[list[Claim], list[Claim]]:
     """Split claims into accepted ones and those taken out of context.
 
@@ -64,7 +66,7 @@ def check_context(
         try:
             return llm.ask(
                 step="context", model=model, system=system,
-                prompt=_build_prompt(source, group, contexts), output_type=ContextDraft,
+                prompt=_build_prompt(source, group, contexts, language), output_type=ContextDraft,
             ).verdicts
         except LLMError as error:
             logger.warning("Контекст цитат источника %s не проверен: %s", source.id, error)
@@ -126,10 +128,12 @@ def _choose_type(claim: Claim, verdict: ContextVerdict) -> ClaimType:
 
 
 def _build_prompt(
-    source: Source, claims: list[Claim], contexts: dict[str, tuple[str, str]]
+    source: Source, claims: list[Claim], contexts: dict[str, tuple[str, str]],
+    language: str | None = None,
 ) -> str:
     text = "\n\n".join(describe_claim(claim, contexts[claim.id]) for claim in claims)
-    return isolate_page(describe_source(source), text)
+    page = isolate_page(describe_source(source), text)
+    return f"{page}\n\nПоле comment: {answer_language(language)}" if language else page
 
 
 def describe_source(source: Source) -> str:

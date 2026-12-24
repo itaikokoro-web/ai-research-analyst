@@ -11,6 +11,7 @@ from datetime import datetime, timezone
 from pydantic import BaseModel
 
 from research.clients.llm import LLMClient
+from research.i18n import answer_language
 from research.prompts import load_prompt
 from research.schemas import (
     Claim,
@@ -170,6 +171,7 @@ def _build_prompt(
         f"Тема: {plan.research_topic}\nГеография: {plan.scope.geography}\n"
         f"Период: {plan.scope.time_period}\n\nВопросы:\n{questions}\n\n"
         f"{isolate_page('Карта доказательств', f'{card}\n\nПробелы:\n{gaps}')}"
+        + (f"\n\n{answer_language(plan.language)}" if plan.language else "")
     )
 
 

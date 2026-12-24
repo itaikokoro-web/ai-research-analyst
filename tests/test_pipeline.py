@@ -43,6 +43,7 @@ def test_steps_run_in_order_and_only_verified_claims_are_analysed(monkeypatch):
 
     llm = SimpleNamespace(total_cost_usd=0.0)
     plan = SimpleNamespace(
+        language=None,
         search_queries=[], research_questions=[SimpleNamespace(id="Q9", direction="Риски")]
     )
     found = SimpleNamespace(results=["страница"], warnings=["мало страниц"])

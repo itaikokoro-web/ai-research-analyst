@@ -4,6 +4,8 @@
 
 **Ask a question and get a research report where every conclusion can be traced to a verbatim quote on a real page.**
 
+**[Project page](https://itaikokoro-web.github.io/ai-research-analyst/)** · [Case study](PORTFOLIO_CASE_STUDY.md) · [Sample report](examples/report.pdf)
+
 ![Research report with quotes in the margin](docs/images/en/report.jpg)
 
 Ask a chatbot for a market overview and you get a smooth answer. What you do not get is an easy way to tell which numbers are real. AI Research Analyst keeps the whole chain visible:
@@ -13,7 +15,7 @@ conclusion → claim → verbatim quote → source
 ```
 
 - **Links come from code, not from the model.** The model refers to sources by number and cannot invent an address.
-- **Every quote is matched against the page.** If the quote is not there, the claim is dropped.
+- **Every quote is matched against the page** and shown with a link to its site. If the quote is not there, the claim is dropped.
 - **Disagreement is shown, not smoothed over.** Each report has a section on contradictions.
 - **“Not enough data” is an acceptable answer.** The app says so instead of filling the gap.
 
@@ -27,7 +29,7 @@ conclusion → claim → verbatim quote → source
 
 The first two show a real run made with version 1.0. The contradictions tab shows the sample report, whose data is made up. You can open that sample as [Markdown](examples/report.md) or [PDF](examples/report.pdf).
 
-The interface and the report layout come in English and Ukrainian, with a switch in the header. Conclusions are written in the language of your question.
+The interface and the report layout come in English and Ukrainian, with a switch in the header. The answer follows the language of the site, whatever language you ask in.
 
 ## How it works
 
@@ -133,6 +135,7 @@ Stop the app with `Ctrl+C`. Reports are saved in `data/reports/`, research data 
 - The conclusion check is strict and sometimes removes a correct statement.
 - On topics with weak sources, almost everything is rated “low”.
 - Nobody has tested how the app handles an invented subject or a question built on a false premise.
+- Answering in the language of the site is covered by tests but has not been tried in a full run with real models yet.
 - Region and period guide the search but do not filter out pages.
 - An interrupted run cannot be resumed, and the plan cannot be edited before the search.
 - One run at a time, one user, one computer. There is no login.

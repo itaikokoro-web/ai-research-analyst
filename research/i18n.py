@@ -2,7 +2,7 @@
 
 The program composes its own text in Russian and translates it only when it is shown. This keeps
 the requests to the models unchanged, and reports saved earlier open in any language.
-What the models write (conclusions, plan) stays in the language of the research topic.
+The models write conclusions and plans in the language of the site when a run starts.
 """
 
 import json
@@ -14,6 +14,8 @@ from pathlib import Path
 
 LANGUAGES = {"en": "English", "uk": "Українська"}
 SOURCE = "ru"
+# How the requests to the models name the language of the answer.
+_IN_REQUESTS = {"en": "английском", "uk": "украинском", "ru": "русском"}
 _MONTHS = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
 
 # What a placeholder of a stored sentence may contain.
@@ -28,6 +30,17 @@ def default_language() -> str:
     """Language of files and terminal output. APP_LANGUAGE: en, uk or ru."""
     language = os.environ.get("APP_LANGUAGE", "").strip().lower()
     return language if language in (*LANGUAGES, SOURCE) else "en"
+
+
+def answer_language(language: str | None) -> str:
+    """Tell the model which language to write in, whatever the topic's language is.
+
+    Without a language the answer follows the topic: that is how the evaluation was run.
+    """
+    if language is None:
+        return ""
+    return (f"Пиши свой текст на {_IN_REQUESTS[language]} языке, даже если тема, вопросы или "
+            "источники на другом. Дословные цитаты, названия организаций и имена не переводи.")
 
 
 @cache

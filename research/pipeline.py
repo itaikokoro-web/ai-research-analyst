@@ -40,7 +40,7 @@ def prepare_plan(options: ResearchOptions, settings: Settings, llm: LLMClient) -
     logger.info("Планирование исследования")
     return create_plan(
         options.topic, llm, settings.analysis_model,
-        DEPTHS[options.depth], options.geography, options.period,
+        DEPTHS[options.depth], options.geography, options.period, options.language,
     )
 
 
@@ -79,7 +79,9 @@ def collect_evidence(
     extracted, sources = extract_claims(sources, plan, llm, settings.extraction_model)
     claims = verify_quotes(extracted, sources)
     logger.info("Утверждений с подтверждённой цитатой: %d из %d", len(claims), len(extracted))
-    claims, misleading = check_context(claims, sources, llm, settings.extraction_model)
+    claims, misleading = check_context(
+        claims, sources, llm, settings.extraction_model, plan.language
+    )
 
     verified_ids = {claim.id for claim in [*claims, *misleading]}
     rejected = [claim for claim in extracted if claim.id not in verified_ids]

@@ -152,29 +152,29 @@
 
 ### E1. У 2026 році 32% підприємств ЄС із 10 і більше працівниками використовували принаймні одного AI-агента.
 
-> **За:** «In 2026, 32% of EU enterprises with 10 or more employees used at least one AI agent.» [\[1\]](https://statistics.example/report)
+> **За:** «In 2026, 32% of EU enterprises with 10 or more employees used at least one AI agent.» [statistics.example](https://statistics.example/report)
 
-> **За:** «Our survey of 1,200 EU enterprises shows that 32% used AI agents in 2026.» [\[2\]](https://university.example/report)
+> **За:** «Our survey of 1,200 EU enterprises shows that 32% used AI agents in 2026.» [university.example](https://university.example/report)
 
-> **За:** «The statistics office says 32% of EU enterprises now use AI agents.» [\[7\]](https://news.example/report)
+> **За:** «The statistics office says 32% of EU enterprises now use AI agents.» [news.example](https://news.example/report)
 
-> **Проти:** «Only 15% of EU companies used AI agents in 2026, according to our client interviews.» [\[3\]](https://consulting.example/report)
+> **Проти:** «Only 15% of EU companies used AI agents in 2026, according to our client interviews.» [consulting.example](https://consulting.example/report)
 
 Оцінка: доказовість — низька. За зібраними даними не можна встановити, яка сторона має рацію.
 
 ### E6. До 2030 року AI-агентів використовуватимуть 60% підприємств ЄС.
 
-> **За:** «We expect 60% of EU enterprises to use AI agents by 2030.» [\[4\]](https://institute.example/report)
+> **За:** «We expect 60% of EU enterprises to use AI agents by 2030.» [institute.example](https://institute.example/report)
 
-> **Проти:** «Our base case is that about 40% of EU enterprises will use AI agents by 2030.» [\[3\]](https://consulting.example/report)
+> **Проти:** «Our base case is that about 40% of EU enterprises will use AI agents by 2030.» [consulting.example](https://consulting.example/report)
 
 Оцінка: доказовість — низька. За зібраними даними не можна встановити, яка сторона має рацію.
 
 ### H3. До 2030 року AI-агентів використовуватиме більшість підприємств ЄС
 
-> **За:** «We expect 60% of EU enterprises to use AI agents by 2030.» [\[4\]](https://institute.example/report)
+> **За:** «We expect 60% of EU enterprises to use AI agents by 2030.» [institute.example](https://institute.example/report)
 
-> **Проти:** «Our base case is that about 40% of EU enterprises will use AI agents by 2030.» [\[3\]](https://consulting.example/report)
+> **Проти:** «Our base case is that about 40% of EU enterprises will use AI agents by 2030.» [consulting.example](https://consulting.example/report)
 
 Оцінка: доказовість — низька. За зібраними даними не можна встановити, яка сторона має рацію.
 
@@ -208,9 +208,9 @@
 
 ### Обмеження, які називають самі автори
 
-> «Enterprises with fewer than 10 employees are not covered.» [\[1\]](https://statistics.example/report)
+> «Enterprises with fewer than 10 employees are not covered.» [statistics.example](https://statistics.example/report)
 
-> «Processing times were self-reported and were not measured independently.» [\[2\]](https://university.example/report)
+> «Processing times were self-reported and were not measured independently.» [university.example](https://university.example/report)
 
 ### Можливі викривлення, відзначені під час планування
 

@@ -1,5 +1,6 @@
 """Reading saved reports and going on to repeat a run."""
 
+import re
 import tempfile
 from pathlib import Path
 
@@ -52,6 +53,21 @@ def find_specimen(report_id: str) -> dict | None:
             return {"claims": len(report.claims), "text": statement.text, "quote": quote,
                     "urls": {source_number(s.id): s.url for s in report.sources}}
     return None
+
+
+@st.cache_data(max_entries=500, show_spinner=False)
+def report_language(report_id: str) -> str | None:
+    """Language of the conclusions. Older reports do not name it, so look at the letters."""
+    try:
+        report = storage.load_report(report_id)
+    except InputError:
+        return None
+    if report.plan.language:
+        return report.plan.language
+    text = " ".join(item.text for item in [*report.summary, *report.key_findings]).lower()
+    if not re.search("[а-яіїєґ]", text):
+        return "en"
+    return "uk" if len(re.findall("[іїєґ]", text)) > len(re.findall("[ыэъё]", text)) else "ru"
 
 
 def export_file(report_id: str, extension: str, language: str) -> bytes:

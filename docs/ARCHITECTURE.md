@@ -98,7 +98,9 @@ Streamlit reruns the page on every action, while research takes minutes. So `job
 
 ### Languages
 
-The program composes its own text in Russian and translates it when it is shown (`research/i18n.py`). This has two advantages: requests to the models stay exactly as they were evaluated, and reports saved earlier open in any language. Conclusions and plans are written by the models in the language of the topic and are never translated. `tests/test_i18n.py` checks that no source-language text is left on the pages or in the files.
+The program composes its own text in Russian and translates it when it is shown (`research/i18n.py`). This has two advantages: the instructions stay as they were evaluated, and the interface of older reports opens in any language.
+
+The models write plans and conclusions in the language chosen on the site when the run starts, whatever language the question is in. One line added to each request (`answer_language`) does this. The evaluation was run without that line. A finished report keeps the language it was written in; only its layout is translated. Next to every quote stands a link to its page. `tests/test_i18n.py` checks that no source-language text is left on the pages or in the files.
 
 ## Research plan
 

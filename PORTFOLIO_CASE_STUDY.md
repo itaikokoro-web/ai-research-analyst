@@ -1,4 +1,4 @@
-**English** · [Українська](PORTFOLIO_CASE_STUDY.uk.md)
+**English** · [Українська](PORTFOLIO_CASE_STUDY.uk.md) · [Project page](https://itaikokoro-web.github.io/ai-research-analyst/)
 
 # Case study: AI Research Analyst
 
@@ -54,7 +54,9 @@ The code, tests and documentation were written by the AI assistant Claude Code t
 - An evidence map: what supports a claim, what contradicts it and how strong the evidence is
 - A separate section on contradictions
 - Live progress with a stop button, research history, export to PDF and Markdown
-- Interface in English and Ukrainian, light and dark themes
+- A link to the site next to every quote
+- Interface in English and Ukrainian; the answer follows the language of the site, whatever language the question is in
+- Light and dark themes
 
 ![Evidence map](docs/images/en/evidence.jpg)
 

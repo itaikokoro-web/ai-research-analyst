@@ -11,6 +11,7 @@ from research.export.document import (
     Reference,
     Statement,
     Table,
+    site_name,
     statement_notes,
 )
 from research.i18n import Texts
@@ -47,7 +48,7 @@ def _render(block, urls: dict[int, str], t: Texts) -> str:
             return f"- {text}<br>\n  <sub>{_escape(statement_notes(block, t.language))}</sub>"
         case Quote():
             label = f"**{t(block.label)}:** " if block.label else ""
-            return f"> {label}{t.quote(_escape(block.text))} {_citation(block.source, urls)}"
+            return f"> {label}{t.quote(_escape(block.text))} {_site(block.source, urls)}"
         case Table():
             lines = [block.header, ["---"] * len(block.header), *block.rows]
             return "\n".join(
@@ -62,6 +63,10 @@ def _render(block, urls: dict[int, str], t: Texts) -> str:
 
 def _citation(number: int, urls: dict[int, str]) -> str:
     return f"[\\[{number}\\]]({_url(urls[number])})"
+
+
+def _site(number: int, urls: dict[int, str]) -> str:
+    return f"[{_escape(site_name(urls[number]))}]({_url(urls[number])})"
 
 
 def _url(url: str) -> str:

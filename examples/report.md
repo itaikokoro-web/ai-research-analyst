@@ -152,29 +152,29 @@ Study the topic “AI agents in EU enterprises: adoption, results and obstacles�
 
 ### E1. In 2026, 32% of EU enterprises with 10 or more employees used at least one AI agent.
 
-> **For:** “In 2026, 32% of EU enterprises with 10 or more employees used at least one AI agent.” [\[1\]](https://statistics.example/report)
+> **For:** “In 2026, 32% of EU enterprises with 10 or more employees used at least one AI agent.” [statistics.example](https://statistics.example/report)
 
-> **For:** “Our survey of 1,200 EU enterprises shows that 32% used AI agents in 2026.” [\[2\]](https://university.example/report)
+> **For:** “Our survey of 1,200 EU enterprises shows that 32% used AI agents in 2026.” [university.example](https://university.example/report)
 
-> **For:** “The statistics office says 32% of EU enterprises now use AI agents.” [\[7\]](https://news.example/report)
+> **For:** “The statistics office says 32% of EU enterprises now use AI agents.” [news.example](https://news.example/report)
 
-> **Against:** “Only 15% of EU companies used AI agents in 2026, according to our client interviews.” [\[3\]](https://consulting.example/report)
+> **Against:** “Only 15% of EU companies used AI agents in 2026, according to our client interviews.” [consulting.example](https://consulting.example/report)
 
 Assessment: evidence strength is low. The collected data cannot show which side is right.
 
 ### E6. By 2030, 60% of EU enterprises will use AI agents.
 
-> **For:** “We expect 60% of EU enterprises to use AI agents by 2030.” [\[4\]](https://institute.example/report)
+> **For:** “We expect 60% of EU enterprises to use AI agents by 2030.” [institute.example](https://institute.example/report)
 
-> **Against:** “Our base case is that about 40% of EU enterprises will use AI agents by 2030.” [\[3\]](https://consulting.example/report)
+> **Against:** “Our base case is that about 40% of EU enterprises will use AI agents by 2030.” [consulting.example](https://consulting.example/report)
 
 Assessment: evidence strength is low. The collected data cannot show which side is right.
 
 ### H3. By 2030 most EU enterprises will use AI agents
 
-> **For:** “We expect 60% of EU enterprises to use AI agents by 2030.” [\[4\]](https://institute.example/report)
+> **For:** “We expect 60% of EU enterprises to use AI agents by 2030.” [institute.example](https://institute.example/report)
 
-> **Against:** “Our base case is that about 40% of EU enterprises will use AI agents by 2030.” [\[3\]](https://consulting.example/report)
+> **Against:** “Our base case is that about 40% of EU enterprises will use AI agents by 2030.” [consulting.example](https://consulting.example/report)
 
 Assessment: evidence strength is low. The collected data cannot show which side is right.
 
@@ -208,9 +208,9 @@ Data older than 3 years, or forecasts whose date has passed.
 
 ### Limitations stated by the authors
 
-> “Enterprises with fewer than 10 employees are not covered.” [\[1\]](https://statistics.example/report)
+> “Enterprises with fewer than 10 employees are not covered.” [statistics.example](https://statistics.example/report)
 
-> “Processing times were self-reported and were not measured independently.” [\[2\]](https://university.example/report)
+> “Processing times were self-reported and were not measured independently.” [university.example](https://university.example/report)
 
 ### Possible biases noted during planning
 

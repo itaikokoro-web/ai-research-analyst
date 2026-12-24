@@ -19,6 +19,7 @@ from research.export.document import (
     Statement,
     Table,
     build_section,
+    site_name,
     source_number,
 )
 from research.schemas import Report, SourceRef
@@ -141,7 +142,8 @@ def _quote(text: str, number: int, urls: dict[int, str], label: str) -> None:
     color = "red" if label == AGAINST else "yellow"
     prefix = f"**{t(label)}.** " if label else ""
     text = re.sub(r"\*\*|__", "", text)  # markup of the source page, not the author's words
-    st.markdown(f"> {prefix}:{color}-background[{texts().quote(plain(text))}] {_citation(number, urls)}")
+    st.markdown(f"> {prefix}:{color}-background[{texts().quote(plain(text))}] "
+                f"{link(site_name(urls[number]), urls[number])}")
 
 
 def _citation(number: int, urls: dict[int, str]) -> str:

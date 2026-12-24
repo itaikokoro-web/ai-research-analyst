@@ -10,9 +10,9 @@ from research.options import DEPTHS, period_choices
 from research.schemas import ResearchOptions
 from research.storage import report_ids
 from research.validation import MAX_TOPIC_LENGTH
-from ui.data import find_specimen
+from ui.data import find_specimen, report_language
 from ui.render import show_quotes
-from ui.text import plain, t, texts
+from ui.text import language, plain, t, texts
 
 AUTO = "Определить по теме"
 GEOGRAPHIES = ["Весь мир", "Европейский союз", "Европа", "США", "Азия", "Латинская Америка"]
@@ -32,7 +32,9 @@ label = texts()  # the language is fixed here: options and their selected values
 
 
 saved = report_ids()
-specimen = find_specimen(saved[0]) if saved else None
+# The latest report in the language of the site; older ones may be written in another.
+shown = next((n for n in saved[:20] if report_language(n) == language()), saved[0] if saved else None)
+specimen = find_specimen(shown) if shown else None
 
 with st.container(key="top"):
     intro, number = st.columns([2, 1]) if specimen else (st.container(), None)
@@ -98,6 +100,7 @@ with main:
             depth=state.depth,
             geography=None if state.geography in (None, AUTO) else t(state.geography),
             period=None if state.period in (None, AUTO) else state.period,
+            language=language(),  # the answer follows the site, not the question
         )
         try:
             job = start_job(chosen, state.settings)
@@ -114,4 +117,4 @@ if specimen:
             st.caption(t("На неё опирается вывод:"))
             st.markdown(plain(specimen["text"]))
             if st.button(t("Открыть отчёт"), icon=":material/arrow_forward:", icon_position="right"):
-                st.switch_page("app_pages/report.py", query_params={"id": saved[0]})
+                st.switch_page("app_pages/report.py", query_params={"id": shown})

@@ -107,7 +107,7 @@ def numbers_supported(statement: str, quote: str) -> bool:
     # A digit in a name, as in "STEP-1" or "COVID-19", is not a metric.
     statement = re.sub(r"(?<=[^\W\d_]-)\d+(?![\d.,]*\d|\s*%)", "", statement)
     # On pages "type 2 diabetes" is often written as T2DM: it is the name of a disease.
-    statement = re.sub(r"\d+(?=(?:-?го)? типа\b)|(?<=\btype )\d+", "", statement)
+    statement = re.sub(r"\d+(?=(?:-?го)? тип[ау]\b)|(?<=\btype )\d+", "", statement)
     in_quote = [_number_values(token) for token in _NUMBER.findall(quote)]
     words = re.findall(r"[a-z]+", quote.lower())
     in_quote += [{float(_NUMBER_WORDS[word])} for word in words if word in _NUMBER_WORDS]

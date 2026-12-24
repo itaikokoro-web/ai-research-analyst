@@ -7,6 +7,7 @@ from pydantic import BaseModel
 
 from research.clients.llm import LLMClient
 from research.errors import LLMError
+from research.i18n import answer_language
 from research.prompts import load_prompt
 from research.schemas import Claim, ClaimType, ResearchPlan, Source
 from research.text import contains_quote, isolate_page, normalize
@@ -110,5 +111,6 @@ def _build_prompt(source: Source, plan: ResearchPlan) -> str:
         f"Отрасль: {plan.scope.industry}\n\n"
         f"Вопросы:\n{questions}\n\nОсобенно нужны данные:\n{metrics}\n\n"
         f"{cut}{isolate_page(source.title, source.text)}\n\n"
-        f"Поле statement пиши на том же языке, что и тема: «{plan.research_topic}»."
+        + (f"Поле statement: {answer_language(plan.language)}" if plan.language else
+           f"Поле statement пиши на том же языке, что и тема: «{plan.research_topic}».")
     )

@@ -15,7 +15,9 @@ _NO_DATA = re.compile(
     r"не (?:подтвержда\w+|подтвержд[её]н\w*|найден\w*|нашл\w+|позволя\w+|да[юё]т\w* ответа)"
     r"|данных (?:недостаточно|нет|не хватает)|недостаточно данных|нет данных|ответа не найдено"
     r"|(?:do|does|did) not (?:confirm|show|establish|answer)|not confirmed|no evidence was found"
-    r"|insufficient (?:data|evidence)|unconfirmed",
+    r"|insufficient (?:data|evidence)|unconfirmed|not enough (?:data|evidence)"
+    r"|не (?:підтверджу\w+|підтверджен\w*|знайден\w*|дають відповіді|дозволя\w+)"
+    r"|даних (?:недостатньо|немає|бракує)|недостатньо даних|немає даних|відповіді не знайдено",
     re.IGNORECASE,
 )
 

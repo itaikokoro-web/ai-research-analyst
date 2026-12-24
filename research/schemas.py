@@ -32,6 +32,7 @@ class ResearchOptions(BaseModel):
     depth: Depth = "standard"
     geography: str | None = None  # None = let the planner decide
     period: str | None = None
+    language: str | None = None  # of the answer: en, uk or ru; None = as in the topic
 
 
 class Scope(BaseModel):
@@ -71,6 +72,8 @@ class ResearchPlan(BaseModel):
     preferred_source_types: list[Text] = Field(min_length=1)
     key_metrics: list[KeyMetric] = Field(min_length=1)
     potential_biases: list[Text] = Field(min_length=1)
+    # Language of the answer. None = as in the topic, and then the field is not saved.
+    language: str | None = Field(default=None, exclude_if=lambda value: value is None)
 
     @model_validator(mode="after")
     def _check_numbers(self) -> Self:

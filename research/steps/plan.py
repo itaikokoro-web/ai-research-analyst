@@ -14,6 +14,7 @@ from pydantic import BaseModel, Field, model_validator
 
 from research.clients.llm import LLMClient
 from research.errors import TopicError
+from research.i18n import answer_language
 from research.options import DEPTHS, DepthLimits
 from research.prompts import load_prompt
 from research.schemas import KeyMetric, ResearchPlan, ResearchQuestion, Scope, SearchQuery, Text
@@ -81,6 +82,7 @@ def create_plan(
     limits: DepthLimits = DEPTHS["standard"],
     geography: str | None = None,
     period: str | None = None,
+    language: str | None = None,
 ) -> ResearchPlan:
     """Make a plan, or raise TopicError if the topic needs clarifying first.
 
@@ -91,7 +93,7 @@ def create_plan(
         step="plan",
         model=model,
         system=load_prompt("plan"),
-        prompt=_build_prompt(topic, limits, geography, period),
+        prompt=_build_prompt(topic, limits, geography, period, language),
         output_type=PlannerAnswer,
     )
     if answer.status != "ok":
@@ -114,11 +116,13 @@ def create_plan(
         preferred_source_types=draft.preferred_source_types,
         key_metrics=draft.key_metrics,
         potential_biases=draft.potential_biases,
+        language=language,
     )
 
 
 def _build_prompt(
-    topic: str, limits: DepthLimits, geography: str | None, period: str | None
+    topic: str, limits: DepthLimits, geography: str | None, period: str | None,
+    language: str | None = None,
 ) -> str:
     lines = [
         f"Сегодня {date.today().isoformat()}.",
@@ -128,7 +132,13 @@ def _build_prompt(
         lines.append(f"География задана пользователем: {geography}.")
     if period:
         lines.append(f"Период задан пользователем: {period}.")
-    return "\n".join(lines) + f"\n\nТема исследования: {topic}"
+    prompt = "\n".join(lines) + f"\n\nТема исследования: {topic}"
+    if language:
+        # Queries keep the language in which the best sources are found.
+        prompt += (f"\n\n{answer_language(language)} Это относится ко всем полям, включая "
+                   "research_topic, comment, suggestions и пометку «(предположение)», кроме "
+                   "поисковых запросов: их язык выбирай по правилам для запросов.")
+    return prompt
 
 
 def _choose_queries(questions: list[QuestionDraft], max_queries: int) -> list[SearchQuery]:

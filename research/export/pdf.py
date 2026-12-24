@@ -19,6 +19,7 @@ from research.export.document import (
     Reference,
     Statement,
     Table,
+    site_name,
     statement_notes,
 )
 from research.i18n import Texts
@@ -60,6 +61,7 @@ class _ReportPDF(FPDF):
     def __init__(self, document: Document):
         super().__init__(format="A4")
         self.document = document
+        self._urls = {b.number: b.url for b in document.blocks if isinstance(b, Reference)}
         self.t = Texts(document.language)
         self._strength_colors = {
             self.t(name): _STRENGTH_COLORS[key] for key, name in STRENGTH_NAMES.items()
@@ -229,7 +231,9 @@ class _ReportPDF(FPDF):
             self.write(5.2, f"{self.t(block.label)}: ")
         self._font(9.5, "I")
         self.write(5.2, self.t.quote(_clean(block.text)))
-        self._citations([block.source])
+        url = self._urls[block.source]
+        self._font(9, "B", _ACCENT)
+        self.write(5.2, f" {site_name(url)}", link=url)
         self.set_left_margin(margin)
         self.set_x(margin)
         self.ln(7.5)

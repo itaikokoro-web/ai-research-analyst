@@ -7,6 +7,7 @@ addresses, dates or quotes at this step.
 import re
 from collections import Counter
 from dataclasses import dataclass, field
+from urllib.parse import urlparse
 
 from research.i18n import SOURCE, Texts
 from research.rules import OUTDATED_AFTER_YEARS
@@ -117,6 +118,11 @@ def build_section(report: Report, name: str, language: str = SOURCE) -> list[Blo
 
 def source_number(source_id: str) -> int:
     return int(source_id[1:])
+
+
+def site_name(url: str) -> str:
+    """https://www.oecd.org/x → oecd.org: shown next to a quote as a link to its page."""
+    return (urlparse(url).hostname or url).removeprefix("www.")
 
 
 # --- Sections ---

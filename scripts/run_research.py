@@ -22,7 +22,7 @@ from dotenv import load_dotenv
 from research.clients.llm import LLMClient
 from research.config import PROJECT_ROOT, Settings, load_settings
 from research.errors import ResearchError, TopicError
-from research.i18n import Texts
+from research.i18n import Texts, default_language
 from research.logging_setup import setup_logging
 from research.pipeline import collect_evidence, find_sources, prepare_plan
 from research.schemas import (
@@ -184,7 +184,8 @@ def main() -> int:
             saved = load_search(args.from_search)
             plan, found = saved.plan, saved.search
         else:
-            plan, found = prepare_plan(ResearchOptions(topic=args.topic), settings, llm), None
+            plan, found = prepare_plan(ResearchOptions(
+                topic=args.topic, language=default_language()), settings, llm), None
         if args.plan_only:
             print(plan.model_dump_json(indent=2))
             return 0
