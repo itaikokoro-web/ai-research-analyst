@@ -10,8 +10,10 @@ from research.config import load_settings
 from research.errors import ConfigError
 from research.jobs import current_job
 from research.logging_setup import setup_logging
+from ui.style import apply_style
 
 st.set_page_config(page_icon=":material/query_stats:", layout="wide")
+apply_style()
 
 page = st.navigation(
     [

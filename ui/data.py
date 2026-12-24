@@ -3,7 +3,10 @@
 import streamlit as st
 
 from research import storage
+from research.errors import InputError
+from research.export.document import source_number
 from research.schemas import Report, ResearchOptions
+from ui.render import pick_quote
 
 
 # Отчёт после сохранения не меняется, поэтому кешу не нужен срок.
@@ -26,6 +29,25 @@ def load_summary(report_id: str) -> dict:
         "claims": len(report.claims),
         "cost_usd": report.run.cost_usd if report.run else None,
     }
+
+
+@st.cache_data(max_entries=20, show_spinner=False)
+def find_specimen(report_id: str) -> dict | None:
+    """Вывод с короткой подтверждающей цитатой, чтобы показать его на главной."""
+    try:
+        report = storage.load_report(report_id)
+    except InputError:
+        return None
+    items = {item.id: item for item in report.analysis.evidence_map}
+    for statement in [*report.key_findings, *report.summary]:
+        if statement.contradicting_ids:
+            continue  # спорный вывод с одной цитатой выглядел бы убедительнее, чем есть
+        quote = pick_quote([ref for number in statement.evidence_ids
+                            for ref in items[number].supporting_sources])
+        if quote:
+            return {"claims": len(report.claims), "text": statement.text, "quote": quote,
+                    "urls": {source_number(s.id): s.url for s in report.sources}}
+    return None
 
 
 def options_of(report: Report) -> ResearchOptions:

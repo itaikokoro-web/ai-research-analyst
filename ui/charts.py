@@ -6,8 +6,8 @@ import streamlit as st
 # Уровни упорядочены, поэтому это один цвет разной силы, а «нет данных» — серый.
 # Контраст проверен отдельно для светлого и тёмного фона.
 _COLORS = {
-    "light": ["#3B3AA8", "#7472E0", "#A9A8EC", "#C9CAD3"],
-    "dark": ["#C9C8FF", "#8E8CF0", "#5F5DD0", "#4A4C5A"],
+    "light": ["#3F3399", "#7F70DC", "#BDB3F2", "#D3CFDD"],
+    "dark": ["#E3DDFF", "#A799F5", "#6A5CC4", "#464058"],
 }
 
 
@@ -17,7 +17,7 @@ def level_bars(rows: pd.DataFrame, levels: list[str], alt: str) -> None:
     `rows` содержит колонку «Группа» и по колонке на каждый уровень.
     """
     dark = st.context.theme.type == "dark"
-    colors, surface = _COLORS["dark" if dark else "light"], "#0B0C11" if dark else "#FFFFFF"
+    colors, surface = _COLORS["dark" if dark else "light"], "#14111F" if dark else "#F5F2FA"
     st.echarts_chart(
         {
             # Во вкладке, открытой в фоне, анимация замирает на полпути.

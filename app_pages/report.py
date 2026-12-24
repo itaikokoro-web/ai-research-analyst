@@ -25,12 +25,13 @@ SOURCE_TYPES = {
     "official": "Официальный", "academic": "Научный", "analyst": "Аналитика", "media": "СМИ",
     "company": "Компания", "blog": "Блог", "other": "Другое",
 }
-TEXT_WIDTH = 860  # строки длиннее трудно читать
+TEXT_WIDTH = 760  # строки длиннее трудно читать
+TITLE_WIDTH = 1080
 
 
 def show_header(report: Report, report_id: str) -> None:
     plan, run = report.plan, report.run
-    st.title(plain(plan.research_topic), anchor=False)
+    st.title(plain(plan.research_topic), anchor=False, width=TITLE_WIDTH)
     details = [f"{report.created_at.astimezone():%d.%m.%Y %H:%M}", plan.scope.geography,
                plan.scope.time_period]
     if run:
@@ -46,9 +47,12 @@ def show_header(report: Report, report_id: str) -> None:
                 icon=":material/download:", disabled=data is None, on_click="ignore",
                 help=None if data else "Файл не создан, причина записана в logs/app.log.",
             )
-        if st.button("Повторить исследование", icon=":material/replay:", type="tertiary"):
+        if st.button("Повторить исследование", icon=":material/replay:"):
             repeat(options_of(report))
 
+
+def show_warnings(report: Report) -> None:
+    run = report.run
     if report.notice:
         st.warning(plain(report.notice))
     if run and run.warnings:
@@ -59,13 +63,13 @@ def show_numbers(report: Report) -> None:
     items = report.analysis.evidence_map
     solid = sum(item.evidence_strength in ("high", "medium") for item in items)
     with st.grid(4, min_column_width=140):
-        st.metric("Источников", len(report.sources), border=True)
-        st.metric("Утверждений", len(report.claims), border=True,
+        st.metric("Источников", len(report.sources))
+        st.metric("Утверждений", len(report.claims),
                   help="Извлечены из источников, у каждого есть проверенная цитата.")
-        st.metric("Подтверждено", f"{solid} из {len(items)}", border=True,
+        st.metric("Подтверждено", f"{solid} из {len(items)}",
                   help="Сколько сопоставленных утверждений и гипотез имеют высокую или среднюю "
                        "доказательность.")
-        st.metric("Спорных", sum(bool(i.contradicting_sources) for i in items), border=True,
+        st.metric("Спорных", sum(bool(i.contradicting_sources) for i in items),
                   help="Источники говорят и за, и против.")
 
 
@@ -190,20 +194,23 @@ except InputError as error:
         st.switch_page("app_pages/history.py")
     st.stop()
 
-show_header(report, report_id)
-show_numbers(report)
+with st.container(key="hero"):
+    show_header(report, report_id)
+with st.container(key="numbers"):
+    show_numbers(report)
+show_warnings(report)
 
 findings, evidence, sources, contradictions, limits, overview = st.tabs([
     "Выводы", "Evidence Mapping", "Источники", "Противоречия", "Ограничения", "Обзор и прогнозы",
 ])
-with findings, st.container(width=TEXT_WIDTH):
+with findings:
     st.header("Executive Summary", anchor=False)
     # Таблица с числами из этого раздела уже показана карточками выше.
-    show_section(report, "summary", limit=-2)
+    show_section(report, "summary", limit=-2, margin_quotes=True)
     st.header("Key Findings", anchor=False)
-    show_section(report, "key_findings")
+    show_section(report, "key_findings", margin_quotes=True)
     st.header("Финальные выводы", anchor=False)
-    show_section(report, "conclusions")
+    show_section(report, "conclusions", margin_quotes=True)
 with evidence:
     show_evidence(report)
 with sources:

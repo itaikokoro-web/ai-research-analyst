@@ -37,10 +37,10 @@ def show_counts(job: Job) -> None:
         ("Утверждений", progress.claims,
          "Проанализированные утверждения, цитаты которых найдены в источнике."),
     ]
-    with st.grid(4, min_column_width=140):
+    with st.container(key="numbers"), st.grid(4, min_column_width=140):
         for label, value, hint in values:
-            st.metric(label, "—" if value is None else value, border=True, help=hint)
-        st.metric("Расходы Claude", f"${job.llm.total_cost_usd:.3f}", border=True)
+            st.metric(label, "—" if value is None else value, help=hint)
+        st.metric("Расходы Claude", f"${job.llm.total_cost_usd:.3f}")
 
 
 def show_plan(job: Job) -> None:
@@ -63,11 +63,11 @@ def follow(job: Job) -> None:
 
 def show(job: Job) -> None:
     show_counts(job)
-    stages, notes = st.columns([3, 2], gap="large")
-    with stages:
+    stages, notes = st.columns([3, 2])
+    with stages, st.container(key="stages", height="stretch"):
         st.subheader("Этапы", anchor=False)
         show_stages(job)
-    with notes:
+    with notes, st.container(key="notes", height="stretch"):
         st.subheader("Предупреждения", anchor=False)
         for message in list(job.progress.warnings):
             st.warning(plain(message))
@@ -83,7 +83,8 @@ job = (
     or get_job(st.session_state.get("following"))
 )
 if job is None:
-    st.title("Ход исследования", anchor=False)
+    with st.container(key="hero"):
+        st.title("Ход исследования", anchor=False)
     st.info("Сейчас ничего не выполняется. Готовые отчёты лежат в истории.")
     if st.button("Новое исследование", type="primary"):
         st.switch_page("app_pages/home.py")
@@ -94,16 +95,19 @@ if job.status == "done" and st.session_state.get("following") == job.id:
     del st.session_state.following
     st.switch_page("app_pages/report.py", query_params={"id": job.report_id})
 
-st.title(plain(job.options.topic), anchor=False)
-st.caption(plain(describe_options(job.options)))
+with st.container(key="hero"):
+    st.title(plain(job.options.topic), anchor=False)
+    st.caption(plain(describe_options(job.options)))
+    if job.is_running:
+        st.session_state.following = job.id
+        stopping = job.progress.stop.is_set()
+        if st.button("Останавливается…" if stopping else "Остановить",
+                     icon=":material/stop_circle:", disabled=stopping,
+                     help="Уже отправленные запросы завершатся и будут оплачены."):
+            job.stop()
+            st.rerun()
 
 if job.is_running:
-    st.session_state.following = job.id
-    stopping = job.progress.stop.is_set()
-    if st.button("Останавливается…" if stopping else "Остановить", icon=":material/stop_circle:",
-                 disabled=stopping, help="Уже отправленные запросы завершатся и будут оплачены."):
-        job.stop()
-        st.rerun()
     follow(job)
 else:
     spent = f"Время: {duration(job.seconds)}, расходы: \\${job.llm.total_cost_usd:.3f}."

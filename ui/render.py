@@ -3,6 +3,8 @@
 Те же блоки, из которых собираются Markdown и PDF, поэтому текст везде одинаков.
 """
 
+import re
+
 import pandas as pd
 import streamlit as st
 
@@ -25,15 +27,27 @@ from ui.text import link, plain
 STRENGTH_COLORS = {"high": "green", "medium": "blue", "low": "orange", "insufficient": "gray"}
 
 
-def show_section(report: Report, name: str, limit: int | None = None) -> None:
-    """Показать раздел. `limit` — только первые блоки."""
+def show_section(
+    report: Report, name: str, limit: int | None = None, margin_quotes: bool = False
+) -> None:
+    """Показать раздел. `limit` — только первые блоки, `margin_quotes` — цитаты на полях."""
     urls = {source_number(s.id): s.url for s in report.sources}
     quotes = {
         item.id: (item.supporting_sources, item.contradicting_sources)
         for item in report.analysis.evidence_map
     }
     for index, block in enumerate(build_section(report, name)[:limit]):
-        _show(block, urls, quotes, key=f"{name}_{index}")
+        key = f"{name}_{index}"
+        if margin_quotes and isinstance(block, Statement):
+            _with_margin(block, urls, quotes, key)
+        else:
+            _show(block, urls, quotes, key)
+
+
+def pick_quote(refs: list[SourceRef]) -> SourceRef | None:
+    """Короткая связная цитата: не обрывок таблицы и не длинный абзац."""
+    fitting = [ref for ref in refs if 70 <= len(ref.quote) <= 260 and "|" not in ref.quote]
+    return min(fitting, key=lambda ref: len(ref.quote), default=None)
 
 
 def strength_badge(strength: str) -> str:
@@ -69,8 +83,34 @@ def _show(block: Block, urls: dict[int, str], quotes: dict, key: str) -> None:
                 st.caption(plain(line))
 
 
+def _with_margin(item: Statement, urls: dict[int, str], quotes: dict, key: str) -> None:
+    with st.container(key=f"card_{key}"):
+        text, margin = st.columns([7, 4], gap="large")
+    with text:
+        _statement(item, urls, quotes, key)
+    # На телефоне поля скрыты стилем: там цитаты открываются кнопкой.
+    with margin, st.container(key=f"margin_{key}"):
+        for label, quote in margin_quotes_for([quotes[number] for number in item.evidence_ids]):
+            show_quotes([quote], urls, label)
+
+
+def margin_quotes_for(
+    evidence: list[tuple[list[SourceRef], list[SourceRef]]],
+) -> list[tuple[str, SourceRef]]:
+    """Подписи и цитаты для полей. Источники спорят — нужны обе стороны одного утверждения:
+    у разных доказательств одна цитата может быть и «за», и «против»."""
+    for supporting, contradicting in evidence:
+        pair = pick_quote(supporting), pick_quote(contradicting)
+        if all(pair):
+            return [("За", pair[0]), ("Против", pair[1])]
+    if any(contradicting for _, contradicting in evidence):
+        return []  # одна сторона спора исказила бы картину; обе есть под кнопкой «Цитаты»
+    quote = pick_quote([ref for supporting, _ in evidence for ref in supporting])
+    return [("", quote)] if quote else []
+
+
 def _statement(item: Statement, urls: dict[int, str], quotes: dict, key: str) -> None:
-    with st.container(gap="xsmall"):
+    with st.container(gap="xsmall", key=f"lead_{key}"):
         st.markdown(plain(item.text))
         with st.container(horizontal=True, vertical_alignment="center", gap="small"):
             notes = [f":gray-badge[{item.kind}]", strength_badge(item.strength)]
@@ -90,8 +130,11 @@ def _statement(item: Statement, urls: dict[int, str], quotes: dict, key: str) ->
 
 
 def _quote(text: str, number: int, urls: dict[int, str], label: str) -> None:
+    # Фон цитаты показывает сторону: голубой — за, персиковый — против.
+    color = "red" if label == "Против" else "yellow"
     prefix = f"**{label}.** " if label else ""
-    st.markdown(f"> {prefix}«{plain(text)}» {_citation(number, urls)}")
+    text = re.sub(r"\*\*|__", "", text)  # разметка исходной страницы, а не слова автора
+    st.markdown(f"> {prefix}:{color}-background[«{plain(text)}»] {_citation(number, urls)}")
 
 
 def _citation(number: int, urls: dict[int, str]) -> str:

@@ -8,8 +8,9 @@ from streamlit.testing.v1 import AppTest
 
 from research import jobs, storage
 from research.errors import LLMError, TopicError
-from research.schemas import ResearchOptions, RunInfo
+from research.schemas import ResearchOptions, RunInfo, SourceRef
 from scripts.build_example import build_example
+from ui.render import margin_quotes_for
 
 APP = Path(__file__).resolve().parent.parent / "app.py"
 TOPIC = "Рынок AI-агентов в Европе"
@@ -235,3 +236,26 @@ def test_wrong_report_address_is_explained(app, report_id):
     app.run()
     assert not app.exception
     assert "Такого отчёта нет" in app.error[0].value
+
+
+def test_margin_shows_both_sides_of_one_claim_or_none():
+    def ref(letter, size=80):
+        return SourceRef(source_id="S1", claim_id="C1", url="https://a.example/",
+                         quote=letter * size, reliability=None, read_fully=True)
+
+    safe, risky, long = ref("a"), ref("b"), ref("c", 900)
+    # Одна цитата подтверждает первое утверждение и опровергает второе.
+    assert margin_quotes_for([([safe], [risky]), ([risky], [safe])]) == [
+        ("За", safe), ("Против", risky)]
+    assert margin_quotes_for([([safe], [long])]) == []  # показать одну сторону спора нельзя
+    assert margin_quotes_for([([long], []), ([safe], [])]) == [("", safe)]
+
+
+def test_home_shows_a_quote_from_the_last_report(app, example):
+    app.run()
+    assert not [b for b in app.button if b.label == "Открыть отчёт"]  # показывать ещё нечего
+    storage.save_report(example)
+    app.run()
+    button(app, "Открыть отчёт").click().run()
+    assert not app.exception
+    assert app.query_params["id"] == storage.report_ids()[0]
