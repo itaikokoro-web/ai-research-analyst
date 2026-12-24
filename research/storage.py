@@ -1,6 +1,6 @@
-"""Сохранение исследований в папку data/ и чтение истории.
+"""Saving research to the data/ folder and reading the history.
 
-Пока это файлы JSON. На этапе 3 их заменит SQLite, а остальной код этого не заметит.
+For now these are JSON files. SQLite will replace them at stage 3 without affecting other code.
 """
 
 import json
@@ -12,6 +12,7 @@ from pathlib import Path
 from research.config import PROJECT_ROOT
 from research.errors import ExportError, InputError
 from research.export import export_report
+from research.i18n import default_language
 from research.schemas import Evidence, EvidenceAnalysis, Report, ResearchPlan
 
 logger = logging.getLogger(__name__)
@@ -23,14 +24,14 @@ _REPORT_ID = re.compile(r"[0-9_-]+")
 
 
 def new_id() -> str:
-    # Микросекунды в имени: два запуска в одну секунду не перезапишут друг друга.
+    # Microseconds in the name: two runs in one second will not overwrite each other.
     return f"{datetime.now():%Y-%m-%d_%H-%M-%S-%f}"
 
 
 def save_run(
     plan: ResearchPlan, evidence: Evidence, analysis: EvidenceAnalysis, stats: dict
 ) -> Path:
-    """Сохранить данные до отчёта: при сбое отчёт можно собрать через --from-run."""
+    """Save the data before the report: after a failure it can be built with --from-run."""
     RUNS_FOLDER.mkdir(parents=True, exist_ok=True)
     path = RUNS_FOLDER / f"{new_id()}.json"
     data = {
@@ -55,10 +56,10 @@ def load_run(path: Path) -> tuple[ResearchPlan, Evidence, EvidenceAnalysis]:
 
 
 def save_report(report: Report) -> str:
-    """Сохранить отчёт в JSON, Markdown и PDF. Возвращает номер отчёта."""
+    """Save the report as JSON, Markdown and PDF. Returns the report ID."""
     report_id = new_id()
-    # Сначала JSON: из него можно восстановить остальное. В нём есть и снятые выводы
-    # с причинами, в самом отчёте указано только их число.
+    # JSON first: the rest can be restored from it. It also holds the removed conclusions with
+    # reasons; the report itself gives only their number.
     path = REPORTS_FOLDER / f"{report_id}.json"
     try:
         REPORTS_FOLDER.mkdir(parents=True, exist_ok=True)
@@ -67,20 +68,20 @@ def save_report(report: Report) -> str:
         logger.error("Отчёт не записан на диск: %s", error)
         raise ExportError("Не удалось сохранить отчёт. Проверьте место на диске.") from error
     try:
-        export_report(report, REPORTS_FOLDER, report_id)
+        export_report(report, REPORTS_FOLDER, report_id, default_language())
     except (ExportError, OSError) as error:
-        # Отчёт уже сохранён в JSON и доступен в интерфейсе.
+        # The report is already saved as JSON and available in the interface.
         logger.warning("Файлы для скачивания созданы не все: %s", error)
     return report_id
 
 
 def report_ids() -> list[str]:
-    """Номера сохранённых отчётов, новые первыми."""
+    """IDs of saved reports, newest first."""
     return sorted((path.stem for path in REPORTS_FOLDER.glob("*.json")), reverse=True)
 
 
 def load_report(report_id: str) -> Report:
-    # Номер приходит из адреса страницы: «../» не должно вывести за пределы папки.
+    # The ID comes from the page address: "../" must not lead outside the folder.
     if not _REPORT_ID.fullmatch(report_id):
         raise InputError("Такого отчёта нет.")
     try:
@@ -88,12 +89,12 @@ def load_report(report_id: str) -> Report:
         return Report.model_validate_json(text)
     except OSError as error:
         raise InputError("Такого отчёта нет.") from error
-    except ValueError as error:  # и чужой формат, и нечитаемые символы
+    except ValueError as error:  # both a foreign format and unreadable characters
         raise InputError("Файл отчёта повреждён или создан другой версией программы.") from error
 
 
 def report_file(report_id: str, extension: str) -> bytes | None:
-    """Готовый файл для скачивания. None, если его нет."""
+    """A finished file to download. None if there is none."""
     if not _REPORT_ID.fullmatch(report_id):
         return None
     path = REPORTS_FOLDER / f"{report_id}.{extension}"

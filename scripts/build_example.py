@@ -1,9 +1,9 @@
-"""Собрать пример отчёта из учебных данных: без интернета, ключей и расходов.
+"""Build the sample report from made-up data: no internet, keys or cost.
 
-python -m scripts.build_example      создаст examples/report.md и examples/report.pdf
+python -m scripts.build_example      creates examples/report.* (English) and examples/report.uk.*
 
-Источники и числа вымышлены, адреса .example не существуют. Ответы модели записаны
-заранее, но проверки, уровни доказательности и оформление настоящие.
+The sources and numbers are fictional, .example addresses do not exist. The model's answers
+are recorded in advance, but the checks, evidence levels and layout are real.
 """
 
 import json
@@ -12,6 +12,7 @@ from datetime import datetime, timezone
 
 from research.config import PROJECT_ROOT
 from research.export import export_report
+from research.i18n import SOURCE
 from research.schemas import Claim, Report, ResearchPlan, Source
 from research.steps.evidence import MappingDraft, analyze_evidence
 from research.steps.report import ReportDraft, build_report
@@ -20,12 +21,12 @@ from research.steps.verify import VerificationDraft, verify_findings, verify_quo
 DATA = PROJECT_ROOT / "tests" / "fixtures" / "report_example.json"
 NOTICE = ("Пример на учебных данных. Источники, организации и числа вымышлены: "
           "используйте отчёт только как образец оформления.")
-# Постоянная дата: пример не меняется от запуска к запуску.
+# A fixed date: the sample does not change from run to run.
 NOW = datetime(2026, 12, 24, 12, tzinfo=timezone.utc)
 
 
 class RecordedAnswers:
-    """Вместо модели: заранее записанный ответ для каждого шага."""
+    """Stands in for the model: a recorded answer for each step."""
 
     def __init__(self, data: dict):
         self.data = data
@@ -41,8 +42,14 @@ class RecordedAnswers:
         ])
 
 
-def build_example() -> Report:
+def build_example(language: str = SOURCE) -> Report:
     data = json.loads(DATA.read_text(encoding="utf-8"))
+    if language != SOURCE:
+        # Sources and quotes are shared; the plan, claims and conclusions are translated.
+        texts = json.loads(DATA.with_suffix(f".{language}.json").read_text(encoding="utf-8"))
+        data |= {"plan": texts["plan"], "draft": texts["draft"]}
+        for claim in data["claims"]:
+            claim["statement"] = texts["statements"][claim["id"]]
     plan = ResearchPlan(**data["plan"])
     sources = [Source(**item) for item in data["sources"]]
     claims = verify_quotes([Claim(**item) for item in data["claims"]], sources)
@@ -54,8 +61,10 @@ def build_example() -> Report:
 
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
-    for path in export_report(build_example(), PROJECT_ROOT / "examples", "report"):
-        print(f"Создан {path}")
+    for language, name in (("en", "report"), ("uk", "report.uk")):
+        report = build_example(language)
+        for path in export_report(report, PROJECT_ROOT / "examples", name, language):
+            print(path)
     return 0
 
 

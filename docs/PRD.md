@@ -1,145 +1,140 @@
-# AI Research Analyst: требования, архитектура и план
+**English** · [Українська](PRD.uk.md)
 
-Версия 0.1 от 23.12.2026. Статус: утверждён. Ход работ — в [ROADMAP.md](ROADMAP.md).
-Цены и лимиты проверены в эту же дату, ссылки в конце документа.
+# Requirements, architecture and plan
 
-## Главные решения
+Version 0.1, approved on 23 December 2026, before development began. This is the original plan, kept as it was agreed, so some details differ from what was built. For the current state, see [Architecture](ARCHITECTURE.md) and [Roadmap](ROADMAP.md).
 
-| Вопрос | Решение | Почему |
+## Main decisions
+
+| Question | Decision | Why |
 |---|---|---|
-| Агент или конвейер? | Конвейер из фиксированных шагов; модель вызывается внутри шагов | Предсказуемая цена, легко найти место ошибки, каждый шаг можно проверить отдельно |
-| Кто отвечает за честность ссылок? | Код, а не модель | Модель ссылается только на номера записей в базе; адреса и цитаты подставляет программа |
-| Модели | Haiku 5.5 на массовой работе, Sonnet 5.6 на анализе | Около $0.32 за исследование |
-| Поиск | Tavily, бесплатный тариф | Возвращает не только ссылки, но и текст страниц |
-| Интерфейс | Streamlit | Пишется на Python, без отдельного фронтенда |
-| FastAPI | После MVP | В первой версии у API не было бы ни одного потребителя, кроме нашего же интерфейса |
-| Хранение | SQLite | Один файл, без сервера |
+| Agent or pipeline? | A pipeline of fixed steps; the model is called inside them | Predictable cost, errors are easy to locate, each step can be tested alone |
+| Who is responsible for honest links? | Code, not the model | The model refers only to record numbers; the program inserts addresses and quotes |
+| Models | Haiku 5.5 for bulk work, Sonnet 5.6 for analysis | About $0.32 per research |
+| Search | Tavily, free plan | Returns page text as well as links |
+| Interface | Streamlit | Written in Python, no separate front end |
+| FastAPI | After the MVP | In the first version nothing but our own interface would use it |
+| Storage | SQLite | One file, no server |
 
----
+## 1. Product
 
-## 1. PRD
+### Problem
 
-### Проблема
+A chat with a language model gives a smooth answer quickly. The reader cannot easily tell where each number came from, what is fact and what is forecast, or what the sources really say. Manual research is more reliable but takes hours.
 
-Обычный чат с LLM быстро даёт гладкий ответ, но читателю трудно понять, откуда взята каждая цифра, где факт, а где прогноз, и что источники говорят на самом деле. Ручное исследование надёжнее, но занимает часы.
+### Product
 
-### Продукт
+The user asks a question. The system finds sources, extracts claims with verbatim quotes, compares them and produces a report in which every important conclusion can be checked in one click.
 
-Пользователь вводит вопрос. Система находит источники, извлекает из них утверждения с дословными цитатами, сопоставляет их и выдаёт отчёт, в котором каждый важный вывод можно проверить в один клик.
+**The main difference from a chat is traceability.** The path “conclusion → claim → quote → source” is stored and visible.
 
-**Главное отличие от чата:** прослеживаемость. Путь «вывод → утверждение → цитата → источник» хранится в базе и виден пользователю.
+### Users
 
-### Пользователи
+- **An analyst, product manager or consultant** who needs a quick first picture of a market or topic.
+- **A recruiter or technical interviewer** who looks at the project in a portfolio and should understand within minutes what is inside and why it can be trusted.
 
-- **Аналитик, продакт, консультант.** Нужна быстрая первичная картина рынка или темы.
-- **Рекрутер или технический интервьюер.** Смотрит проект в портфолио; за несколько минут должен понять, что внутри и почему это надёжно.
+### Main scenario
 
-### Основной сценарий
+1. The user enters a topic.
+2. The system suggests 5–10 research questions and search queries.
+3. The user edits or confirms the plan. Until then, almost nothing is spent.
+4. The system searches and analyses, showing progress.
+5. The user reads the report, opens conclusions down to the quotes and exports it.
+6. The research stays in the history.
 
-1. Пользователь вводит тему.
-2. Система предлагает 5–10 исследовательских вопросов и поисковые запросы.
-3. Пользователь правит план или подтверждает его. До этого момента расходы минимальны.
-4. Система выполняет поиск и анализ, показывая прогресс по шагам.
-5. Пользователь читает отчёт, раскрывает выводы до цитат, экспортирует его в Markdown.
-6. Исследование остаётся в истории.
+### What a report contains
 
-### Что в отчёте
+- A short answer and the level of confidence
+- Conclusions on every question, with links
+- Labels: fact, estimate, forecast, opinion
+- Contradictions: who says what, and what may explain it
+- Gaps: where evidence was not found
+- A table of sources with date, type and an explained reliability rating
 
-- Краткий ответ на вопрос и уровень уверенности.
-- Выводы по каждому исследовательскому вопросу со ссылками.
-- Отдельная маркировка: факт, оценка, прогноз, мнение.
-- Противоречия: кто что утверждает и чем это может объясняться.
-- Пробелы: на что не нашлось достаточных доказательств.
-- Таблица источников: дата, тип, надёжность с обоснованием.
+### What the product does not do
 
-### Чего продукт не делает
+- It does not bypass paywalls or logins.
+- It gives no personal investment, medical or legal advice.
+- It does not guarantee the truth. It shows what the sources say and how convincing they are.
 
-- Не обходит платный доступ и авторизацию на сайтах.
-- Не даёт персональных инвестиционных, медицинских и юридических рекомендаций.
-- Не гарантирует истину: он показывает, что говорят найденные источники и насколько они убедительны.
+## 2. Requirements
 
----
+### Functional
 
-## 2. Требования
-
-### Функциональные
-
-| ID | Требование | MVP |
+| ID | Requirement | MVP |
 |---|---|---|
-| F1 | Принять тему на русском или английском; отчёт на языке запроса | Да |
-| F2 | Разбить тему на 5–10 вопросов и до 10 поисковых запросов; определить географию, период, отрасль, нужные источники и данные; попросить уточнить слишком широкую тему | Да |
-| F3 | Дать пользователю отредактировать план до запуска | Да |
-| F4 | Найти источники, убрать дубли, ограничить число страниц с одного сайта | Да |
-| F5 | Сохранить текст источника, адрес, дату публикации и дату обращения | Да |
-| F6 | Извлечь утверждения с дословной цитатой, типом и периодом данных | Да |
-| F7 | Программно проверить, что цитата есть в сохранённом тексте | Да |
-| F8 | Оценить надёжность источника по понятным правилам | Да |
-| F9 | Найти противоречия и пробелы | Да |
-| F10 | Собрать отчёт, где каждый существенный вывод связан с утверждениями | Да |
-| F11 | Проверить, что цитата действительно подтверждает вывод | Да |
-| F12 | Хранить историю и продолжать прерванное исследование | Да |
-| F13 | Экспорт в Markdown | Да |
-| F14 | Показать стоимость и число запросов каждого исследования | Да |
-| F15 | Второй раунд поиска по обнаруженным пробелам | v2 |
-| F16 | HTTP API на FastAPI | v2 |
-| F17 | Загрузка собственных PDF | v2+ |
+| F1 | Accept a topic in Russian or English; report in the language of the request | Yes |
+| F2 | Split the topic into 5–10 questions and up to 10 searches; determine region, period, industry and the data needed; ask to clarify a topic that is too broad | Yes |
+| F3 | Let the user edit the plan before the start | Yes |
+| F4 | Find sources, remove duplicates, limit pages per site | Yes |
+| F5 | Store the source text, address, publication date and access date | Yes |
+| F6 | Extract claims with a verbatim quote, a type and the period of the data | Yes |
+| F7 | Check in code that the quote is in the stored text | Yes |
+| F8 | Rate source reliability by clear rules | Yes |
+| F9 | Find contradictions and gaps | Yes |
+| F10 | Build a report in which every substantial conclusion is linked to claims | Yes |
+| F11 | Check that a quote really supports the conclusion | Yes |
+| F12 | Keep history and resume interrupted research | Yes |
+| F13 | Export to Markdown | Yes |
+| F14 | Show the cost and number of requests of each research | Yes |
+| F15 | A second search round to close gaps | v2 |
+| F16 | HTTP API on FastAPI | v2 |
+| F17 | Upload of the user's own PDFs | v2+ |
 
-### Нефункциональные
+### Non-functional
 
-| ID | Требование | Целевое значение |
+| ID | Requirement | Target |
 |---|---|---|
-| N1 | Стоимость одного исследования | До $0.50; жёсткий лимит задаётся в настройках |
-| N2 | Стоимость в месяц | До $20 |
-| N3 | Время исследования | До 5 минут (гипотеза, проверим замером) |
-| N4 | Устойчивость | Недоступная страница не останавливает исследование; результат каждого шага сохраняется |
-| N5 | Прозрачность | Все вызовы модели записаны: шаг, модель, токены, цена, ошибка |
-| N6 | Безопасность | Ключи только в `.env`, который не попадает в Git |
-| N7 | Понятность кода | Один шаг конвейера в одном файле; простой Python без сложных фреймворков |
-| N8 | Тестируемость | Основные тесты работают на сохранённых ответах, без интернета и расходов |
+| N1 | Cost of one research | Up to $0.50, with a hard limit in the settings |
+| N2 | Cost per month | Up to $20 |
+| N3 | Duration | Up to 5 minutes (a hypothesis to be measured) |
+| N4 | Resilience | An unavailable page does not stop the research; the result of every step is saved |
+| N5 | Transparency | Every model call is recorded: step, model, tokens, price, error |
+| N6 | Security | Keys only in `.env`, never in Git |
+| N7 | Readable code | One pipeline step per file; plain Python without heavy frameworks |
+| N8 | Testability | The main tests run on saved answers, without internet or cost |
 
-### Как реализуются требования к честности
+### How honesty is enforced
 
-| Требование | Механизм |
+| Requirement | Mechanism |
 |---|---|
-| Не выдумывать источники | Модель не пишет адреса. Она возвращает номер источника, код подставляет адрес из базы. Несуществующий номер отклоняется |
-| Не выдумывать цитаты | Код ищет цитату в сохранённом тексте. Не найдена — утверждение не попадает в отчёт |
-| Не искажать цифры | Код проверяет, что число из утверждения присутствует в цитате; расхождения помечаются |
-| Отличать факты от прогнозов | Обязательное поле «тип»: факт, оценка, прогноз, мнение |
-| Указывать дату | Дата публикации и период данных хранятся отдельно. Нет даты — пишем «дата неизвестна», не угадываем |
-| Не полагаться на один слабый источник | Уровень уверенности вычисляет код по правилам ниже |
-| Показывать нехватку данных | «Недостаточно данных» — допустимый и ожидаемый результат |
+| Do not invent sources | The model returns a source number, the code inserts the address. An unknown number is rejected |
+| Do not invent quotes | The code searches for the quote in the stored text. If it is missing, the claim is dropped |
+| Do not distort numbers | The code checks that a number in the claim is present in the quote and flags mismatches |
+| Tell facts from forecasts | A mandatory type: fact, estimate, forecast, opinion |
+| Give the date | Publication date and data period are stored separately. If there is no date, the report says “unknown” |
+| Do not rely on one weak source | Confidence is calculated by rules in code |
+| Show missing data | “Not enough data” is an acceptable and expected result |
 
-**Правила уверенности** (основа; полный вариант со снижениями — в [ARCHITECTURE.md](ARCHITECTURE.md)):
+**Confidence rules** (basis; the current version is in [Architecture](ARCHITECTURE.md#evidence-analysis)):
 
-| Уровень | Условие |
+| Level | Condition |
 |---|---|
-| Высокая | Не менее 2 независимых источников, хотя бы один с высокой надёжностью, нет неразрешённых противоречий |
-| Средняя | Один источник с высокой надёжностью или 2 независимых со средней |
-| Низкая | Все остальные случаи, где есть хотя бы одно подтверждение, а также любые неразрешённые противоречия |
-| Недостаточно данных | Нет проверенных утверждений |
+| High | At least 2 independent sources, one of them highly reliable, no unresolved contradictions |
+| Medium | One highly reliable source or 2 independent ones of medium reliability |
+| Low | Any other case with at least one confirmation, and any unresolved contradiction |
+| Not enough data | No verified claims |
 
-**Независимость важна.** Десять статей, пересказывающих один отчёт, — это один источник. Поэтому у утверждения есть поле «первоисточник», если он назван в тексте.
+**Independence matters.** Ten articles retelling one report are one source. That is why a claim has an “original source” field.
 
-**Надёжность источника:** высокая, средняя или низкая, с обоснованием. Учитываются тип (официальная статистика, научная работа, СМИ, блог, реклама), первичность, раскрытие методологии, свежесть и коммерческая заинтересованность. Модель определяет признаки, итоговый уровень считает код. Число вроде «87 из 100» не показываем: такая точность была бы ложной.
+**Source reliability** is high, medium or low, with an explanation. The model names the signs, the code calculates the level. A score like “87 out of 100” is never shown: such precision would be false.
 
----
+## 3. Architecture
 
-## 3. Архитектура
-
-Это **модульный монолит**: одно приложение, внутри разделённое на независимые части. Микросервисы здесь добавили бы работу без пользы.
+A **modular monolith**: one application divided into independent parts. Microservices would add work without benefit.
 
 ```mermaid
 flowchart TB
-    U[Пользователь] --> UI[Streamlit: интерфейс]
-    UI --> P[Конвейер: порядок шагов, лимиты, повторы]
-    P --> S1[Планирование]
-    P --> S2[Поиск и отбор]
-    P --> S3[Извлечение]
-    P --> S4[Сопоставление]
-    P --> S5[Отчёт]
-    P --> S6[Проверка]
-    S1 & S3 & S4 & S5 & S6 --> LLM[LLM-клиент]
-    S2 --> SC[Поисковый клиент]
+    U[User] --> UI[Streamlit: interface]
+    UI --> P[Pipeline: order of steps, limits, retries]
+    P --> S1[Planning]
+    P --> S2[Search and selection]
+    P --> S3[Extraction]
+    P --> S4[Comparison]
+    P --> S5[Report]
+    P --> S6[Verification]
+    S1 & S3 & S4 & S5 & S6 --> LLM[LLM client]
+    S2 --> SC[Search client]
     LLM --> C[Claude API]
     SC --> T[Tavily API]
     P --> DB[(SQLite)]
@@ -147,77 +142,73 @@ flowchart TB
     API[FastAPI, v2] -.-> P
 ```
 
-| Компонент | Зачем нужен |
+| Component | Why it is needed |
 |---|---|
-| **Streamlit** | Ввод темы, правка плана, прогресс, отчёт, история |
-| **Конвейер** | Запускает шаги по порядку, сохраняет результат каждого, следит за бюджетом. Позволяет продолжить с места сбоя |
-| **LLM-клиент** | Единственное место, где вызывается Claude. Здесь учёт цены и обработка ошибок. Модель можно сменить, не трогая шаги |
-| **Поисковый клиент** | Единственное место, где вызывается Tavily. При необходимости заменяется на Brave |
-| **Pydantic-схемы** | Описывают, какой JSON должна вернуть модель, и проверяют его. Без них программа ломалась бы на случайном тексте |
-| **Правила проверки** | Обычный код: цитаты, числа, номера источников, уверенность. Не ошибается там, где LLM может |
-| **SQLite** | История и цепочка доказательств |
-| **Промпты в отдельных файлах** | Их видно, легко менять и отслеживать в Git |
+| **Streamlit** | Topic, plan editing, progress, report, history |
+| **Pipeline** | Runs steps in order, saves each result, watches the budget, allows resuming |
+| **LLM client** | The only place that calls Claude: prices and errors are handled here, and the model can be changed without touching the steps |
+| **Search client** | The only place that calls Tavily; can be replaced with Brave |
+| **Pydantic schemas** | Describe the JSON a model must return and validate it |
+| **Verification rules** | Ordinary code: quotes, numbers, source numbers, confidence |
+| **SQLite** | History and the chain of evidence |
+| **Prompts in separate files** | Visible, easy to change and tracked in Git |
 
-### Почему не автономный агент
+### Why not an autonomous agent
 
-Агент сам решает, что искать дальше и когда остановиться. Это гибко, но цена непредсказуема, а ошибку трудно воспроизвести. Здесь последовательность шагов известна заранее, значит, управлять ею должен код.
+An agent decides for itself what to look for and when to stop. That is flexible, but the cost is unpredictable and errors are hard to reproduce. Here the sequence is known in advance, so code should control it. Agent-like behaviour will appear in v2 where it helps: the system will see a gap and decide what to look for, in at most one extra round.
 
-Агентность появится в v2 и там, где она полезна: система увидит пробел в доказательствах и сама решит, что доискать, — не более одного дополнительного раунда. Сравнение двух версий станет хорошим материалом для портфолио.
+### Alternatives
 
-### Альтернативы
-
-| Вместо | Рассмотрено | Решение |
+| Instead of | Considered | Decision |
 |---|---|---|
-| Прямые вызовы API | LangChain, LangGraph | Нет. Скрывают то, что вы хотите изучить, и добавляют слой для отладки |
-| Tavily | Встроенный веб-поиск Claude | Проще, но $10 за 1000 поисков плюс токены результатов и меньше контроля над сохранением текста, на котором держится проверка цитат |
-| Tavily | Brave Search API | Запасной вариант: $5 за 1000 запросов, $5 кредита в месяц. Текст страниц пришлось бы добывать отдельно |
-| SQLite | PostgreSQL | Нет. Один пользователь, сервер не нужен |
-| SQLite | Векторная база | Нет. Утверждения одного исследования целиком помещаются в контекст модели |
-| Streamlit | React | Нет. Второй язык и отдельная сборка |
-| Claude | Бесплатные или локальные LLM | Возможны позже через LLM-клиент. Для старта важнее стабильный JSON и качество анализа |
+| Direct API calls | LangChain, LangGraph | No. They hide what the project is meant to teach and add a layer to debug |
+| Tavily | Claude's built-in web search | Simpler, but $10 per 1,000 searches plus tokens, and less control over the text that quote checks depend on |
+| Tavily | Brave Search API | A fallback: $5 per 1,000 requests, $5 credit a month. Page text would have to be fetched separately |
+| SQLite | PostgreSQL | No. One user, no need for a server |
+| SQLite | Vector database | No. The claims of one research fit in the model's context |
+| Streamlit | React | No. A second language and a separate build |
+| Claude | Free or local models | Possible later through the LLM client. Stable JSON and analysis quality matter more at the start |
 
----
-
-## 4. Движение данных
+## 4. Data flow
 
 ```mermaid
 flowchart LR
-    A[Тема] --> B[План]
-    B --> C{Пользователь подтвердил?}
-    C -->|правки| B
-    C -->|да| D[Источники и их текст]
-    D --> E[Утверждения и цитаты]
-    E --> F{Цитата есть в тексте?}
-    F -->|нет| X[Отклонено, записано в журнал]
-    F -->|да| G[Сопоставление]
-    G --> H[Черновик отчёта]
-    H --> I{Цитата подтверждает вывод?}
-    I -->|нет| J[Вывод удалён или ослаблен]
-    I -->|да| K[Отчёт]
+    A[Topic] --> B[Plan]
+    B --> C{Confirmed by the user?}
+    C -->|edits| B
+    C -->|yes| D[Sources and their text]
+    D --> E[Claims and quotes]
+    E --> F{Quote in the text?}
+    F -->|no| X[Rejected and logged]
+    F -->|yes| G[Comparison]
+    G --> H[Draft report]
+    H --> I{Does the quote support it?}
+    I -->|no| J[Conclusion removed or softened]
+    I -->|yes| K[Report]
     J --> K
 ```
 
-| Шаг | Вход | Кто выполняет | Выход |
+| Step | Input | Done by | Output |
 |---|---|---|---|
-| 1. План | Тема | Sonnet | Вопросы, запросы, рамки: регион, период, термины |
-| 2. Поиск | До 10 запросов | Tavily | Найденные страницы |
-| 3. Отбор | Найденные страницы | Код | До 15 источников: без дублей, с разных сайтов |
-| 4. Извлечение | Текст каждой страницы | Haiku | Утверждения, цитаты, признаки надёжности |
-| 5. Проверка цитат | Утверждения и текст | Код | Только подтверждённые утверждения |
-| 6. Сопоставление | Утверждения | Sonnet | Группы согласия, противоречия, пробелы |
-| 7. Уверенность | Группы и надёжность | Код | Уровень для каждого вывода |
-| 8. Отчёт | Результаты шагов 6–7 | Sonnet | Выводы с номерами утверждений |
-| 9. Проверка выводов | Пары «вывод и цитата» | Sonnet и код | Подтверждено, частично, не подтверждено |
+| 1. Plan | Topic | Sonnet | Questions, searches, scope |
+| 2. Search | Up to 10 queries | Tavily | Pages found |
+| 3. Selection | Pages found | Code | Up to 15 sources from different sites, no duplicates |
+| 4. Extraction | Text of each page | Haiku | Claims, quotes, signs of reliability |
+| 5. Quote check | Claims and text | Code | Only confirmed claims |
+| 6. Comparison | Claims | Sonnet | Agreement, contradictions, gaps |
+| 7. Confidence | Groups and reliability | Code | A level for each conclusion |
+| 8. Report | Results of steps 6–7 | Sonnet | Conclusions with claim numbers |
+| 9. Conclusion check | Conclusion and quote pairs | Sonnet and code | Confirmed, partly, not confirmed |
 
-При сопоставлении модель должна отличать настоящее противоречие от мнимого: разные годы, регионы, валюты или определения рынка.
+When comparing, the model must tell a real contradiction from an apparent one: different years, regions, currencies or market definitions.
 
-### Пример утверждения (данные вымышлены)
+### Sample claim (invented data)
 
 ```json
 {
   "id": "C12",
   "source_id": "S4",
-  "statement": "Рынок X в ЕС оценивался в 10 млрд евро в 2025 году",
+  "statement": "The EU market for X was estimated at EUR 10 billion in 2025",
   "quote": "the EU market for X was estimated at EUR 10 billion in 2025",
   "type": "estimate",
   "data_period": "2025",
@@ -225,193 +216,167 @@ flowchart LR
 }
 ```
 
-### Таблицы SQLite
+### SQLite tables
 
-| Таблица | Что хранит |
+| Table | Content |
 |---|---|
-| `studies` | Тема, статус, текущий шаг, расходы, итоговый отчёт |
-| `questions` | Исследовательские вопросы и запросы |
-| `sources` | Адрес, название, даты, текст, надёжность и её обоснование |
-| `claims` | Утверждение, цитата, тип, период, результат проверки |
-| `evidence` | Утверждение, тип, уровень доказательности, объяснение |
-| `evidence_claims` | Какие утверждения подтверждают его и какие противоречат |
-| `llm_calls` | Модель, токены, цена, время, ошибка |
+| `studies` | Topic, status, current step, cost, final report |
+| `questions` | Research questions and searches |
+| `sources` | Address, title, dates, text, reliability and its reasons |
+| `claims` | Claim, quote, type, period, result of the check |
+| `evidence` | Statement, type, strength, explanation |
+| `evidence_claims` | Which claims support it and which contradict it |
+| `llm_calls` | Model, tokens, price, time, error |
 
-`evidence_claims` — ключевая таблица: именно она делает отчёт проверяемым.
+`evidence_claims` is the key table: it is what makes a report verifiable.
 
----
+## 5. APIs and services
 
-## 5. API и сервисы
-
-| Сервис | Зачем | Цена | Нужен для MVP |
+| Service | Purpose | Price | Needed for the MVP |
 |---|---|---|---|
-| **Claude API** | Планирование, извлечение, анализ | По токенам; минимальная покупка $5, бесплатного тарифа нет | Да |
-| **Tavily** | Поиск и текст страниц | 1000 кредитов в месяц бесплатно, без карты | Да |
-| **GitHub** | Контроль версий, портфолио, автотесты | Бесплатно | Да |
-| **Streamlit Community Cloud** | Публичная демонстрация | Бесплатно; приложение засыпает после 12 часов без посещений | Этап 6 |
+| **Claude API** | Planning, extraction, analysis | Per token; minimum purchase $5, no free plan | Yes |
+| **Tavily** | Search and page text | 1,000 credits a month free, no card | Yes |
+| **GitHub** | Version control, portfolio, automated tests | Free | Yes |
+| **Streamlit Community Cloud** | Public demo | Free; the app sleeps after 12 hours without visits | Stage 6 |
 
-**Библиотеки Python:** `anthropic`, `tavily-python`, `pydantic`, `streamlit`, `python-dotenv`, `pytest`. Для SQLite хватит встроенного модуля `sqlite3`. В v2 добавятся `fastapi` и `uvicorn`.
+**Python libraries:** `anthropic`, `tavily-python`, `pydantic`, `streamlit`, `python-dotenv`, `pytest`. SQLite needs only the built-in `sqlite3`. Version 2 will add `fastapi` and `uvicorn`.
 
-На вашем компьютере стоят Python 3.14.6 и Git 2.55. Совместимость библиотек с Python 3.14 проверим на этапе 0; запасной вариант — Python 3.13.
+**Technical note:** Claude's built-in Citations cannot be combined with strict JSON output. The project needs JSON, so its own code verifies the quotes.
 
-**Техническая особенность:** встроенные цитаты Claude (Citations) нельзя включить вместе со строгим JSON-форматом ответа. Нам нужен JSON, поэтому цитаты проверяет собственный код.
+## 6. Project structure
 
----
+The current structure is described in [Architecture](ARCHITECTURE.md). `tests` answers “does the code work?”, `evals` answers “is the result good?”. For AI products these are different questions.
 
-## 6. Структура проекта
+## 7. Cost
 
-Актуальная структура и состояние модулей описаны в [ARCHITECTURE.md](ARCHITECTURE.md).
+### Prices per million tokens
 
-`tests` отвечает на вопрос «код работает?», `evals` — «результат хороший?». Для AI-продуктов это разные вещи, и наличие второго заметно выделяет проект.
-
----
-
-## 7. Стоимость
-
-### Цены за миллион токенов
-
-| Модель | Вход | Выход | Роль |
+| Model | Input | Output | Role |
 |---|---|---|---|
-| Haiku 5.5 | $0.10 | $0.50 | Извлечение и оценка источников (запросы до 100 тыс. токенов) |
-| Sonnet 5.6 | $2 | $10 | План, сопоставление, отчёт |
-| Opus 5.6 | $4 | $20 | Сравнить на этапе оценки качества |
+| Haiku 5.5 | $0.10 | $0.50 | Extraction and source rating (requests up to 100,000 tokens) |
+| Sonnet 5.6 | $2 | $10 | Plan, comparison, report |
+| Opus 5.6 | $4 | $20 | For comparison during evaluation |
 
-### Расчёт одного исследования
+### Cost of one research
 
-5–10 вопросов, 10 поисков, 15 источников. Строки с пометкой «замер» измерены 24.12.2026, остальное — оценка.
+Standard depth, measured step by step on 24 December 2026, before v1.1:
 
-| Шаг | Вход, тыс. | Выход, тыс. | Модель | Цена |
-|---|---|---|---|---|
-| План (замер, 5 тем) | — | — | Sonnet | $0.033 |
-| Извлечение, 15 страниц (замер, 2 темы) | — | — | Haiku | $0.042 |
-| Оценка источников (замер, 3 темы) | — | — | Haiku | $0.015 |
-| Сопоставление (замер, 2 темы) | — | — | Sonnet | $0.064 |
-| Отчёт (замер, 2 темы) | — | — | Sonnet | $0.055 |
-| Проверка выводов (замер, 2 темы) | — | — | Sonnet | $0.038 |
-| **Итого** | | | | **$0.247** |
-| **С запасом 30% на повторы** | | | | **≈ $0.32** |
+| Step | Topics measured | Model | Price |
+|---|---|---|---|
+| Plan | 5 | Sonnet | $0.033 |
+| Extraction, 15 pages | 2 | Haiku | $0.042 |
+| Source rating | 3 | Haiku | $0.015 |
+| Comparison | 2 | Sonnet | $0.064 |
+| Report | 2 | Sonnet | $0.055 |
+| Conclusion check | 2 | Sonnet | $0.038 |
+| **Total** | | | **$0.247** |
+| **With a 30% margin for retries** | | | **≈ $0.32** |
 
-### Варианты
+### Options
 
-| Модель для анализа | За исследование с запасом | Исследований на $20 |
+| Analysis model | Per research, with margin | Research runs for $20 |
 |---|---|---|
-| Haiku 5.5 | ≈ $0.07 | Ограничивает Tavily: около 76 |
-| **Sonnet 5.6 (рекомендация)** | **≈ $0.32** | **около 62** |
-| Opus 5.6 | ≈ $0.73 | около 27 |
+| Haiku 5.5 | ≈ $0.07 | About 76, limited by Tavily |
+| **Sonnet 5.6 (recommended)** | **≈ $0.32** | **about 62** |
+| Opus 5.6 | ≈ $0.73 | about 27 |
 
-**Tavily:** 10 базовых поисков — 10 кредитов, плюс до 3 кредитов на отдельное извлечение 15 страниц. Итого до 13 (до 15, если вопросов 9–10), то есть около 66–76 исследований в месяц бесплатно.
+**Tavily:** up to 13–15 credits per research, so about 66–76 runs a month for free.
 
-**Ожидаемо:** 20 исследований в месяц обойдутся примерно в $8. Старт — $5 на Claude API.
+### Protection against overspending
 
-### Защита от перерасхода
+1. Prepaid Claude API without automatic top-up.
+2. A limit per research in code, checked before every call.
+3. Tavily without pay-as-you-go: when the credits run out, requests simply stop.
+4. Development on saved answers, debugging on Haiku.
 
-1. Предоплата Claude API без автопополнения.
-2. Лимит на исследование в коде: перед каждым вызовом проверяются накопленные расходы.
-3. Tavily без оплаты по факту: после исчерпания кредитов запросы просто остановятся.
-4. Разработка на сохранённых ответах, отладка на Haiku.
+## 8. Risks
 
----
-
-## 8. Риски
-
-| Риск | Вероятность | Влияние | Что делаем |
+| Risk | Likelihood | Impact | Response |
 |---|---|---|---|
-| Цитата настоящая, но не подтверждает вывод | Высокая | Высокое | Отдельная проверка выводов, ручная выборка, доступ к цитате в интерфейсе |
-| Рыночные прогнозы взяты из рекламных пресс-релизов | Высокая | Высокое | Учёт коммерческой заинтересованности; без методологии надёжность не выше средней |
-| Много перепечаток одного отчёта | Высокая | Высокое | Поле первоисточника, подсчёт независимых источников |
-| Мнимые противоречия из-за разных определений | Высокая | Среднее | Сравниваем период, регион, валюту и определение |
-| Страница недоступна, пустая или за платным доступом | Высокая | Среднее | Пропускаем, записываем причину, берём следующую |
-| Дата неизвестна (у Tavily это бета-функция) | Высокая | Среднее | Ищем дату в тексте; иначе «неизвестна» |
-| Вредные инструкции на странице (prompt injection) | Средняя | Высокое | Текст страницы передаётся как данные; у шага извлечения нет инструментов; результат ограничен схемой |
-| Длинная страница обрезана, важное потеряно | Средняя | Среднее | Лимит на страницу и видимая пометка об обрезке |
-| JSON не соответствует схеме, отказ модели | Низкая | Среднее | Проверка причины остановки, одна повторная попытка, затем понятная ошибка |
-| Цены, лимиты или API изменятся | Средняя | Среднее | Клиенты изолированы, версии библиотек закреплены |
-| Посторонние израсходуют бюджет через публичную демонстрацию | Высокая при публикации | Высокое | Публично только готовые исследования; запуск новых — по паролю |
-| Авторские права | Средняя | Среднее | В отчёте короткие цитаты и ссылки; полные тексты не публикуем |
-| Проект разрастётся | Высокая | Высокое | Новые функции только после критериев готовности MVP |
+| A quote is real but does not support the conclusion | High | High | Separate check, manual sample, quotes visible in the interface |
+| Market forecasts come from promotional press releases | High | High | Commercial interest is considered; no method, no high rating |
+| Many reprints of one report | High | High | “Original source” field, counting independent sources |
+| Apparent contradictions caused by different definitions | High | Medium | Compare period, region, currency and definition |
+| A page is unavailable, empty or paywalled | High | Medium | Skip it, log the reason, take the next one |
+| Unknown date (a beta feature in Tavily) | High | Medium | Say “unknown” |
+| Malicious instructions on a page (prompt injection) | Medium | High | Page text is passed as data; the extraction step has no tools; output is limited by a schema |
+| A long page is cut and something important is lost | Medium | Medium | A limit per page and a visible note |
+| JSON does not match the schema, or the model refuses | Low | Medium | One retry, then a clear error |
+| Prices, limits or APIs change | Medium | Medium | Clients are isolated, versions pinned |
+| Strangers spend the budget through a public demo | High if published | High | Publish only finished research; new runs behind a password |
+| Copyright | Medium | Medium | Short quotes and links; full texts are not published |
+| The project keeps growing | High | High | New features only after the MVP criteria are met |
 
----
+## 9. Development plan
 
-## 9. План разработки
+Each stage ends with something that works. The next one starts when the last column is true.
 
-Каждый этап заканчивается работающим результатом. Переходим дальше, когда выполнено условие в последнем столбце.
-
-| Этап | Что делаем | Чему вы научитесь | Готово, когда |
+| Stage | What | What it teaches | Done when |
 |---|---|---|---|
-| **0. Основа** | Структура, окружение, ключи, Git | Виртуальное окружение, `.env`, Git | Проходит по одному тестовому запросу к Claude и Tavily; ключей нет в Git |
-| **1. Проверка идеи** | Тема → план → поиск → утверждения с цитатами, в терминале | API, JSON, Pydantic, промпты | На 3 темах все принятые цитаты найдены в текстах; измерена реальная цена |
-| **2. Анализ и отчёт** | Надёжность, противоречия, уверенность, отчёт, проверка выводов | Цепочки LLM, правила и модели вместе | Из темы получается отчёт, где каждый вывод прослеживается до цитаты |
-| **3. Хранение и надёжность** | SQLite, продолжение после сбоя, лимит расходов | Базы данных, обработка ошибок | Прерванное исследование продолжается без повторной оплаты готовых шагов |
-| **4. Интерфейс** | Правка плана, прогресс, отчёт, история, экспорт | Streamlit | Весь сценарий проходит без терминала. **MVP готов** |
-| **5. Оценка качества** | 10 тестовых тем, метрики, сравнение моделей | Оценка AI-систем | Выполнены критерии раздела 10 |
-| **6. Портфолио** | README, схема, примеры, автотесты, демонстрация | GitHub Actions, публикация | Посторонний понимает проект из README и запускает его по инструкции |
-| **7. v2** | FastAPI, второй раунд поиска по пробелам | REST API, агентное поведение | API запускает исследование; польза второго раунда измерена |
+| **0. Foundation** | Structure, environment, keys, Git | Virtual environment, `.env`, Git | One test request to Claude and Tavily works; no keys in Git |
+| **1. Testing the idea** | Topic → plan → search → claims with quotes, in the terminal | API, JSON, Pydantic, prompts | On 3 topics all accepted quotes are found; the real price is known |
+| **2. Analysis and report** | Reliability, contradictions, confidence, report, check | LLM chains, rules and models together | Every conclusion can be traced to a quote |
+| **3. Storage and resilience** | SQLite, resuming, spending limit | Databases, error handling | Interrupted research continues without paying again |
+| **4. Interface** | Plan editing, progress, report, history, export | Streamlit | The whole scenario works without a terminal. **MVP ready** |
+| **5. Quality evaluation** | 10 test topics, metrics, model comparison | Evaluating AI systems | The criteria in section 10 are met |
+| **6. Portfolio** | README, diagram, examples, automated tests, demo | GitHub Actions, publishing | A stranger understands and starts the project |
+| **7. v2** | FastAPI, second search round | REST API, agent-like behaviour | The API starts research; the benefit of the second round is measured |
 
-Самый рискованный этап — первый: он проверяет, извлекаются ли из реальных страниц полезные и точные утверждения. Поэтому интерфейс и база идут после него.
+Stage 1 is the riskiest: it tests whether useful and accurate claims can be extracted from real pages. That is why the interface and the database come later.
 
----
+## 10. Success criteria
 
-## 10. Критерии успеха
+### Quality (on 10 test topics)
 
-### Качество (на 10 тестовых темах)
+The topics must include a disputed one, one with outdated data and one with almost no data.
 
-Среди тем обязательно есть спорная, с устаревшими данными и такая, по которой данных почти нет.
-
-| Критерий | Порог |
+| Criterion | Threshold |
 |---|---|
-| Адреса в отчёте получены из реального поиска | 100% |
-| Цитаты дословно есть в сохранённом тексте | 100% |
-| Существенные выводы связаны с утверждениями | 100% |
-| Вывод действительно подтверждён цитатой (ручная проверка 50 пар) | Не менее 90% |
-| Тип утверждения определён верно (ручная проверка 50) | Не менее 85% |
-| Заранее заложенные противоречия найдены | Не менее 4 из 5 |
-| По теме без данных система признаёт нехватку доказательств | Да |
+| Addresses in the report come from real search | 100% |
+| Quotes are in the stored text word for word | 100% |
+| Substantial conclusions are linked to claims | 100% |
+| A conclusion is really supported by its quote (50 pairs checked by hand) | At least 90% |
+| The claim type is correct (50 checked by hand) | At least 85% |
+| Planted contradictions are found | At least 4 of 5 |
+| On a topic without data the system admits the lack of evidence | Yes |
 
-### Продукт
+### Product
 
-- 9 из 10 исследований завершаются без ручного вмешательства.
-- Средняя цена не выше $0.50.
-- Отчёт читается без знания внутреннего устройства системы.
+- 9 of 10 runs finish without manual help.
+- The average price is at most $0.50.
+- The report can be read without knowing how the system works.
 
-### Портфолио
+### Portfolio
 
-- Публичный репозиторий с README, схемой и 3 примерами отчётов.
-- Опубликованы метрики, включая неудачные случаи.
-- Вы можете без подсказок объяснить путь данных, роль каждого компонента и выбор конвейера вместо агента.
+- A public repository with a README, a diagram and 3 sample reports.
+- Metrics are published, including failures.
+- The author can explain the data flow, the role of each component and the choice of a pipeline over an agent.
 
----
+## 11. Recommended MVP
 
-## 11. Рекомендуемый MVP
+**A local Streamlit application with a nine-step pipeline, Claude, Tavily and SQLite.** These are stages 0–4.
 
-**Локальное приложение на Streamlit с конвейером из девяти шагов, Claude, Tavily и SQLite.** Это этапы 0–4.
-
-| Входит | Не входит |
+| Included | Not included |
 |---|---|
-| Три режима глубины, обычный: 5–10 вопросов, 10 поисков, 15 источников | Свои настройки каждого лимита |
-| Правка плана пользователем | Диалог с отчётом |
-| Проверка цитат кодом и выводов моделью | Второй раунд поиска |
-| Противоречия, пробелы, уверенность | FastAPI, Docker, учётные записи |
-| История, экспорт в Markdown и PDF, учёт расходов | Векторная база, несколько агентов |
+| Three depths; standard means 5–10 questions, 10 searches, 15 sources | Custom settings for every limit |
+| Plan editing | A conversation with the report |
+| Quotes checked by code, conclusions by a model | A second search round |
+| Contradictions, gaps, confidence | FastAPI, Docker, user accounts |
+| History, Markdown and PDF export, cost tracking | Vector database, several agents |
 
-### Почему начать именно с этого
+### Why start here
 
-1. **Сразу проверяется главное.** Ценность продукта — в доказуемости, поэтому проверка цитат и противоречия входят в первую версию. Без них получился бы ещё один пересказчик веб-страниц.
-2. **Умещается в бюджет.** Около $0.32 за исследование.
-3. **Посильно для обучения.** Обычный Python, один процесс, каждый шаг можно открыть и понять.
-4. **Не придётся переписывать.** Конвейер не знает об интерфейсе, поэтому FastAPI позже подключится к тому же коду.
-5. **Хорошо защищается на интервью.** Есть чёткий ответ на вопрос «почему без агента и LangChain» и измеримые доказательства качества.
+1. **It tests the main thing first.** The value lies in evidence, so quote checks and contradictions belong in the first version. Without them this would be one more tool that retells web pages.
+2. **It fits the budget.** About $0.32 per research.
+3. **It is manageable for learning.** Plain Python, one process, and every step can be opened and understood.
+4. **Nothing has to be rewritten.** The pipeline knows nothing about the interface, so FastAPI can later use the same code.
+5. **It is easy to defend.** There is a clear answer to “why no agent and no LangChain” and measurable evidence of quality.
 
-### Почему FastAPI отложен
+## Sources
 
-Вы указали его в предпочтительном стеке, и он останется в проекте. Но в MVP интерфейс и конвейер работают в одном процессе; FastAPI потребовал бы второй процесс, фоновые задачи и опрос статуса ещё до того, как доказана ценность ядра. Если показать FastAPI в портфолио важнее, чем быстрее получить MVP, его можно перенести между этапами 4 и 5.
-
----
-
-## Источники
-
-- [Цены Claude API](https://platform.claude.com/docs/en/about-claude/pricing)
-- [Structured outputs: JSON по схеме и несовместимость с Citations](https://platform.claude.com/docs/en/build-with-claude/structured-outputs)
-- [Кредиты Tavily](https://docs.tavily.com/documentation/api-credits)
-- [Параметры поиска Tavily](https://docs.tavily.com/documentation/api-reference/endpoint/search)
-- [Цены Brave Search API](https://api-dashboard.search.brave.com/documentation/pricing)
-- [Ограничения Streamlit Community Cloud](https://docs.streamlit.io/deploy/streamlit-community-cloud/manage-your-app)
+- [Claude API pricing](https://platform.claude.com/docs/en/about-claude/pricing)
+- [Structured outputs and their incompatibility with Citations](https://platform.claude.com/docs/en/build-with-claude/structured-outputs)
+- [Tavily credits](https://docs.tavily.com/documentation/api-credits)
+- [Tavily search parameters](https://docs.tavily.com/documentation/api-reference/endpoint/search)
+- [Brave Search API pricing](https://api-dashboard.search.brave.com/documentation/pricing)
+- [Streamlit Community Cloud limits](https://docs.streamlit.io/deploy/streamlit-community-cloud/manage-your-app)

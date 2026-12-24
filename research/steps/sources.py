@@ -1,4 +1,4 @@
-"""Обработка источников: найденные страницы → отобранные источники с полным текстом."""
+"""Source processing: pages found → selected sources with full text."""
 
 import logging
 
@@ -11,18 +11,18 @@ logger = logging.getLogger(__name__)
 
 MAX_SOURCES = 15
 MAX_PER_SITE = 2
-MIN_TEXT_CHARS = 500  # короче обычно бывает заглушка: «включите JavaScript», «войдите»
-SEARCH_TEXT_CHARS = 10_000  # длиннее этого поиск обрезает текст, не предупреждая
-MAX_TEXT_CHARS = 40_000  # защита от расходов на очень длинных страницах
+MIN_TEXT_CHARS = 500  # anything shorter is usually a stub: "enable JavaScript", "sign in"
+SEARCH_TEXT_CHARS = 10_000  # beyond this the search cuts the text without warning
+MAX_TEXT_CHARS = 40_000  # protection against the cost of very long pages
 
 
 def collect_sources(
     found: SearchReport, engine: SearchEngine, max_sources: int = MAX_SOURCES
 ) -> list[Source]:
-    """Отобрать страницы, получить их полный текст и присвоить номера S1, S2...
+    """Select pages, get their full text and assign numbers S1, S2...
 
-    Дубли уже убрал Search Engine. Здесь код пропускает страницы без текста и
-    ограничивает число страниц с одного сайта.
+    The search engine has already removed duplicates. Here code skips pages without text and
+    limits the number of pages per site.
     """
     selected = _select(found.results, max_sources)
     if not selected:
@@ -54,7 +54,7 @@ def _select(results: list[SearchResult], max_sources: int) -> list[SearchResult]
 def _build_source(number: str, result: SearchResult, full: PageText | None) -> Source:
     raw_text, read_at = result.text or "", result.retrieved_at
     truncated = len(raw_text) >= SEARCH_TEXT_CHARS
-    # Иногда вместо полного текста приходит заглушка: берём более длинный вариант.
+    # Sometimes a stub comes instead of the full text: take the longer version.
     if full and len(full.text) >= len(raw_text):
         raw_text, read_at, truncated = full.text, full.retrieved_at, False
     text = clean_page(raw_text)
@@ -63,7 +63,7 @@ def _build_source(number: str, result: SearchResult, full: PageText | None) -> S
         url=result.url,
         site=result.site,
         title=clean_page(result.title),
-        # Цитаты проверяются по тому же тексту, который увидит модель.
+        # Quotes are checked against the same text the model will see.
         text=text[:MAX_TEXT_CHARS],
         truncated=truncated or len(text) > MAX_TEXT_CHARS,
         accessed_at=read_at,

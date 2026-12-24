@@ -1,8 +1,8 @@
-"""Evidence Analysis: что источники говорят за и против каждого утверждения.
+"""Evidence analysis: what sources say for and against each claim.
 
-Модель только сопоставляет номера утверждений. Формулировки, цитаты и адреса берутся из
-базы исследования, уровень доказательности считают правила из research/rules.py.
-Поэтому на этом шаге не может появиться новый факт, цитата или источник.
+The model only matches claim numbers. Wording, quotes and addresses come from the research
+data, and the rules in research/rules.py calculate the evidence strength. That is why no new
+fact, quote or source can appear at this step.
 """
 
 import logging
@@ -10,7 +10,7 @@ from datetime import date
 from itertools import combinations, product
 from typing import Literal
 
-from pydantic import BaseModel
+from pydantic import BaseModel, ConfigDict
 
 from research import rules
 from research.clients.llm import LLMClient
@@ -40,6 +40,11 @@ LEVEL_NAMES = {
 RELIABILITY_NAMES = {"high": "высокая", "medium": "средняя", "low": "низкая"}
 
 
+def ask_for_every_field(schema: dict) -> None:
+    """The model must also fill in fields that have a default value."""
+    schema["required"] = list(schema["properties"])
+
+
 class ContradictionDraft(BaseModel):
     claim_id: str
     reason: Literal["genuine"] | DifferenceKind
@@ -52,10 +57,14 @@ class GroupDraft(BaseModel):
 
 
 class HypothesisDraft(BaseModel):
+    model_config = ConfigDict(json_schema_extra=ask_for_every_field)
+
     hypothesis_id: str
     claim_type: Literal["fact", "forecast", "opinion"]
     supporting_claim_ids: list[str]
     contradicting: list[ContradictionDraft]
+    together_claim_ids: list[str] = []
+    partial_claim_ids: list[str] = []
 
 
 class MappingDraft(BaseModel):
@@ -66,6 +75,19 @@ class MappingDraft(BaseModel):
     same_origin: list[list[str]]
 
 
+class RecheckAnswer(BaseModel):
+    item_id: str
+    status: Literal["confirmed", "partly", "refuted", "absent"]
+    supporting_claim_ids: list[str]
+    together_claim_ids: list[str]
+    partial_claim_ids: list[str]
+    contradicting_claim_ids: list[str]
+
+
+class RecheckDraft(BaseModel):
+    answers: list[RecheckAnswer]
+
+
 def analyze_evidence(
     claims: list[Claim],
     sources: list[Source],
@@ -74,8 +96,8 @@ def analyze_evidence(
     model: str,
     today: date | None = None,
 ) -> EvidenceAnalysis:
-    """Построить Evidence Mapping. `claims` должны пройти `verify_quotes`."""
-    # Без проверенной цитаты утверждение не может быть доказательством.
+    """Build the evidence map. `claims` must have passed `verify_quotes`."""
+    # Without a verified quote a claim cannot be evidence.
     claims = [claim for claim in claims if claim.quote_verified]
     draft = MappingDraft(groups=[], hypotheses=[], same_origin=[])
     if claims:
@@ -99,7 +121,7 @@ def analyze_evidence(
             item_id=f"E{len(used_as_main)}",
             question_id=main.question_id,
             text=main.statement,
-            # Оценка величины — тоже утверждение о действительности, а не прогноз.
+            # An estimate of a quantity is also a statement about reality, not a forecast.
             claim_type="fact" if main.type == "estimate" else main.type,
             supporting=[main.id, *group.supporting_claim_ids],
             contradicting=group.contradicting,
@@ -115,8 +137,90 @@ def analyze_evidence(
             claim_type=answer.claim_type if answer else "opinion",
             supporting=answer.supporting_claim_ids if answer else [],
             contradicting=answer.contradicting if answer else [],
+            together=answer.together_claim_ids if answer else [],
+            partial=answer.partial_claim_ids if answer else [],
         )
     return builder.finish(plan)
+
+
+def recheck_unconfirmed(
+    analysis: EvidenceAnalysis,
+    claims: list[Claim],
+    sources: list[Source],
+    plan: ResearchPlan,
+    llm: LLMClient,
+    model: str,
+    today: date | None = None,
+) -> EvidenceAnalysis:
+    """Check every "not enough data" against all collected claims.
+
+    The first pass picks the main points and may miss an answer made of two quotes or found under
+    another question. Again the model names only claim numbers, while the code sets the level and
+    the quotes.
+    """
+    if not analysis.evidence_map or not claims:
+        return analysis
+    doubtful = [item for item in analysis.evidence_map
+                if item.question_id is None and item.evidence_strength == "insufficient"]
+    answered = {claim.question_id for claim in claims}
+    unanswered = [q for q in plan.research_questions if q.id not in answered]
+    if not doubtful and not unanswered:
+        return analysis
+
+    listed = "\n".join([*(f"{item.id}. {item.claim}" for item in doubtful),
+                        *(f"{question.id}. {question.text}" for question in unanswered)])
+    draft = llm.ask(
+        step="recheck",
+        model=model,
+        system=load_prompt("recheck"),
+        prompt=(f"Тема: {plan.research_topic}\n\nПоложения:\n{listed}\n\n"
+                f"{isolate_page('Все собранные утверждения', _list_claims(claims, sources))}"),
+        output_type=RecheckDraft,
+    )
+    answers = {answer.item_id: answer for answer in draft.answers}
+    builder = _Builder(claims, sources, analysis.same_origin, (today or date.today()).year)
+    changed = {}
+    for item in doubtful:
+        answer = answers.get(item.id)
+        if answer is None or answer.status == "absent":
+            continue
+        # "Partly" never becomes "yes", whatever the model listed as support.
+        partly = answer.status == "partly"
+        direct = [] if partly or answer.status == "refuted" else answer.supporting_claim_ids
+        together = [] if partly or answer.status == "refuted" else answer.together_claim_ids
+        extra = [*answer.supporting_claim_ids, *answer.together_claim_ids] if partly else []
+        against = dict.fromkeys(
+            [*(ref.claim_id for ref in item.contradicting_sources), *answer.contradicting_claim_ids]
+        )
+        # A claim in favour outweighs an old record against: otherwise they would cancel out.
+        against = [i for i in against if i not in {*direct, *together}]
+        builder.add(
+            item_id=item.id, question_id=None, text=item.claim, claim_type=item.claim_type,
+            supporting=direct, together=together,
+            partial=[*answer.partial_claim_ids, *extra],
+            contradicting=[ContradictionDraft(claim_id=i, reason="genuine") for i in against],
+        )
+        changed[item.id] = builder.items[-1]
+        logger.info("Повторная сверка: %s — %s", item.id, answer.status)
+
+    found = {}  # questions whose answer was found among claims for other questions
+    for question in unanswered:
+        answer = answers.get(question.id)
+        if answer and answer.status in ("confirmed", "partly"):
+            ids = [*answer.supporting_claim_ids, *answer.together_claim_ids, *answer.partial_claim_ids]
+            if known := builder.known(ids):
+                found[question.id] = [claim.id for claim in known]
+
+    items = [changed.get(item.id, item) for item in analysis.evidence_map]
+    known_pairs = {(r.source_ids, r.kind) for r in analysis.relations}
+    builder.items = items
+    return analysis.model_copy(update={
+        "evidence_map": items,
+        "relations": [*analysis.relations,
+                      *(r for key, r in builder.relations.items() if key not in known_pairs)],
+        "gaps": builder.find_gaps(plan, found),
+        "limitations": builder.find_limitations(),
+    })
 
 
 def _build_prompt(claims: list[Claim], sources: list[Source], plan: ResearchPlan) -> str:
@@ -124,18 +228,8 @@ def _build_prompt(claims: list[Claim], sources: list[Source], plan: ResearchPlan
     hypotheses = "\n".join(
         f"H{number}. {item.hypothesis}" for number, item in enumerate(plan.key_metrics, 1)
     )
-    by_id = {source.id: source for source in sources}
-    lines = []
-    for claim in claims:
-        source = by_id[claim.source_id]
-        details = [claim.question_id, source.id, source.site, claim.type,
-                   f"период: {claim.data_period or 'не указан'}"]
-        if claim.original_source:
-            details.append(f"данные: {claim.original_source}")
-        lines.append(f"{claim.id} [{'; '.join(details)}]\n{claim.statement}\nЦитата: {claim.quote}")
-    methods = [f"{s.id}: {s.methodology_quote}" for s in sources if s.methodology_quote]
-    text = "\n\n".join(lines)
-    if methods:
+    text = _list_claims(claims, sources)
+    if methods := [f"{s.id}: {s.methodology_quote}" for s in sources if s.methodology_quote]:
         text += "\n\nМетодика источников:\n" + "\n".join(methods)
     return (
         f"Тема: {plan.research_topic}\nГеография: {plan.scope.geography}\n"
@@ -144,8 +238,42 @@ def _build_prompt(claims: list[Claim], sources: list[Source], plan: ResearchPlan
     )
 
 
+def _list_claims(claims: list[Claim], sources: list[Source]) -> str:
+    by_id = {source.id: source for source in sources}
+    lines = []
+    for claim in claims:
+        source = by_id[claim.source_id]
+        details = [claim.question_id, source.id, source.site, claim.type,
+                   f"период: {claim.data_period or 'не указан'}"]
+        if claim.original_source:
+            details.append(f"данные: {claim.original_source}")
+        note = f"\nОговорка на странице: {claim.context_note}" if claim.context_note else ""
+        lines.append(f"{claim.id} [{'; '.join(details)}]\n{claim.statement}{note}\n"
+                     f"Цитата: {claim.quote}")
+    return "\n\n".join(lines)
+
+
+def describe_gap(item: EvidenceItem) -> str:
+    """"No data", "partly confirmed" and "sources object" are different things."""
+    if item.contradicting_sources and item.partial_sources:
+        return (f"{item.id}: источники расходятся (частично за — "
+                f"{_source_list(item.partial_sources)}; против — "
+                f"{_source_list(item.contradicting_sources)}): «{item.claim}»")
+    if item.contradicting_sources:
+        ids = _source_list(item.contradicting_sources)
+        return f"{item.id}: источники говорят обратное ({ids}) о положении «{item.claim}»"
+    if item.partial_sources:
+        ids = _source_list(item.partial_sources)
+        return f"{item.id}: подтверждено лишь частично ({ids}): «{item.claim}»"
+    return f"{item.id}: недостаточно данных для утверждения «{item.claim}»"
+
+
+def _source_list(refs: list[SourceRef]) -> str:
+    return ", ".join(dict.fromkeys(ref.source_id for ref in refs))
+
+
 class _Builder:
-    """Собирает результат по одному утверждению, проверяя каждый номер от модели."""
+    """Builds the result for one statement, checking every number the model gave."""
 
     def __init__(
         self, claims: list[Claim], sources: list[Source], same_origin: list[list[str]], year: int
@@ -166,56 +294,78 @@ class _Builder:
         claim_type: str,
         supporting: list[str],
         contradicting: list[ContradictionDraft],
+        together: list[str] = (),
+        partial: list[str] = (),
     ) -> None:
+        # One claim is not a comparison: it either supports itself or it does not.
+        together = [i for i in dict.fromkeys(together) if i in self.claims and i not in supporting]
+        if len(together) == 1:
+            supporting, together = [*supporting, *together], []
         reasons = {item.claim_id: item.reason for item in contradicting}
-        # У главного утверждения есть собственная цитата, поэтому оно всегда «за».
+        # The main claim has its own quote, so it is always in favour.
         main_id = supporting[0] if question_id else None
-        # Утверждение, названное и «за», и «против», ничего не доказывает.
-        both = (set(supporting) & set(reasons)) - {main_id}
-        pro = self._known([i for i in supporting if i not in both])
-        contra = self._known([i for i in reasons if i not in both and i != main_id])
+        # A claim named both for and against proves nothing.
+        both = ({*supporting, *together} & set(reasons)) - {main_id}
+        pro = self.known([i for i in supporting if i not in both])
+        chain = [] if both & set(together) else self.known(together)
+        contra = self.known([i for i in reasons if i not in both and i != main_id])
 
         accepted = rules.ACCEPTED_TYPES[claim_type]
-        wrong_type = [claim for claim in pro if claim.type not in accepted]
+        wrong_type = [claim for claim in [*pro, *chain] if claim.type not in accepted]
         pro = [claim for claim in pro if claim.type in accepted]
+        # A chain holds on every link: if one drops out, the conclusion no longer follows.
+        if any(claim.type not in accepted for claim in chain):
+            chain = []
 
-        # Разные годы, страны и определения — не противоречие, а разные измерения.
+        # Different years, countries and definitions are different measurements, not a
+        # contradiction.
         disputes = []
         differing = []
         for claim in contra:
-            kind = self._check_reason(reasons[claim.id], claim, pro)
+            kind = self._check_reason(reasons[claim.id], claim, [*pro, *chain])
             if kind in ("genuine", "method"):
                 disputes.append(claim)
             if kind != "genuine":
                 differing.append((claim, kind))
         for claim, kind in differing:
-            if pro and claim.source_id != pro[0].source_id:
+            first = next(iter([*pro, *chain]), None)
+            if first and claim.source_id != first.source_id:
                 self.differences.append(
                     SourceDifference(evidence_id=item_id, kind=kind,
-                                     source_ids=(pro[0].source_id, claim.source_id))
+                                     source_ids=(first.source_id, claim.source_id))
                 )
 
         pro_groups, contra_groups = self._independent(pro), self._independent(disputes)
-        outdated = bool(pro) and all(self._is_outdated(claim) for claim in pro)
+        shown = [*pro, *chain]
+        # A document in force does not become outdated over time the way statistics do.
+        settled = [c for c in pro if rules.is_settled(c, self.sources[c.source_id])]
+        outdated = bool(shown) and not settled and all(self._is_outdated(c) for c in shown)
+        levels = [self._best(group, pro) for group in pro_groups]
+        if chain:
+            levels.append(self._weakest(chain))
         strength = rules.rate_strength(
-            claim_type,
-            [self._best(group, pro) for group in pro_groups],
-            [self._best(group, disputes) for group in contra_groups],
-            outdated,
+            claim_type, levels, [self._best(group, disputes) for group in contra_groups],
+            outdated, bool(settled),
         )
+        used = {claim.id for claim in [*shown, *disputes]}
+        # Opinions and forecasts do not prove a fact, but they cannot be ignored: partial data.
+        extra = [] if question_id else [claim.id for claim in wrong_type]
+        partly = [claim for claim in self.known([*partial, *extra]) if claim.id not in used]
         self.items.append(
             EvidenceItem(
                 id=item_id,
                 question_id=question_id,
                 claim=text,
                 claim_type=claim_type,
-                supporting_sources=[self._ref(claim) for claim in pro],
+                supporting_sources=[self._ref(claim) for claim in shown],
                 contradicting_sources=[self._ref(claim) for claim in disputes],
                 evidence_strength=strength,
                 explanation=self._explain(
                     strength, claim_type, pro, pro_groups, disputes, contra_groups,
-                    wrong_type, differing, outdated,
+                    wrong_type, differing, outdated, chain, settled, partly,
                 ),
+                joint=bool(chain) and not pro,
+                partial_sources=[self._ref(claim) for claim in partly],
             )
         )
         self._relate(item_id, pro, disputes)
@@ -233,20 +383,21 @@ class _Builder:
                 )
                 for claim in self.claims.values() if self._is_outdated(claim)
             ],
-            gaps=self._find_gaps(plan),
-            limitations=self._find_limitations(),
+            gaps=self.find_gaps(plan),
+            limitations=self.find_limitations(),
+            same_origin=[sorted(group) for group in self.same_origin],
         )
 
-    # --- Проверка ответа модели ---
+    # --- Checking the model's answer ---
 
-    def _known(self, claim_ids: list[str]) -> list[Claim]:
+    def known(self, claim_ids: list[str]) -> list[Claim]:
         known = [i for i in dict.fromkeys(claim_ids) if i in self.claims]
         if len(known) < len(set(claim_ids)):
             logger.warning("Модель назвала несуществующие утверждения: они отброшены")
         return [self.claims[i] for i in known]
 
     def _check_reason(self, reason: str, claim: Claim, pro: list[Claim]) -> str:
-        """Разницу методов признаём, только если методики обеих сторон известны."""
+        """A difference in methods is accepted only if both sides' methods are known."""
         if reason != "method":
             return reason
         described = self.sources[claim.source_id].methodology_quote and any(
@@ -254,7 +405,7 @@ class _Builder:
         )
         return "method" if described else "genuine"
 
-    # --- Правила ---
+    # --- Rules ---
 
     def _independent(self, claims: list[Claim]) -> list[set[str]]:
         return rules.independent_groups(claims, self.sources, self.same_origin)
@@ -269,7 +420,11 @@ class _Builder:
         ]
         return next(level for level in ("high", "medium", "low") if level in levels)
 
-    # --- Результат ---
+    def _weakest(self, chain: list[Claim]) -> str:
+        levels = [rules.effective_reliability(c, self.sources[c.source_id]) for c in chain]
+        return next(level for level in ("low", "medium", "high") if level in levels)
+
+    # --- Result ---
 
     def _ref(self, claim: Claim) -> SourceRef:
         source = self.sources[claim.source_id]
@@ -295,14 +450,27 @@ class _Builder:
 
     def _explain(
         self, strength, claim_type, pro, pro_groups, disputes, contra_groups,
-        wrong_type, differing, outdated,
+        wrong_type, differing, outdated, chain, settled, partly,
     ) -> str:
         parts = []
+        if chain:
+            parts.append(
+                f"Следует из сопоставления нескольких цитат: {self._source_ids(chain)}. "
+                f"Уровень определяет самая слабая из них: {RELIABILITY_NAMES[self._weakest(chain)]}."
+            )
         if pro:
             parts.append(f"За: {self._describe(pro, pro_groups)}.")
-        else:
+        elif partly:
+            parts.append("Источники подтверждают это лишь частично: "
+                         f"{self._source_ids(partly)}. Подтверждения всей формулировки нет.")
+        elif disputes and not chain:
+            parts.append("Собранные источники говорят обратное.")
+        elif not chain:
             parts.append("Ни один источник это не подтверждает.")
-        if len(pro_groups) == 1:
+        if settled:
+            parts.append("Это содержание официального документа, взятое из него самого: "
+                         f"второй источник не нужен ({self._source_ids(settled)}).")
+        elif len(pro_groups) == 1 and not chain:
             many = len({claim.source_id for claim in pro}) > 1
             parts.append(
                 "Все они опираются на одни и те же данные." if many
@@ -330,6 +498,11 @@ class _Builder:
         if any(not claim.numbers_verified for claim in pro):
             ids = self._source_ids([claim for claim in pro if not claim.numbers_verified])
             parts.append(f"Часть чисел утверждения не найдена в цитате ({ids}).")
+        for reason, group in self._adjusted([*pro, *chain]).items():
+            parts.append(f"Вес снижен, {reason}: {self._source_ids(group)}.")
+        for claim in [*pro, *chain]:
+            if claim.context_note:
+                parts.append(f"Оговорка на странице {claim.source_id}: {claim.context_note.rstrip('.')}.")
         if any(self.sources[claim.source_id].truncated for claim in [*pro, *disputes]):
             cut = [c for c in [*pro, *disputes] if self.sources[c.source_id].truncated]
             parts.append(f"Прочитано не полностью: {self._source_ids(cut)}.")
@@ -339,8 +512,20 @@ class _Builder:
             parts.append("Это мнение, поэтому уровень не выше низкого.")
         return f"{LEVEL_NAMES[strength]}. {' '.join(parts)}"
 
+    def _adjusted(self, claims: list[Claim]) -> dict[str, list[Claim]]:
+        """Why a claim weighs less than its source's reliability."""
+        order = ["low", "medium", "high"]
+        result: dict[str, list[Claim]] = {}
+        for claim in claims:
+            source = self.sources[claim.source_id]
+            level, reason = rules.weigh_claim(claim, source)
+            if reason and claim.numbers_verified and source.reliability \
+                    and order.index(level) < order.index(source.reliability):
+                result.setdefault(reason, []).append(claim)
+        return result
+
     def _describe(self, claims: list[Claim], groups: list[set[str]]) -> str:
-        """«независимых источников: 2 (S1 — высокая, S3 и S4 — средняя)»."""
+        """"independent sources: 2 (S1: high, S3 and S4: medium)"."""
         described = [
             f"{' и '.join(sorted(group, key=lambda i: int(i[1:])))} — "
             f"{RELIABILITY_NAMES[self._best(group, claims)]}"
@@ -352,18 +537,18 @@ class _Builder:
     def _source_ids(claims: list[Claim]) -> str:
         return ", ".join(dict.fromkeys(claim.source_id for claim in claims))
 
-    def _find_gaps(self, plan: ResearchPlan) -> list[str]:
-        answered = {claim.question_id for claim in self.claims.values()}
+    def find_gaps(self, plan: ResearchPlan, found: dict[str, list[str]] | None = None) -> list[str]:
+        """What the sources did not give. `found`: questions answered by the second look."""
+        answered = {claim.question_id for claim in self.claims.values()} | set(found or {})
         gaps = [
             f"{question.id}: в источниках не найдено ответа на вопрос «{question.text}»"
             for question in plan.research_questions if question.id not in answered
         ]
         return gaps + [
-            f"{item.id}: недостаточно данных для утверждения «{item.claim}»"
-            for item in self.items if item.evidence_strength == "insufficient"
+            describe_gap(item) for item in self.items if item.evidence_strength == "insufficient"
         ]
 
-    def _find_limitations(self) -> list[str]:
+    def find_limitations(self) -> list[str]:
         notes = [
             "Программа проверила, что цитаты есть в источниках. Что цитата подтверждает или "
             "опровергает утверждение по смыслу, определила модель: важные выводы стоит "
@@ -384,7 +569,8 @@ class _Builder:
             ids = ", ".join(sorted(silent, key=lambda i: int(i[1:])))
             notes.append(f"Не дали подтверждённых утверждений: {ids}.")
         shown = {ref.claim_id for item in self.items
-                 for ref in [*item.supporting_sources, *item.contradicting_sources]}
+                 for ref in [*item.supporting_sources, *item.contradicting_sources,
+                             *item.partial_sources]}
         if hidden := len(self.claims) - len(shown):
             notes.append(f"Извлечено, но не вошло в карту как менее важное: {hidden} "
                          f"из {len(self.claims)} утверждений.")

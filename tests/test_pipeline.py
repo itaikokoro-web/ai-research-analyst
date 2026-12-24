@@ -1,4 +1,4 @@
-"""Связи между шагами. Сами шаги заменены заглушками."""
+"""Links between steps. The steps themselves are replaced with stubs."""
 
 from types import SimpleNamespace
 
@@ -56,11 +56,11 @@ def test_steps_run_in_order_and_only_verified_claims_are_analysed(monkeypatch):
         "analyze_evidence", "save_run", "build_report", "verify_findings",
     ]
     calls = dict(order)
-    # Дальше идут именно оценённые источники.
+    # It is the rated sources that go further.
     assert calls["extract_claims"][0] == rated
     assert calls["analyze_evidence"][0] == [real]
     assert calls["build_report"][2] == [real]
-    # Интерфейс видит числа и причины нехватки данных.
+    # The interface sees the numbers and the reasons for missing data.
     assert (progress.stage, progress.pages_found, progress.claims) == ("verify", 1, 1)
     assert progress.warnings[0] == "мало страниц"
     assert "Риски" in progress.warnings[-1]

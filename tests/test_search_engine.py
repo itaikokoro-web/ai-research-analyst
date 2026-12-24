@@ -1,4 +1,4 @@
-"""Search Engine на mock-ответах Tavily: без сети и расходов."""
+"""Search engine on mock Tavily answers: no network, no cost."""
 
 import json
 import logging
@@ -33,7 +33,7 @@ def test_results_have_all_fields_and_nothing_is_invented(tmp_path):
     ]
     first = results[0]
     assert (first.title, first.site, first.snippet) == ("Отчёт", "one.com", "кратко")
-    # Неизвестная дата остаётся null, непонятная не превращается в точную.
+    # An unknown date stays null, an unclear one does not become exact.
     assert [r.published_date for r in results] == ["2025-03-11", None, "весна 2025"]
 
 
@@ -42,9 +42,9 @@ def test_duplicates_are_merged_and_remember_their_questions(tmp_path):
     tavily = FakeTavily({
         "a": [item("https://www.one.com/x?utm_source=ad"), item("https://two.com/", copy)],
         "b": [
-            item("https://one.com/x/#part"),  # та же страница
-            item("https://three.com/", copy),  # перепечатка
-            item("https://one.com/x?id=2"),  # другой параметр — другая страница
+            item("https://one.com/x/#part"),  # the same page
+            item("https://three.com/", copy),  # a reprint
+            item("https://one.com/x?id=2"),  # another parameter means another page
         ],
     })
     results = run(tavily, tmp_path, "a", "b").results
@@ -66,11 +66,11 @@ def test_number_of_results_is_limited_fairly(tmp_path):
 def test_repeated_search_uses_cache(tmp_path):
     tavily = FakeTavily({"AI agents": [item("https://a.com/")], "ai  AGENTS": []})
     first = run(tavily, tmp_path, "AI agents")
-    second = run(tavily, tmp_path, "ai  AGENTS")  # регистр и пробелы не важны
+    second = run(tavily, tmp_path, "ai  AGENTS")  # case and spaces do not matter
     assert tavily.searched == ["AI agents"]
     assert (first.credits_used, first.queries_from_cache) == (1, 0)
     assert (second.credits_used, second.queries_from_cache) == (0, 1)
-    # Дата обращения — настоящая, а не время чтения из кеша.
+    # The access date is the real one, not the time the cache was read.
     assert second.results == first.results
 
 
@@ -82,7 +82,7 @@ def test_official_sites_are_passed_to_the_api_and_cached_separately(tmp_path):
 
     engine.search([everywhere])
     assert tavily.domains["a"] is None
-    engine.search([official])  # тот же текст, но другой поиск: кеш не подходит
+    engine.search([official])  # the same text but another search: the cache does not fit
     assert tavily.domains["a"] == ["oecd.org"]
     engine.search([official])
     assert len(tavily.searched) == 2
@@ -171,7 +171,7 @@ def test_full_texts_are_cached_and_fetched_in_portions(tmp_path):
     assert len(engine.fetch_texts(urls)) == 24
     assert [len(portion) for portion in tavily.extracted] == [20, 5]
     assert len(engine.fetch_texts(urls)) == 24
-    assert tavily.extracted[2:] == [[urls[24]]]  # повторно спрашиваем только недостающую
+    assert tavily.extracted[2:] == [[urls[24]]]  # only the missing one is requested again
 
 
 def test_failed_texts_do_not_lose_cached_ones(tmp_path):

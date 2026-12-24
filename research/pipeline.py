@@ -1,7 +1,7 @@
-"""Конвейер: в каком порядке выполняются шаги исследования.
+"""The pipeline: the order in which research steps run.
 
-План отделён от остального, потому что пользователь может проверить его до поиска:
-    plan = prepare_plan(...)   ->   проверка   ->   run_research(plan, ...)
+The plan is separate from the rest because the user may check it before the search:
+plan = prepare_plan(...)   ->   check   ->   run_research(plan, ...)
 """
 
 import logging
@@ -20,7 +20,8 @@ from research.schemas import (
 )
 from research.search_engine import SearchEngine
 from research.steps.assess import assess_sources
-from research.steps.evidence import analyze_evidence
+from research.steps.context import check_context
+from research.steps.evidence import analyze_evidence, recheck_unconfirmed
 from research.steps.extract import extract_claims
 from research.steps.plan import create_plan
 from research.steps.report import build_report
@@ -30,11 +31,11 @@ from research.storage import save_run
 
 logger = logging.getLogger(__name__)
 
-MIN_SOURCES = 5  # если меньше, предупреждаем пользователя
+MIN_SOURCES = 5  # with fewer, warn the user
 
 
 def prepare_plan(options: ResearchOptions, settings: Settings, llm: LLMClient) -> ResearchPlan:
-    """Проверить ввод и предложить план исследования."""
+    """Check the input and propose a research plan."""
     options = check_options(options)
     logger.info("Планирование исследования")
     return create_plan(
@@ -52,9 +53,9 @@ def find_sources(
     progress: Progress | None = None,
     limits: DepthLimits = DEPTHS["standard"],
 ) -> list[Source]:
-    """Найти источники и оценить их качество.
+    """Find sources and rate their quality.
 
-    `found` — результаты прошлого поиска: с ними новый поиск не выполняется.
+    `found` holds the results of an earlier search: with them no new search is made.
     """
     progress = progress or Progress()
     progress.start("search")
@@ -74,14 +75,15 @@ def find_sources(
 def collect_evidence(
     plan: ResearchPlan, sources: list[Source], settings: Settings, llm: LLMClient
 ) -> Evidence:
-    """Извлечь из источников утверждения с проверенными цитатами."""
+    """Extract claims with verified quotes from the sources."""
     extracted, sources = extract_claims(sources, plan, llm, settings.extraction_model)
     claims = verify_quotes(extracted, sources)
     logger.info("Утверждений с подтверждённой цитатой: %d из %d", len(claims), len(extracted))
+    claims, misleading = check_context(claims, sources, llm, settings.extraction_model)
 
-    verified_ids = {claim.id for claim in claims}
+    verified_ids = {claim.id for claim in [*claims, *misleading]}
     rejected = [claim for claim in extracted if claim.id not in verified_ids]
-    return Evidence(sources=sources, claims=claims, rejected_claims=rejected)
+    return Evidence(sources=sources, claims=claims, rejected_claims=[*rejected, *misleading])
 
 
 def run_research(
@@ -92,8 +94,8 @@ def run_research(
     progress: Progress | None = None,
     limits: DepthLimits = DEPTHS["standard"],
 ) -> Report:
-    """Провести исследование по утверждённому плану."""
-    # Дешёвая модель делает массовую работу, сильная — анализ.
+    """Carry out research by an approved plan."""
+    # The cheap model does the bulk work, the strong one does the analysis.
     main_model = settings.analysis_model
     progress = progress or Progress()
 
@@ -102,18 +104,27 @@ def run_research(
     evidence = collect_evidence(plan, sources, settings, llm)
     claims, sources = evidence.claims, evidence.sources
     progress.claims = len(claims)
+    if unread := sum(claim.context_verified is None for claim in claims):
+        progress.warn(f"Не удалось сверить с соседним текстом страницы цитат: {unread}. "
+                      "Эти данные считаются слабыми.")
     answered = {claim.question_id for claim in claims}
     if missing := [q.direction for q in plan.research_questions if q.id not in answered]:
         progress.warn(f"Нет подтверждённых утверждений по направлениям: {', '.join(missing)}.")
 
     progress.start("evidence")
     analysis = analyze_evidence(claims, sources, plan, llm, main_model)
+    # "Not confirmed" is a conclusion too and must be checked against all collected data.
+    analysis = recheck_unconfirmed(analysis, claims, sources, plan, llm, main_model)
+    if misleading := [c for c in evidence.rejected_claims if c.context_verified is False]:
+        analysis.limitations.append(
+            f"Отброшено утверждений, вырванных из контекста страницы: {len(misleading)}."
+        )
     progress.evidence = len(analysis.evidence_map)
-    # До отчёта: при сбое его можно собрать без повторного поиска и анализа.
+    # Before the report: after a failure it can be rebuilt without a new search and analysis.
     try:
         save_run(plan, evidence, analysis, {"cost_usd": llm.total_cost_usd})
     except OSError as error:
-        # Запасная копия не стоит того, чтобы терять оплаченную работу.
+        # A backup copy is not worth losing work that is already paid for.
         logger.error("Промежуточные данные не записаны на диск: %s", error)
 
     progress.start("report")

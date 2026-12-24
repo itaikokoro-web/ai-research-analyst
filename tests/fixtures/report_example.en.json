@@ -1,0 +1,226 @@
+{
+ "plan": {
+  "research_topic": "AI agents in EU enterprises: adoption, results and obstacles",
+  "scope": {
+   "geography": "European Union",
+   "time_period": "2021–2026, forecasts to 2030",
+   "industry": "All industries, enterprises with 10 or more employees"
+  },
+  "research_questions": [
+   {
+    "id": "Q1",
+    "direction": "Adoption",
+    "text": "What share of EU enterprises uses AI agents?"
+   },
+   {
+    "id": "Q2",
+    "direction": "Results",
+    "text": "What measurable results do enterprises get?"
+   },
+   {
+    "id": "Q3",
+    "direction": "Obstacles",
+    "text": "What gets in the way of adoption?"
+   },
+   {
+    "id": "Q4",
+    "direction": "Forecasts",
+    "text": "How will usage change by 2030?"
+   },
+   {
+    "id": "Q5",
+    "direction": "Regulation",
+    "text": "How does regulation affect adoption?"
+   }
+  ],
+  "search_queries": [
+   {
+    "question_id": "Q1",
+    "query": "AI agents EU enterprises share"
+   }
+  ],
+  "preferred_source_types": [
+   "official statistics",
+   "academic surveys"
+  ],
+  "key_metrics": [
+   {
+    "hypothesis": "Large enterprises use AI agents more often than small ones",
+    "metric": "share by enterprise size, %"
+   },
+   {
+    "hypothesis": "Adopting AI agents reduces the number of jobs",
+    "metric": "change in employment, %"
+   },
+   {
+    "hypothesis": "By 2030 most EU enterprises will use AI agents",
+    "metric": "forecast share, %"
+   }
+  ],
+  "potential_biases": [
+   "Vendors mostly publish success stories",
+   "Sources define an AI agent in different ways"
+  ]
+ },
+ "statements": {
+  "C1": "In 2026, 32% of EU enterprises with 10 or more employees used at least one AI agent.",
+  "C2": "32% of the EU enterprises surveyed used AI agents in 2026.",
+  "C3": "In 2026, 15% of EU companies used AI agents.",
+  "C4": "In 2026, 71% of large and 27% of small EU enterprises used AI agents.",
+  "C5": "In 2021, 4% of EU enterprises used AI agents.",
+  "C6": "58% of enterprises that adopted AI agents reported shorter request processing times.",
+  "C7": "Customers of one vendor see payback on AI agents in 3 months.",
+  "C8": "Enterprises named the lack of skilled staff as the main obstacle: 64%.",
+  "C9": "61% of the enterprises surveyed named the shortage of skilled staff as an obstacle.",
+  "C10": "By 2030, 60% of EU enterprises will use AI agents.",
+  "C11": "By 2030, about 40% of EU enterprises will use AI agents.",
+  "C12": "The sample newspaper reports that 32% of EU enterprises use AI agents."
+ },
+ "draft": {
+  "summary": [
+   {
+    "text": "The statistics office and a university survey both put adoption at 32% of EU enterprises in 2026, while a consulting firm reports 15%.",
+    "kind": "fact",
+    "evidence_ids": [
+     "E1"
+    ]
+   },
+   {
+    "text": "Large enterprises use AI agents more often than small ones: 71% against 27%.",
+    "kind": "fact",
+    "evidence_ids": [
+     "E2"
+    ]
+   },
+   {
+    "text": "A shortage of skilled staff is the most common obstacle for EU enterprises.",
+    "kind": "fact",
+    "evidence_ids": [
+     "E3"
+    ]
+   },
+   {
+    "text": "The collected sources do not confirm that adopting AI agents reduces the number of jobs.",
+    "kind": "analysis",
+    "evidence_ids": [
+     "H2"
+    ]
+   }
+  ],
+  "key_findings": [
+   {
+    "text": "64% of enterprises in the official survey and 61% in the university survey named the shortage of skilled staff as an obstacle.",
+    "kind": "fact",
+    "evidence_ids": [
+     "E3"
+    ]
+   },
+   {
+    "text": "In 2026, 71% of large and 27% of small EU enterprises used AI agents.",
+    "kind": "fact",
+    "evidence_ids": [
+     "E2"
+    ]
+   },
+   {
+    "text": "Two independent sources put the share of EU enterprises using AI agents at 32%, a third at 15%.",
+    "kind": "fact",
+    "evidence_ids": [
+     "E1"
+    ]
+   },
+   {
+    "text": "Among enterprises that adopted AI agents, 58% reported shorter request processing times.",
+    "kind": "fact",
+    "evidence_ids": [
+     "E4"
+    ]
+   }
+  ],
+  "overview": [
+   {
+    "text": "In 2021, 4% of EU enterprises used AI agents.",
+    "kind": "fact",
+    "evidence_ids": [
+     "E7"
+    ]
+   },
+   {
+    "text": "The share of enterprises using AI agents grew between 2021 and 2026, although estimates of the current level differ: 32% or 15%.",
+    "kind": "analysis",
+    "evidence_ids": [
+     "E7",
+     "E1"
+    ]
+   },
+   {
+    "text": "The shorter processing times were reported by the adopting enterprises themselves.",
+    "kind": "fact",
+    "evidence_ids": [
+     "E4"
+    ]
+   },
+   {
+    "text": "One vendor says its customers see payback on AI agents in 3 months.",
+    "kind": "fact",
+    "evidence_ids": [
+     "E5"
+    ]
+   },
+   {
+    "text": "Both the official survey and the university survey point to a shortage of skilled staff.",
+    "kind": "fact",
+    "evidence_ids": [
+     "E3"
+    ]
+   }
+  ],
+  "outlook": [
+   {
+    "text": "A policy institute expects 60% of EU enterprises to use AI agents by 2030; a consulting firm expects about 40%.",
+    "kind": "forecast",
+    "evidence_ids": [
+     "E6"
+    ]
+   },
+   {
+    "text": "Both forecasts are above the 2026 estimates but differ on how far adoption will grow.",
+    "kind": "analysis",
+    "evidence_ids": [
+     "E6",
+     "E1"
+    ]
+   }
+  ],
+  "conclusions": [
+   {
+    "text": "Large EU enterprises use AI agents more often than small ones.",
+    "kind": "fact",
+    "evidence_ids": [
+     "E2"
+    ]
+   },
+   {
+    "text": "The exact share of enterprises using AI agents remains disputed: sources give 32% and 15%.",
+    "kind": "analysis",
+    "evidence_ids": [
+     "E1"
+    ]
+   },
+   {
+    "text": "The payback figure comes from a single vendor, and none of the collected sources confirms it independently.",
+    "kind": "analysis",
+    "evidence_ids": [
+     "E5"
+    ]
+   },
+   {
+    "text": "The collected sources cannot show how AI agents affect the number of jobs.",
+    "kind": "analysis",
+    "evidence_ids": [
+     "H2"
+    ]
+   }
+  ]
+ }
+}

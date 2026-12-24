@@ -1,99 +1,99 @@
-# План разработки
+**English** · [Українська](ROADMAP.uk.md)
 
-Следующий этап начинается, когда выполнено условие «Готово, когда» предыдущего. Общие критерии успеха — в [PRD](PRD.md#10-критерии-успеха).
+# Roadmap
 
-## Этап 0. Основа — готово
+A stage begins only when the previous one meets its “done when” condition. Stage 4 was the exception and came before stage 3. Overall success criteria are in the [requirements](PRD.md#10-success-criteria).
 
-- [x] Структура модулей и форматы данных
-- [x] Настройки, проверка ввода, ошибки, логи
-- [x] Клиенты Claude и Tavily с учётом расходов
-- [x] Оболочка интерфейса
-- [x] Тесты без интернета
-- [x] Ключи вписаны в `.env`, команда `check_setup --live` проходит
+## Stage 0. Foundation: done
 
-**Готово, когда:** Claude и Tavily отвечают на тестовые запросы, а ключей нет в Git.
+- [x] Module structure and data formats
+- [x] Settings, input checks, errors, logs
+- [x] Claude and Tavily clients with cost tracking
+- [x] Interface shell
+- [x] Tests that need no internet
 
-## Этап 1. Проверка идеи — готово
+**Done when** Claude and Tavily answer test requests and no keys are in Git.
 
-- [x] Промпты в `research/prompts/`
-- [x] План: тема → рамки, вопросы, запросы, источники, метрики, искажения
-- [x] Поиск, удаление дублей, отбор источников
-- [x] Извлечение утверждений с цитатами
-- [x] Проверка цитат кодом
-- [x] Одна повторная попытка, если ответ модели не подошёл по формату
-- [x] Запуск из терминала
+## Stage 1. Testing the idea: done
 
-**Готово, когда:** на 3 темах все принятые цитаты найдены в текстах и измерена реальная цена.
+- [x] Plan: topic → scope, questions, searches, metrics, biases
+- [x] Search, duplicate removal, source selection
+- [x] Claims with quotes, and quotes checked by code
+- [x] One retry if a model's answer does not fit the format
+- [x] Running from the terminal
 
-**Замер 24.12.2026** (3 темы: рынок AI-агентов, удалённая работа, пекарни Португалии):
+**Done when** all accepted quotes are found in the page text on three topics and the real price is known.
 
-| Показатель | Результат |
+**Measured on 24 December 2026** (AI agents, remote work, bakeries in Portugal):
+
+| Measure | Result |
 |---|---|
-| Принятые цитаты найдены в текстах | 167 из 167, проверено вторым независимым способом |
-| Отклонено из-за цитаты | 1 |
-| Числа утверждения отсутствуют в цитате (помечено) | 5 |
-| Цена Claude за тему, до анализа и отчёта | $0.029–0.042; с подробным планом $0.058 (1 тема) |
-| Tavily за тему | 10–13 кредитов |
-| Время | 43–63 с |
+| Accepted quotes found in the text | 167 of 167, confirmed by a second, independent method |
+| Claims rejected because of the quote | 1 |
+| Numbers in a claim missing from its quote (flagged) | 5 |
+| Claude cost per topic, before analysis and report | $0.029–0.042; $0.058 with the detailed plan (1 topic) |
+| Tavily per topic | 10–13 credits |
+| Time | 43–63 s |
 
-Найдено при замере и учтено дальше:
+What this taught us:
 
-- Поиск Tavily отдаёт только первые ~10 тыс. символов страницы. Исправлено: полный текст запрашивается отдельно.
-- В выдаче много блогов, пересказывающих чужие исследования. Поле `original_source` это фиксирует, надёжность оценит этап 2.
-- Проверка доказывает, что цитата есть на странице, но не что сама страница права.
+- Tavily search returns only the first 10,000 characters or so. The full text is now requested separately.
+- Search results are full of blogs retelling other people's studies. The original source is now recorded.
+- The check proves that a quote is on the page, not that the page is right.
 
-## Этап 2. Анализ и отчёт
+## Stage 2. Analysis and report: done
 
-- [x] Search Engine: кеш, повторное использование поиска, учёт кредитов
-- [x] Правила надёжности источников
-- [x] Поиск первоисточников на официальных и научных сайтах. Из 15 источников высокая / средняя / низкая надёжность: AI-агенты 1 / 6 / 8 (было 0 / 3 / 12), зарплаты в Польше 2 / 8 / 5, телемедицина 4 / 9 / 2
-- [x] Evidence Analysis: карта доказательств, правила уровня, противоречия, пробелы, устаревшие данные. Проверено на 10 подготовленных сценариях и 2 реальных темах
-- [x] Одна работа на разных сайтах (PubMed и PMC) считается одним источником
-- [x] Измерить, как часто вывод следует из цитат: 53 из 56, оценивала модель, см. [результаты](../evals/RESULTS.md)
-- [x] Отчёт из 11 разделов, проверка выводов, экспорт в Markdown и PDF. Проверено на 2 реальных темах, пример в `examples/`
+- [x] Search engine with a cache, reuse and credit tracking
+- [x] Source reliability rules
+- [x] Search for original sources on official and academic sites
+- [x] Evidence map, strength levels, contradictions, gaps, outdated data
+- [x] The same study on different sites counts as one source
+- [x] Eleven-section report, conclusion check, Markdown and PDF export
 
-**Готово, когда:** каждый вывод отчёта прослеживается до цитаты.
+**Done when** every conclusion can be traced to a quote.
 
-## Этап 3. Хранение и надёжность
+## Stage 3. Storage and resilience: next
 
-- [ ] SQLite: исследования, источники, утверждения, расходы
-- [ ] Продолжение после сбоя с учётом уже потраченного
+- [ ] SQLite: research, sources, claims, costs
+- [ ] Resuming after a failure, taking money already spent into account
 
-**Готово, когда:** прерванное исследование продолжается без повторной оплаты готовых шагов.
+**Done when** an interrupted run continues without paying again for finished steps.
 
-## Этап 4. Интерфейс
+## Stage 4. Interface: almost done
 
-Сделан раньше этапа 3: пока история хранится в файлах, прерванное исследование не продолжается.
+- [x] Choice of depth, region and period
+- [x] Progress: stage, counters, warnings, stop button
+- [x] Report with quotes, evidence map, charts, light and dark themes
+- [x] History, repeating a run, PDF and Markdown downloads
+- [x] English and Ukrainian interface and reports
+- [ ] Editing the plan before the search
 
-- [x] Выбор глубины, географии и периода
-- [x] Ход исследования: этап, счётчики, предупреждения, остановка
-- [x] Отчёт с цитатами, карта доказательств, графики, светлая и тёмная темы
-- [x] История, повтор исследования, скачивание PDF и Markdown
-- [ ] Правка плана до начала поиска
+**Done when** the whole scenario works without the terminal.
 
-**Готово, когда:** весь сценарий проходит без терминала. Это MVP.
+## Stage 5. Quality evaluation: in progress
 
-## Этап 5. Оценка качества
+- [x] 23 questions, metrics, experiments with contradictions and prompt injection
+- [x] v1.1: false “not confirmed”, quote context, evidence levels ([report](../QUALITY_IMPROVEMENT_REPORT.md))
+- [x] [Plan for a human review](../evals/INDEPENDENT_VALIDATION_PLAN.md)
+- [ ] Human review of 25 claims in 5 reports
+- [ ] The six questions interrupted when the API budget ran out
+- [ ] Full evaluation repeated on v1.1
+- [ ] Comparison of models by quality and price
 
-- [x] Набор из 23 запросов, метрики, опыты с противоречиями и prompt injection
-- [ ] Выполнить шесть запросов, прерванных из-за пустого счёта
-- [ ] Повторить оценку после исправления проверки чисел
-- [ ] Проверить 50 пар «вывод — цитата» вручную
-- [ ] Сравнение моделей по качеству и цене
+**Done when** the quality thresholds in the requirements are met.
 
-**Готово, когда:** выполнены пороги качества из PRD.
+## Stage 6. Portfolio: in progress
 
-## Этап 6. Портфолио
+- [x] Sample report, screenshots, published metrics, [case study](../PORTFOLIO_CASE_STUDY.md)
+- [x] Documentation in English and Ukrainian
+- [ ] Tests on GitHub
+- [ ] Public demo with finished reports
 
-- [x] Пример отчёта, скриншоты, опубликованные метрики, [разбор проекта](../PORTFOLIO_CASE_STUDY.md)
-- [ ] Автотесты на GitHub
-- [ ] Публичная демонстрация готовых исследований
+**Done when** a stranger understands the project from the README and can start it by following the instructions.
 
-**Готово, когда:** посторонний понимает проект из README и запускает его по инструкции.
-
-## Этап 7. Версия 2
+## Stage 7. Version 2
 
 - [ ] FastAPI
-- [ ] Второй раунд поиска по обнаруженным пробелам
+- [ ] A second round of search to close the gaps found
 
-**Готово, когда:** API запускает исследование, а польза второго раунда измерена.
+**Done when** the API can start research and the benefit of the second round has been measured.

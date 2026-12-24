@@ -1,4 +1,4 @@
-"""Интерфейс: сценарии пользователя без браузера, интернета и расходов."""
+"""Interface: user scenarios without a browser, internet or cost."""
 
 import time
 from pathlib import Path
@@ -18,14 +18,14 @@ TOPIC = "Рынок AI-агентов в Европе"
 
 @pytest.fixture(autouse=True)
 def isolated(monkeypatch, tmp_path):
-    """Тест не видит настоящих ключей и отчётов и не может ничего потратить."""
+    """The test sees no real keys or reports and cannot spend anything."""
     for name in ("MAX_COST_USD", "LOG_LEVEL", "ANALYSIS_MODEL", "EXTRACTION_MODEL"):
         monkeypatch.setenv(name, "")
     for name in ("ANTHROPIC_API_KEY", "TAVILY_API_KEY"):
         monkeypatch.setenv(name, "test")
     monkeypatch.setattr(storage, "REPORTS_FOLDER", tmp_path)
     monkeypatch.setattr(jobs, "_jobs", {})
-    # Записи тестов не должны попадать в рабочий журнал.
+    # Test records must not reach the working log.
     monkeypatch.setattr("research.logging_setup.setup_logging", lambda level: None)
 
     def forbidden(*args):
@@ -46,7 +46,7 @@ def example():
 
 
 def replace_research(monkeypatch, run):
-    """Вместо настоящего исследования — функция от хода выполнения."""
+    """Stands in for real research: a function of the progress object."""
     monkeypatch.setattr(jobs, "prepare_plan", lambda *args: build_example().plan)
     monkeypatch.setattr(
         jobs, "run_research", lambda plan, settings, llm, engine, progress, limits: run(progress)
@@ -114,7 +114,7 @@ def test_from_topic_to_report(app, monkeypatch, example):
     app.selectbox(key="geography").set_value("Европа")
     start(app)
 
-    # Пока работа идёт: этап, счётчики, предупреждение, второй запуск закрыт.
+    # While work goes on: stage, counters, a warning, and a second run is blocked.
     app.run()
     assert app.title[0].value.startswith("Рынок AI")
     assert app.progress[0].text == "Этап 7 из 7: Проверка выводов"
@@ -123,7 +123,7 @@ def test_from_topic_to_report(app, monkeypatch, example):
     app.switch_page("app_pages/home.py").run()
     assert button(app, "Start Research").disabled
 
-    # Вернулись через меню, без номера в адресе. После завершения открывается отчёт.
+    # Back through the menu, without an ID in the address. The report opens after completion.
     app.query_params.clear()
     app.switch_page("app_pages/research.py").run()
     release.append(True)
@@ -244,16 +244,17 @@ def test_margin_shows_both_sides_of_one_claim_or_none():
                          quote=letter * size, reliability=None, read_fully=True)
 
     safe, risky, long = ref("a"), ref("b"), ref("c", 900)
-    # Одна цитата подтверждает первое утверждение и опровергает второе.
+    # One quote supports the first claim and contradicts the second.
     assert margin_quotes_for([([safe], [risky]), ([risky], [safe])]) == [
         ("За", safe), ("Против", risky)]
-    assert margin_quotes_for([([safe], [long])]) == []  # показать одну сторону спора нельзя
+    # showing one side of a dispute is not allowed
+    assert margin_quotes_for([([safe], [long])]) == []
     assert margin_quotes_for([([long], []), ([safe], [])]) == [("", safe)]
 
 
 def test_home_shows_a_quote_from_the_last_report(app, example):
     app.run()
-    assert not [b for b in app.button if b.label == "Открыть отчёт"]  # показывать ещё нечего
+    assert not [b for b in app.button if b.label == "Открыть отчёт"]  # nothing to show yet
     storage.save_report(example)
     app.run()
     button(app, "Открыть отчёт").click().run()

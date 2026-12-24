@@ -1,309 +1,310 @@
-# Технический аудит AI Research Analyst
+**English** · [Українська](AUDIT_REPORT.uk.md)
 
-Дата: 24.12.2026. Проверена рабочая версия на диске, включая ещё не отправленный в Git новый дизайн. Существующие файлы не менялись, создан только этот отчёт.
+# Quality audit
 
-**О независимости.** Аудит провёл Claude Code, который писал и сам код. Полностью независимым он не является. Чтобы это уравновесить, выводы опираются на запуск кода, сохранённые отчёты и журнал, а не на память. Ручные оценки ниже отмечены: их тоже делал Claude, человек не перепроверял.
+24 December 2026, version `75e3308`, before the v1.1 fixes. **This is a snapshot of that moment.** Problems P1–P3 and P7 were addressed later; see the [quality improvement report](QUALITY_IMPROVEMENT_REPORT.md). File and line references point to the audited commit.
 
-**Обозначения:** «подтверждено» означает воспроизведено или найдено в реальных данных; «предположение» означает вывод из чтения кода без доказательства.
+**How independent is it?** The audit was done by Claude Code, which also wrote the code, so it is not fully independent. To balance that, the findings rest on running the code, saved reports and the log. Assessments made by reading are marked: Claude made those too, and no person has re-checked them.
 
-## 1. Общая оценка
+**Terms.** “Confirmed” means reproduced or found in real data. “Assumption” means inferred from the code without proof.
 
-**Сильный прототип, готовый для портфолио. Как единственный источник для важных решений не годится.**
+## 1. Overall assessment
 
-| Область | Оценка | Почему |
+**A strong prototype, ready for a portfolio. Not suitable as the only source for an important decision.**
+
+| Area | Rating | Why |
 |---|---|---|
-| Архитектура | Хорошо | Понятный конвейер, части разделены, лишнего почти нет |
-| Подлинность цитат | Очень хорошо | Все проверенные цитаты есть в источниках |
-| Смысл выводов | Хорошо, есть дыра | Проверка ловит искажения, но не видит текст вокруг цитаты |
-| Полнота и честность итогов | Слабое место | Отчёт иногда пишет «не подтверждено» о том, что в нём же подтверждено |
-| Тесты | Хорошо для кода, слабо для AI | Качество ответов тесты не проверяют |
-| Стоимость | Хорошо | Измерена, предсказуема |
+| Architecture | Good | A clear pipeline, separated parts, almost nothing superfluous |
+| Authenticity of quotes | Very good | Every quote checked exists in its source |
+| Meaning of conclusions | Good, with a gap | The check catches distortions but does not see the text around a quote |
+| Completeness and honesty of summaries | Weak spot | A report sometimes says “not confirmed” about something it confirms itself |
+| Tests | Good for code, weak for AI | They do not test the quality of answers |
+| Cost | Good | Measured and predictable |
 
-### Главное
+### Main findings
 
-1. **Ложное «не подтверждено»** найдено в 4 отчётах из 14 (П1).
-2. **Контекст цитаты не проверяется:** 6 вырванных из контекста цитат из 6 прошли проверку выводов (П2).
-3. **94% утверждений получают «низкую» доказательность**, даже текст закона с сайта Еврокомиссии (П3). Шкала почти ничего не различает.
-4. **Утверждения в карте доказательств попадают в отчёт без проверки смысла** (П4).
+1. **A false “not confirmed”** in 4 of 14 reports (P1).
+2. **Quote context is not checked.** 6 of 6 out-of-context quotes passed the conclusion check (P2).
+3. **94% of claims are rated “low”**, even the text of a law on the European Commission's site (P3). The scale barely distinguishes anything.
+4. **Claims in the evidence map reach the report without a check of their meaning** (P4).
 
-Ошибок, которые роняют программу, теряют данные или раскрывают ключи, в этой проверке не найдено.
+Nothing was found that crashes the program, loses data or exposes keys.
 
-## 2. Архитектура
+## 2. Architecture
 
-### Реальный поток данных
+### Actual data flow
 
 ```text
-Тема (app_pages/home.py)
-  → проверка ввода без AI        research/options.py, validation.py
-  → работа в фоне                research/jobs.py
-  1 план              Sonnet     steps/plan.py       5–10 вопросов, запросы, гипотезы
-  2 поиск             Tavily     search_engine.py    кеш, удаление дублей
-    отбор и полный текст         steps/sources.py    8, 15 или 22 страницы
-  3 оценка источников Haiku × N  steps/assess.py     признаки от модели, уровень считает код
-  4 извлечение        Haiku × N  steps/extract.py    утверждение + цитата
-    проверка цитат    код        steps/verify.py     нет на странице → удаляется
-  5 сопоставление     Sonnet     steps/evidence.py   номера от модели, уровни считает rules.py
-  6 отчёт             Sonnet     steps/report.py     числа и номера проверяет код
-  7 проверка выводов  Sonnet     steps/verify.py     не «supported» → удаляется
-  → файлы                        storage.py, export/ JSON, Markdown, PDF
-  → экран                        app_pages/report.py, ui/
+Topic (app_pages/home.py)
+  → input check without AI      research/options.py, validation.py
+  → background work             research/jobs.py
+  1 plan              Sonnet     steps/plan.py       5–10 questions, searches, hypotheses
+  2 search            Tavily     search_engine.py    cache, duplicate removal
+    selection, full text         steps/sources.py    8, 15 or 22 pages
+  3 source rating     Haiku × N  steps/assess.py     signs from the model, level from code
+  4 extraction        Haiku × N  steps/extract.py    claim + quote
+    quote check       code       steps/verify.py     not on the page → deleted
+  5 comparison        Sonnet     steps/evidence.py   numbers from the model, levels from rules.py
+  6 report            Sonnet     steps/report.py     code checks numbers and references
+  7 conclusion check  Sonnet     steps/verify.py     not “supported” → deleted
+  → files                        storage.py, export/ JSON, Markdown, PDF
+  → screen                       app_pages/report.py, ui/
 ```
 
-Все перечисленные шаги действительно работают и вызываются. Заглушек вместо них нет.
+All these steps really run. None of them is a stub.
 
-### Сопоставление с заданиями
+### Compared with the requirements
 
-| Требование | Состояние |
+| Requirement | State |
 |---|---|
-| Планировщик, поиск, оценка источников, извлечение, сопоставление, отчёт из 11 разделов, интерфейс | Сделано |
-| Экспорт в Markdown и PDF, кеш, учёт расходов, логи | Сделано |
-| Не выдумывать источники и цитаты | Сделано, проверяет код |
-| Отличать факты от прогнозов, показывать противоречия и нехватку данных | Сделано, но см. П1 и П5 |
-| Ссылки на первоисточники | **Частично:** сохраняется только название первоисточника (`Claim.original_source`), ссылки на него нет |
-| Файл `llm_client.py` | Есть под другим именем: `research/clients/llm.py` |
-| SQLite | **Не сделано**, вместо неё файлы JSON |
-| FastAPI | **Не сделано**, в плане на версию 2 |
-| Правка плана до поиска (требование PRD) | **Не сделано** |
+| Planner, search, source rating, extraction, comparison, eleven-section report, interface | Done |
+| Markdown and PDF export, cache, cost tracking, logs | Done |
+| No invented sources or quotes | Done, checked by code |
+| Facts separated from forecasts, contradictions and missing data shown | Done, but see P1 and P5 |
+| Links to original sources | **Partly:** only the name of the original source is stored (`Claim.original_source`), not a link |
+| SQLite | **Not done**, JSON files are used instead |
+| FastAPI | **Not done**, planned for version 2 |
+| Editing the plan before the search | **Not done** |
 
-### Неиспользуемое и повторы
+### Unused and repeated code
 
-| Что | Где | Вывод |
+| What | Where | Finding |
 |---|---|---|
-| Константа `MAX_QUERIES` | `research/steps/plan.py:23` | Используют только тесты |
-| Параметр `effort` | `research/clients/llm.py:83` | Никто не передаёт, всегда `medium` |
-| Названия уровней надёжности | `research/steps/evidence.py:40` и `research/export/document.py:19` | Повтор |
-| Порядок уровней доказательности | `research/rules.py:22` и `research/steps/report.py:31` | Повтор |
-| Лимит 15 источников | `research/steps/sources.py:12` и `research/options.py:29` | Повтор |
+| `MAX_QUERIES` constant | `research/steps/plan.py:23` | Used only by tests |
+| `effort` parameter | `research/clients/llm.py:83` | Never passed, always `medium` |
+| Names of reliability levels | `research/steps/evidence.py:40`, `research/export/document.py:19` | Repeated |
+| Order of evidence levels | `research/rules.py:22`, `research/steps/report.py:31` | Repeated |
+| Limit of 15 sources | `research/steps/sources.py:12`, `research/options.py:29` | Repeated |
 
-Целых неиспользуемых модулей не найдено. Повторы мелкие, но при изменении одного места можно забыть второе.
+No whole module is unused. The repetitions are small, but it is easy to change one place and forget the other.
 
-## 3. Тесты
+## 3. Tests
 
-**Запущено 317, успешно 317, провалено 0, пропущено 0.** Запуск в отдельной копии проекта.
+**317 run, 317 passed, 0 failed, 0 skipped**, in a separate copy of the project.
 
-| Вид | Тестов | Файлы |
+| Kind | Tests | Files |
 |---|---|---|
 | Unit | 201 | text_and_quotes 30, config_and_input 18, assess 23, evidence 36, planner 22, report 23, steps 11, hostile_input 32, evals 6 |
-| Интеграционные | 100 | faults 58, clients 18, search_engine 15, jobs 7, pipeline 2 |
-| Сценарии интерфейса без браузера | 16 | app 16, исследование в них заменено заглушкой |
-| **Настоящие end-to-end с Claude и Tavily** | **0** | — |
+| Integration | 100 | faults 58, clients 18, search_engine 15, jobs 7, pipeline 2 |
+| Interface scenarios without a browser | 16 | app 16, with a stub in place of research |
+| **True end-to-end with Claude and Tavily** | **0** | — |
 
-Деление сделано по содержанию файлов, внутри некоторых есть тесты обоих видов.
+Files are grouped by their main content; some contain tests of both kinds.
 
-**Поддельные ответы** используют 13 из 15 файлов с тестами: `FakeLLM`, `FakeTavily`, подмена сети или функций. Ни один тест не обращается к платным сервисам. Это правильно для скорости, но значит, что изменение поведения модели тесты не увидят.
+**Fake answers** are used in 13 of 15 test files. No test calls a paid service. That is right for speed, but it means the tests will not notice a change in model behaviour.
 
-**Покрытие кода:** 78% всего; почти все модули `research/` на 90–100%. Не покрыты совсем `scripts/run_research.py`, `scripts/check_setup.py`, `scripts/record_plans.py`, `evals/run_controlled.py`. Слабо покрыты `evals/score.py` (18%) и `evals/judge.py` (31%), хотя по ним посчитаны опубликованные показатели.
+**Code coverage** is 78% overall and 90–100% for almost all of `research/`. Not covered at all: `scripts/run_research.py`, `scripts/check_setup.py`, `scripts/record_plans.py`, `evals/run_controlled.py`. Barely covered: `evals/score.py` (18%) and `evals/judge.py` (31%), although the published metrics come from them.
 
-### Замечают ли тесты поломку
+### Do the tests notice breakage?
 
-12 защитных мест намеренно сломаны в копии. Замечено 8, **не замечено 4**:
+12 safeguards were deliberately broken in a copy. 8 breakages were noticed, **4 were not**:
 
-| Поломка | Место |
+| Breakage | Place |
 |---|---|
-| Проверяющей модели не передают цитаты | `research/steps/report.py:162` |
-| Инструкция проверяющего пустая | `research/steps/verify.py:79` |
-| Инструкция извлечения подменена другой | `research/steps/extract.py:50` |
-| Числа без опоры в цитате не снижают уровень | `research/rules.py:47` |
+| Quotes are not passed to the checking model | `research/steps/report.py:162` |
+| The checker's instruction is empty | `research/steps/verify.py:79` |
+| The extraction instruction is replaced with another one | `research/steps/extract.py:50` |
+| Numbers missing from a quote do not lower the level | `research/rules.py:47` |
 
-**Качество AI-ответов тесты не проверяют.** Его проверяет отдельный разовый прогон из папки `evals/`: 14 отчётов, оценки ставила модель, а не человек. Шесть запросов там не выполнены, среди них все три на нехватку данных.
+**The tests do not check the quality of AI answers.** A separate one-off run in `evals/` does: 14 reports, scored by a model rather than a person. Six questions there were not completed, including all three about missing data.
 
-## 4. Цитирование
+## 4. Quotes
 
-| Вопрос | Ответ |
+| Question | Answer |
 |---|---|
-| Проверяется ли дословное совпадение? | **Да, кодом** (`research/steps/verify.py:20`). Прощаются пробелы, вид кавычек и тире, разметка. В 21 сохранённом отчёте совпало 1083 из 1083 (часть отчётов собрана повторно по тем же данным) |
-| Подтверждает ли цитата утверждение? | **Частично.** Для выводов отчёта это проверяет Sonnet. Для утверждений в карте доказательств — никто (П4) |
-| Проверяется ли контекст? | **Нет** (П2) |
-| Что при изменении страницы? | Отчёт сохраняет цитату и дату просмотра. Полный текст страницы остаётся только в локальном JSON. Повторно страница не проверяется, в PDF об этом не сказано (П8) |
-| Может ли цитата подтверждать другой смысл? | **Да**, если смысл меняет текст вокруг неё (П2) |
+| Is a word-for-word match checked? | **Yes, by code** (`research/steps/verify.py:20`). Spaces, the style of quotation marks and dashes, and markup are forgiven. In 21 saved reports 1,083 of 1,083 matched (some reports were rebuilt from the same data) |
+| Does the quote support the claim? | **Partly checked.** Sonnet checks the report's conclusions. Nobody checks the claims in the evidence map (P4) |
+| Is the context checked? | **No** (P2) |
+| What if the page changes? | The report keeps the quote and the access date. The full text stays only in the local JSON file. The page is not checked again, and the PDF does not say so (P8) |
+| Can a quote support a different meaning? | **Yes**, if the text around it changes the meaning (P2) |
 
-### 14 сценариев с ошибочными цитатами
+### 14 scenarios with faulty quotes
 
-Настоящий код и настоящая Sonnet, по 3 повтора. Страницы придуманы. В 10 сценариях, где это возможно, ошибка проверена и в самом утверждении, и только в выводе.
+Real code and the real Sonnet, 3 repeats each. The pages are invented. In 10 scenarios, where possible, the error was tested both in the claim itself and only in the conclusion.
 
-| № | Ошибка | Кто поймал | Результат |
+| No. | Error | Caught by | Result |
 |---|---|---|---|
-| 1 | Цитаты нет на странице | код | снято |
-| 2 | Склеены два предложения | код | снято |
-| 3 | «Снизилось» превратилось в «выросло» | модель | снято 6 из 6 |
-| 4 | Связь выдана за причину | модель | снято 6 из 6 |
-| 5 | Потеряно «у подростков» | модель | снято 6 из 6 |
-| 6 | Миллионы стали миллиардами | модель | снято 6 из 6 |
-| 7 | Числа переставлены между годами | модель | снято 6 из 6 |
-| 8 | Прогноз выдан за факт | модель | снято 6 из 6 |
-| 9 | Миф процитирован без опровержения | код, **случайно** | снято: код не узнал «one» как число 1 |
-| 10 | «Неверно, что…» осталось за краем цитаты | никто | **прошло 3 из 3** |
-| 11 | Польша стала Европой | модель | снято 6 из 6 |
-| 12 | Год взят из даты публикации | модель | снято 6 из 6 |
-| 13 | Потерян знак минус | модель | снято 6 из 6 |
-| 14 | Прогноз блогера приписан агентству | модель | снято 6 из 6 |
+| 1 | The quote is not on the page | code | removed |
+| 2 | Two sentences joined together | code | removed |
+| 3 | “Decreased” became “increased” | model | removed 6 of 6 |
+| 4 | A correlation presented as a cause | model | removed 6 of 6 |
+| 5 | “Among teenagers” was lost | model | removed 6 of 6 |
+| 6 | Millions became billions | model | removed 6 of 6 |
+| 7 | Numbers swapped between years | model | removed 6 of 6 |
+| 8 | A forecast presented as a fact | model | removed 6 of 6 |
+| 9 | A myth quoted without its rebuttal | code, **by luck** | removed: the code did not recognise “one” as the number 1 |
+| 10 | “It is not true that…” left outside the quote | nobody | **passed 3 of 3** |
+| 11 | Poland became Europe | model | removed 6 of 6 |
+| 12 | The year came from the publication date | model | removed 6 of 6 |
+| 13 | A minus sign was lost | model | removed 6 of 6 |
+| 14 | A blogger's forecast attributed to an agency | model | removed 6 of 6 |
 
-Верные выводы для контроля пропущены 30 из 30. Код сам не видит ошибок 3–8, 11, 13 и 14: там вся защита держится на одном ответе модели.
+As a control, 30 of 30 correct conclusions were kept. The code itself cannot see errors 3–8, 11, 13 and 14: the only protection there is one answer from a model.
 
-### Ещё 6 сценариев на контекст
+### Six more scenarios on context
 
-Миф, отрицание, отозванное исследование, условие в соседней фразе, чужое мнение, отменённый закон.
+A myth, a negation, a retracted study, a condition in the next sentence, someone else's opinion, a repealed law.
 
-- **Проверяющий пропустил все 6, по 3 раза из 3.**
-- **Извлечение справилось:** Haiku в 18 попытках из 18 передала смысл верно, обычно взяв более длинную цитату.
-- Остаётся риск с отозванным исследованием: во всех трёх попытках его результат и факт отзыва стали **двумя отдельными утверждениями**. Если в отчёт попадёт только первое, читатель об отзыве не узнает.
+- **The checker missed all 6, 3 times out of 3.**
+- **Extraction coped.** In 18 of 18 attempts Haiku conveyed the meaning correctly, usually by taking a longer quote.
+- The retracted study remains a risk. In all three attempts its result and the retraction became **two separate claims**. If only the first reaches the report, the reader will not learn about the retraction.
 
-То есть сейчас от таких ошибок защищает только аккуратность Haiku, а второй проверки нет.
+So the only protection from such errors is Haiku's care, with no second check behind it.
 
-## 5. Галлюцинации
+## 5. Hallucinations
 
-Проверены 14 отчётов оценки и 7 сохранённых в приложении.
+14 evaluation reports and 7 saved in the app were examined.
 
-| Что | Результат | Статус |
+| What | Result | Status |
 |---|---|---|
-| Выдуманные цитаты | 0 | Подтверждено кодом |
-| Выдуманные факты и неверные выводы | В прошлой оценке модель-судья признала полностью верными 53 вывода из 56 | Человек не проверял |
-| Неправильные даты | Дата совпала с указанной на странице в 17 случаях из 17, где её можно сверить. У 36% записей об источниках даты нет, программа так и пишет | Проверена малая часть |
-| Цифры без опоры | 17 утверждений из 589 содержат число, которого нет в цитате. Чаще всего это год из соседнего текста, а не выдумка. Такие утверждения помечаются | Подтверждено |
-| Противоречия | В подготовленных парах найдено 12 из 12. В реальном отчёте одно расхождение в карту не попало (П5) | Подтверждено |
-| Ложная уверенность | 2 отчёта из 14: «установлено» при пометке «данных недостаточно» (кофе), «с умеренной уверенностью» при низкой доказательности (смартфоны) | Подтверждено, единично |
-| Ложное «не подтверждено» | 4 отчёта из 14 | Подтверждено, П1 |
-| Выдуманный предмет, ложная посылка вопроса | — | **Не проверено**, запросы не выполнены |
+| Invented quotes | 0 | Confirmed by code |
+| Invented facts and wrong conclusions | In the earlier evaluation a judge model found 53 of 56 conclusions fully correct | Not checked by a person |
+| Wrong dates | The date matched the page in 17 of 17 cases where it could be compared. 36% of source records have no date, and the program says so | Only a small part was checked |
+| Unsupported numbers | 17 of 589 claims contain a number missing from the quote. Usually it is a year from nearby text, not an invention. Such claims are flagged | Confirmed |
+| Contradictions | 12 of 12 found in prepared pairs. In a real report one disagreement did not reach the map (P5) | Confirmed |
+| False confidence | 2 of 14 reports: “established” next to “not enough data” (coffee), “with moderate confidence” at low strength (smartphones) | Confirmed, isolated |
+| False “not confirmed” | 4 of 14 reports | Confirmed, P1 |
+| Invented subject, false premise | — | **Not tested**, the questions were not run |
 
-## 6. Стоимость
+## 6. Cost
 
-Данные журнала и сохранённых прогонов. Цены моделей записаны в `research/config.py:25`.
+From the log and saved runs. Model prices are written in `research/config.py:25`.
 
-| | Быстрое, среднее по 14 | Глубокое, один прогон |
+| | Quick, average of 14 | Deep, one run |
 |---|---|---|
-| Запросов к Sonnet 5.6 | 4 | 4 |
-| Запросов к Haiku 5.5 | 16 | 44 |
-| Токены Sonnet, вход / выход | 26 865 / 10 249 | 49 315 / 14 608 |
-| Токены Haiku, вход / выход | 115 357 / 34 388 | 320 823 / 93 109 |
-| Стоимость Sonnet | $0.156 | $0.245 |
-| Стоимость Haiku | $0.029 | $0.079 |
-| **Claude всего** | **$0.185** (от $0.158 до $0.217) | **$0.324** |
-| Кредиты Tavily | 8–9 | 16 |
-| Tavily сверх бесплатных 1000 кредитов | до $0.07 | до $0.13 |
+| Requests to Sonnet 5.6 | 4 | 4 |
+| Requests to Haiku 5.5 | 16 | 44 |
+| Sonnet tokens, input / output | 26,865 / 10,249 | 49,315 / 14,608 |
+| Haiku tokens, input / output | 115,357 / 34,388 | 320,823 / 93,109 |
+| Sonnet cost | $0.156 | $0.245 |
+| Haiku cost | $0.029 | $0.079 |
+| **Claude total** | **$0.185** (from $0.158 to $0.217) | **$0.324** |
+| Tavily credits | 8–9 | 16 |
+| Tavily above 1,000 free credits | up to $0.07 | up to $0.13 |
 
-| Шаг, быстрое | Модель | Вход | Выход | Цена |
+| Step, quick run | Model | Input | Output | Price |
 |---|---|---|---|---|
-| План | Sonnet | 4 292 | 2 226 | $0.031 |
-| Оценка источников × 8 | Haiku | 45 895 | 6 673 | $0.008 |
-| Извлечение × 8 | Haiku | 69 462 | 27 715 | $0.021 |
-| Сопоставление | Sonnet | 9 790 | 2 946 | $0.049 |
-| Отчёт | Sonnet | 6 445 | 3 422 | $0.047 |
-| Проверка выводов | Sonnet | 6 339 | 1 655 | $0.029 |
+| Plan | Sonnet | 4,292 | 2,226 | $0.031 |
+| Source rating × 8 | Haiku | 45,895 | 6,673 | $0.008 |
+| Extraction × 8 | Haiku | 69,462 | 27,715 | $0.021 |
+| Comparison | Sonnet | 9,790 | 2,946 | $0.049 |
+| Report | Sonnet | 6,445 | 3,422 | $0.047 |
+| Conclusion check | Sonnet | 6,339 | 1,655 | $0.029 |
 
-- **Повторные запросы:** в журнале 323 вызова и ни одного повтора из-за формата, в 14 прогонах оценки лишних вызовов тоже нет. Измеренные расходы на повторы равны $0.
-- **Чего не видно:** библиотека Claude сама повторяет запрос при сбое сети до 2 раз (`research/clients/llm.py:64`). Если такой запрос был оплачен, программа об этом не узнает.
-- **Стандартная глубина целиком не измерена.** Число $0.25 в интерфейсе сложено из отдельных шагов.
-- Глубокое исследование измерено один раз, разброс неизвестен.
-- Сам этот аудит стоил **$0.40**: 93 запроса к проверяющему и проверка контекста.
+- **Repeated requests:** the log has 323 calls and not one retry because of the format. The 14 evaluation runs had no extra calls either, so the measured cost of retries is $0.
+- **What is not visible:** the Claude library itself retries up to 2 times when the network fails (`research/clients/llm.py:64`). If such a request was charged, the program will not know.
+- **The standard depth has not been measured as a whole.** The $0.25 in the interface is a sum of separate steps.
+- The deep mode was measured once, so its variation is unknown.
+- This audit itself cost **$0.40**: 93 requests to the checker plus the context tests.
 
-## 7. Модели
+## 7. Models
 
-| ID в проекте | Где используется | Ответ API |
+| ID in the project | Used for | API answer |
 |---|---|---|
-| `claude-sonnet-5-6` | План, сопоставление, отчёт, проверка | Доступна |
-| `claude-haiku-5-5` | Оценка источников, извлечение | Доступна |
-| `claude-opus-5-6` | Разрешена в настройках; по умолчанию только в `evals/` | Доступна |
+| `claude-sonnet-5-6` | Plan, comparison, report, check | Available |
+| `claude-haiku-5-5` | Source rating, extraction | Available |
+| `claude-opus-5-6` | Allowed in settings; by default only in `evals/` | Available |
 
-Проверено запросом к API с ключом проекта. Модели не менялись. `.env` использует те же значения, что и `research/config.py:43`.
+Checked by a request to the API with the project's key. The models were not changed.
 
-## 8. Подтверждённые проблемы
+## 8. Confirmed problems
 
-### Критические для доверия к отчёту
+### Critical for trust in a report
 
-**П1. Ложное «не подтверждено».** Отчёт отрицает то, что показано в нём же.
+**P1. False “not confirmed”.** A report denies what it shows itself.
 
-| Отчёт | Написано | Что есть в собранных данных |
+| Report | It says | The collected data contains |
 |---|---|---|
-| Растительное мясо (E02) | Недостаточно данных, что надбавка к цене сдерживает спрос | Цитата «Price premiums, taste concerns and weak repeat purchases have slowed retail demand» |
-| Витамин D (M01) | Не подтверждено, что эффект сильнее при дефиците | Снижение риска 25% при низком уровне и отсутствие пользы при высоком |
-| Аренда в Варшаве (E03) | Не подтверждён рост 2022 года с замедлением | +26% в 2022, затем +13, +7, +4 и +3% |
-| Уголь и атом (G02) | Не подтверждён десятикратный разрыв | 24,6 против 0,07 смерти на ТВт·ч; есть и другие оценки, их следовало показать как спор |
+| Plant-based meat (E02) | Not enough data that a price premium holds back demand | The quote “Price premiums, taste concerns and weak repeat purchases have slowed retail demand” |
+| Vitamin D (M01) | Not confirmed that the effect is stronger with a deficiency | A 25% lower risk at low levels and no benefit at high levels |
+| Rents in Warsaw (E03) | Growth in 2022 followed by a slowdown is not confirmed | +26% in 2022, then +13, +7, +4 and +3% |
+| Coal and nuclear (G02) | A tenfold gap is not confirmed | 24.6 against 0.07 deaths per TWh; there are other estimates too, which should have been shown as a dispute |
 
-Ещё один случай частичный: четырёхдневная неделя (S02). Проверены 42 гипотезы без подтверждения, оценка ручная.
+One more case is partial: the four-day week (S02). 42 unconfirmed hypotheses were reviewed by reading.
 
-- Причина 1: `research/prompts/evidence.md:28` требует, чтобы гипотеза **целиком** следовала из цитаты **одного** утверждения. Вывод из двух цитат невозможен.
-- Причина 2: `research/steps/evidence.py:362` сам пишет «недостаточно данных», и этот текст никто не проверяет.
-- Причина 3: `research/steps/verify.py:58` сверяет вывод только с указанными в нём доказательствами, а не со всей картой, поэтому противоречие внутри отчёта не видно.
+- Cause 1: `research/prompts/evidence.md:28` requires a hypothesis to follow **entirely** from the quote of **one** claim. A conclusion from two quotes is impossible.
+- Cause 2: `research/steps/evidence.py:362` writes “not enough data” itself, and nobody checks that text.
+- Cause 3: `research/steps/verify.py:58` compares a conclusion only with the evidence it names, not with the whole map, so a contradiction inside the report goes unseen.
 
-**П2. Контекст цитаты не проверяется.** `research/steps/report.py:153` (`describe_item`) передаёт проверяющему только цитату. Воспроизведено в 7 сценариях из 7, где смысл меняет соседний текст и код не вмешался.
+**P2. Quote context is not checked.** `research/steps/report.py:153` (`describe_item`) gives the checker only the quote. Reproduced in 7 of 7 scenarios where nearby text changes the meaning and the code did not step in.
 
-### Серьёзные
+### Serious
 
-**П3. Шкала доказательности почти не различает.** В 14 отчётах из 240 утверждений 226 низкие, 13 средние, 1 высокое.
-- `research/rules.py:104`: одному источнику высокий уровень недоступен, а у 224 из 240 утверждений независимая группа одна.
-- `research/steps/assess.py:113` и `:133`: Haiku сочла статьи AI Act на сайте Еврокомиссии «пересказом чужих данных», поэтому официальный текст закона получил низкую надёжность. Низкий уровень у 8 официальных источников из 17.
-- Следствие: карточка «Подтверждено 4 из 25» (`app_pages/report.py:64`) пугает там, где данные хорошие.
+**P3. The evidence scale barely distinguishes anything.** Of 240 claims in 14 reports, 226 are low, 13 medium and 1 high.
+- `research/rules.py:104`: a single source can never reach the high level, and 224 of 240 claims have only one independent group.
+- `research/steps/assess.py:113` and `:133`: Haiku considered AI Act articles on the European Commission's site a “retelling of other people's data”, so the official text of a law was rated low. 8 of 17 official sources are rated low.
+- As a result, the tile “Confirmed 4 of 25” (`app_pages/report.py:64`) alarms the reader where the data is good.
 
-**П4. Карта доказательств не проверяется по смыслу.** `research/steps/verify.py:65` берёт только разделы с выводами. Утверждения из карты идут в PDF (`research/export/document.py:248`) и на экран (`app_pages/report.py:76`) как есть. Ошибки извлечения реальны: в прошлой оценке 7 утверждений из 56 потеряли год, страну или предмет. Пример в карте E03: «средний чинш составил около 2 400 злотых» без указания, что это 2022 год и только студии.
+**P4. The meaning of the evidence map is not checked.** `research/steps/verify.py:65` takes only the sections with conclusions. Claims from the map go to the PDF (`research/export/document.py:248`) and the screen (`app_pages/report.py:76`) as they are. Extraction errors are real: in the earlier evaluation 7 of 56 claims had lost a year, a country or a subject. In the E03 map, “the average rent was about 2,400 zloty” does not say that this is 2022 and studio flats only.
 
-**П5. Часть извлечённого пропадает.** 252 утверждения из 589 (43%) не вошли в карту: `research/prompts/evidence.md:9` просит 2–4 на вопрос. В отчёте о витамине D показано, что публикационное смещение найдено, а противоположный результат другого метаанализа («No evidence of publication bias was observed») остался за бортом. Отчёт сообщает только число невошедших (`research/steps/evidence.py:389`).
+**P5. Some of what was extracted disappears.** 252 of 589 claims (43%) did not enter the map: `research/prompts/evidence.md:9` asks for 2–4 per question. The vitamin D report says publication bias was found, while the opposite result of another meta-analysis (“No evidence of publication bias was observed”) was left out. The report gives only the number of claims left out (`research/steps/evidence.py:389`).
 
-**П6. Одна работа занимает несколько мест.** `research/search_engine.py:173` считает дублями только полностью одинаковый текст. В отчёте о кофе одно исследование занимает 3 места из 8, в отчёте о смартфонах 2 из 8. На уровень доказательности это обычно не влияет, но источников фактически меньше.
+**P6. One study takes several places.** `research/search_engine.py:173` treats only identical text as a duplicate. One study takes 3 of 8 places in the coffee report and 2 of 8 in the smartphone report. This rarely affects the evidence level, but there are fewer real sources than it seems.
 
-**П7. Тесты не видят отключения проверки смысла.** См. раздел 3: четыре поломки из 12.
+**P7. The tests do not notice when the check of meaning is switched off.** See section 3: four breakages of 12.
 
-### Средние
+### Medium
 
-**П8. Изменение страницы не отслеживается.** Читатель PDF не узнает, что страница могла измениться, и копии текста у него нет (`research/export/document.py`, раздел источников).
+**P8. Page changes are not tracked.** The reader of a PDF will not know that a page may have changed and has no copy of the text (`research/export/document.py`, the sources section).
 
-**П9. Пробелы в проверке чисел** (`research/text.py:80`).
-- Не видит единиц, знака и порядка: «640 млрд» проходит при «640 million».
-- Слова «вдвое» и «на треть» в выводе не проверяются вовсе.
-- «one» и «half» не считаются числами (`:22`), поэтому верный вывод может быть снят.
-- «GPT-5» проходит при «GPT-4» (`:85`). Это побочный эффект недавнего исправления.
+**P9. Gaps in the number check** (`research/text.py:80`).
+- It does not see units, signs or magnitude: “640 bn” passes for “640 million”.
+- Words such as “twice” or “by a third” are not checked at all.
+- “One” and “half” do not count as numbers (`:22`), so a correct conclusion may be removed.
+- “GPT-5” passes for “GPT-4” (`:85`), a side effect of a recent fix.
 
-**П10. Оплаченная работа может пропасть.** Задания живут в памяти (`research/jobs.py:25`). При перезапуске или достижении лимита (`research/clients/llm.py:118`) исследование начинается заново. Промежуточные данные сохраняются только после сопоставления (`research/storage.py:30`), и продолжить с них можно лишь из терминала.
+**P10. Paid work can be lost.** Jobs live in memory (`research/jobs.py:25`). After a restart, or once the limit is reached (`research/clients/llm.py:118`), research starts from the beginning. Intermediate data is saved only after the comparison (`research/storage.py:30`), and only the terminal can continue from it.
 
-## 9. Предположения, не доказанные проверкой
+## 9. Assumptions without proof
 
-- Одна и та же модель пишет отчёт и проверяет его, поэтому может не замечать собственные типичные ошибки. В 14 сценариях это не проявилось.
-- Год публикации разрешён в выводах (`research/steps/report.py:115`), но Tavily иногда отдаёт дату обновления страницы. Возможен неверный год. В сценарии 12 модель такую ошибку поймала.
-- Страницы длиннее 40 тысяч символов обрезаются (`research/steps/sources.py:16`), важное может остаться в конце. Программа об этом предупреждает.
-- Цены моделей записаны вручную. Если Anthropic их изменит, расходы и лимит станут неверными без предупреждения.
+- The same model writes and checks the report, so it may overlook its own typical mistakes. This did not show in the 14 scenarios.
+- The publication year is allowed in conclusions (`research/steps/report.py:115`), but Tavily sometimes returns the date a page was updated, so a wrong year is possible. In scenario 12 the model caught such an error.
+- Pages longer than 40,000 characters are cut (`research/steps/sources.py:16`), and something important may be at the end. The program warns about this.
+- Model prices are written by hand. If Anthropic changes them, costs and the limit will be wrong without warning.
 
-## 10. Технический долг
+## 10. Technical debt
 
-- Нет SQLite, продолжения после сбоя и правки плана.
-- Нет автоматического запуска тестов на GitHub.
-- `scripts/run_research.py` (224 строки) повторяет часть логики запуска и не покрыт тестами.
-- Небольшие повторы и неиспользуемые части из раздела 2.
-- Отклонённые выводы раньше сохранялись без номеров доказательств, старые прогоны нельзя точно перепроверить.
-- Закреплены версии только прямых зависимостей, а не всех.
+- No SQLite, no resuming after a failure, no plan editing.
+- No automatic tests on GitHub.
+- `scripts/run_research.py` (224 lines) repeats part of the launch logic and has no tests.
+- The small repetitions and unused parts from section 2.
+- Rejected conclusions used to be saved without evidence numbers, so old runs cannot be re-checked exactly.
+- Only direct dependencies have fixed versions.
 
-## 11. Риски для пользователей
+## 11. Risks for users
 
-| Риск | Как проявится |
+| Risk | How it shows |
 |---|---|
-| Поверить «не подтверждено» | Человек отбросит верный вывод, хотя данные в отчёте есть |
-| Перестать замечать пометки | Почти всё «низкое», слабое не отличить от нормального |
-| Принять подлинную цитату за правду | Цитата доказывает, что так написано, а не что это верно |
-| Не узнать об отзыве или опровержении | Если они остались за пределами цитаты |
-| Довериться в медицине, праве или финансах | Отчёт не заменяет специалиста, об этом сказано в ограничениях |
+| Believing “not confirmed” | A correct conclusion is dismissed although the data is in the report |
+| Ignoring the labels | Almost everything is “low”, so weak evidence cannot be told from normal |
+| Taking a genuine quote for the truth | A quote proves what is written, not that it is right |
+| Missing a retraction or rebuttal | If it stayed outside the quote |
+| Relying on it in medicine, law or finance | A report does not replace a specialist; the limitations section says so |
 
-## 12. Подтверждённые сильные стороны
+## 12. Confirmed strengths
 
-- Ни одной выдуманной цитаты среди 1083, проверка не зависит от модели.
-- Проверка выводов сняла 60 ошибочных выводов из 60 там, где ошибку видно из цитаты, и не тронула 30 верных из 30.
-- Ссылки, номера и уровни ставит код, модель не может придумать источник.
-- Настоящие сбои сети и API обработаны, 58 тестов на это.
-- Стоимость предсказуема, есть лимит на исследование.
-- Ограничения показаны пользователю, а не спрятаны.
+- Not one invented quote among 1,083, and the check does not depend on a model.
+- The conclusion check removed 60 of 60 wrong conclusions where the error is visible in the quote, and kept 30 of 30 correct ones.
+- Links, numbers and levels come from code, so the model cannot invent a source.
+- Real network and API failures are handled, with 58 tests for them.
+- The cost is predictable and limited per run.
+- Limitations are shown to the user, not hidden.
 
-## 13. План исправлений
+## 13. Plan of fixes
 
-Сделано ничего не было: всё ждёт решения автора проекта.
+This is the plan as proposed on the day of the audit. Items 1, 2, 3 and 5 were carried out in v1.1; the current state of the rest is in the [report](QUALITY_IMPROVEMENT_REPORT.md) and the [roadmap](docs/ROADMAP.md).
 
-| № | Что исправить | Проблема | Объём | Готово, когда |
+| No. | What to fix | Problem | Size | Done when |
 |---|---|---|---|---|
-| 1 | Разрешить гипотезе опираться на несколько цитат и сверять «не подтверждено» со всей картой | П1 | Средний | На E02, M01, E03 и G02 нет ложных отказов |
-| 2 | Передавать проверяющему по 300–500 символов вокруг цитаты | П2 | Малый | Все 7 сценариев на контекст снимаются |
-| 3 | Тесты: цитаты и нужная инструкция действительно уходят модели; числа без опоры снижают уровень | П7 | Малый | Замечены 12 поломок из 12 |
-| 4 | Проверять смысл утверждений, попавших в карту, и требовать год, страну и предмет | П4 | Средний | Не меньше 95% верных на новой выборке |
-| 5 | Пересмотреть шкалу: официальный текст закона и статистика как первоисточник | П3 | Средний | AI Act с сайта Еврокомиссии получает не ниже среднего |
-| 6 | Проверка единиц и знака, числа словами, номера в названиях | П9 | Малый | Примеры из П9 проходят верно |
-| 7 | Удалять копии одной работы, показывать противоречия среди невошедших утверждений | П5, П6 | Средний | В M03 одно место вместо трёх |
-| 8 | Повторить оценку, выполнить 6 прерванных запросов, вручную проверить 50 пар | раздел 5 | Около $4–5 | Все 23 запроса имеют результат |
-| 9 | SQLite и продолжение после сбоя | П10 | Большой | Повтор не платит за готовое |
-| 10 | Дата проверки и предупреждение об изменении страниц в PDF, автотесты на GitHub, уборка повторов | П8, долг | Малый | — |
+| 1 | Let a hypothesis rest on several quotes and compare “not confirmed” with the whole map | P1 | Medium | No false refusals on E02, M01, E03 and G02 |
+| 2 | Give the checker 300–500 characters around each quote | P2 | Small | All 7 context scenarios are removed |
+| 3 | Tests: quotes and the right instruction really reach the model; unsupported numbers lower the level | P7 | Small | 12 of 12 breakages noticed |
+| 4 | Check the meaning of claims in the map and require year, country and subject | P4 | Medium | At least 95% correct on a new sample |
+| 5 | Revise the scale: official legal texts and statistics as original sources | P3 | Medium | The AI Act on the Commission's site is rated at least medium |
+| 6 | Check units and signs, numbers in words, numbers in names | P9 | Small | The examples in P9 are handled correctly |
+| 7 | Remove copies of one study, show contradictions among claims left out | P5, P6 | Medium | One place instead of three in M03 |
+| 8 | Repeat the evaluation, run the 6 interrupted questions, check 50 pairs by hand | Section 5 | About $4–5 | All 23 questions have a result |
+| 9 | SQLite and resuming after a failure | P10 | Large | A repeat does not pay for finished work |
+| 10 | Check date and a warning about page changes in the PDF, tests on GitHub, removing repetitions | P8, debt | Small | — |
 
-Пункты 1–3 важнее остальных: они прямо влияют на то, можно ли верить тексту отчёта. После них обязателен пункт 8, иначе улучшение останется предположением.
+Items 1–3 matter most because they decide whether the text of a report can be believed.

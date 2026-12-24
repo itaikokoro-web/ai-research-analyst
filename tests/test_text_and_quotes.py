@@ -1,4 +1,4 @@
-"""Проверка цитат и чисел: главная защита от выдумок."""
+"""Checking quotes and numbers: the main protection against inventions."""
 
 import pytest
 
@@ -69,9 +69,9 @@ def test_only_real_quotes_survive():
         [
             claim("C1", "S1", real),
             claim("C2", "S1", "The market collapsed completely"),
-            claim("C3", "S2", real),  # цитата настоящая, но из другого источника
-            claim("C4", "S9", real),  # такого источника нет
-            claim("C5", "S1", "15%"),  # слишком короткая
+            claim("C3", "S2", real),  # the quote is genuine but from another source
+            claim("C4", "S9", real),  # there is no such source
+            claim("C5", "S1", "15%"),  # too short
             claim("C6", "S1", real, statement="Рост 51 %"),
         ],
         sources,
@@ -98,7 +98,7 @@ def test_figures_dates_and_organizations_must_be_in_the_quote():
         ("HbA1c снизился на 0,35%", "Web portal v. telephone −0.35%", True),
         ("за 5 лет", "over five years", True),
         ("за 6 лет", "over five years", False),
-        ("рост на 1%", "HbA1c changed", False),  # цифра из названия ничего не подтверждает
+        ("рост на 1%", "HbA1c changed", False),  # a digit from a name confirms nothing
     ],
 )
 def test_names_with_digits_and_numbers_in_words(statement, quote, expected):

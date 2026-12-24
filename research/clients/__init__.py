@@ -1,1 +1,1 @@
-"""Связь с внешними сервисами. Только здесь выполняются сетевые запросы."""
+"""Connection to external services. Network requests are made only here."""

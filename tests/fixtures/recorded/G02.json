@@ -1,0 +1,1124 @@
+{
+ "case": "G02",
+ "model": "claude-sonnet-5-6",
+ "plan": {
+  "research_topic": "Сравнение смертности от атомной и угольной энергетики на единицу произведённой энергии",
+  "scope": {
+   "geography": "Весь мир (предположение)",
+   "time_period": "1970–2026 годы (предположение)",
+   "industry": "Атомная и угольная электроэнергетика, включая добычу топлива, эксплуатацию станций, аварии и отходы (предположение)"
+  },
+  "research_questions": [
+   {
+    "id": "Q1",
+    "direction": "Сводные оценки",
+    "text": "Каковы опубликованные оценки числа смертей на 1 ТВт·ч для атомной и угольной энергетики с учётом всего жизненного цикла и какие допущения в них заложены?"
+   },
+   {
+    "id": "Q2",
+    "direction": "Загрязнение воздуха",
+    "text": "Сколько преждевременных смертей связывают с выбросами угольных электростанций и как этот показатель на 1 ТВт·ч различается по странам и периодам?"
+   },
+   {
+    "id": "Q3",
+    "direction": "Радиация и аварии",
+    "text": "Какое число прямых и отдалённых смертей связывают с авариями на АЭС, включая Чернобыль и Фукусиму, и смертей от эвакуации, и насколько расходятся эти оценки?"
+   },
+   {
+    "id": "Q4",
+    "direction": "Добыча топлива",
+    "text": "Какова смертность от несчастных случаев и профессиональных заболеваний при добыче угля и урана в расчёте на объём произведённой из них энергии?"
+   },
+   {
+    "id": "Q5",
+    "direction": "Критика оценок",
+    "text": "Какие доводы ставят под сомнение вывод о сравнительной безопасности атомной энергетики, включая неучтённые риски, модель малых доз и редкие крупные аварии?"
+   }
+  ],
+  "search_queries": [
+   {
+    "question_id": "Q1",
+    "query": "life cycle health impacts electricity generation",
+    "domains": [
+     "unece.org",
+     "thelancet.com",
+     "pubmed.ncbi.nlm.nih.gov",
+     "iea.org"
+    ]
+   },
+   {
+    "question_id": "Q2",
+    "query": "coal combustion air pollution mortality",
+    "domains": [
+     "who.int",
+     "thelancet.com",
+     "healthdata.org",
+     "eea.europa.eu",
+     "epa.gov"
+    ]
+   },
+   {
+    "question_id": "Q1",
+    "query": "deaths per TWh nuclear vs coal life cycle study",
+    "domains": []
+   },
+   {
+    "question_id": "Q2",
+    "query": "coal power plants PM2.5 premature deaths per TWh by country",
+    "domains": []
+   },
+   {
+    "question_id": "Q3",
+    "query": "Chernobyl Fukushima death toll estimates radiation evacuation-related deaths",
+    "domains": []
+   },
+   {
+    "question_id": "Q4",
+    "query": "coal mining vs uranium mining occupational fatalities per TWh",
+    "domains": []
+   },
+   {
+    "question_id": "Q5",
+    "query": "criticism deaths per TWh nuclear safety underestimated risks",
+    "domains": []
+   }
+  ],
+  "preferred_source_types": [
+   "Рецензируемые эпидемиологические исследования и метаанализы (The Lancet, Environmental Research и другие)",
+   "Научные доклады НКДАР ООН, ВОЗ и МАИР о последствиях радиации и загрязнения воздуха",
+   "Оценки жизненного цикла и внешних издержек энергетики (ЕЭК ООН, проект ExternE)",
+   "Статистика производства электроэнергии МЭА и Energy Institute",
+   "Национальная статистика несчастных случаев и болезней горняков (MSHA, NIOSH и аналоги)",
+   "Обзоры Our World in Data с проверкой по исходным исследованиям",
+   "Критические работы экологических организаций и независимых учёных с раскрытой методикой"
+  ],
+  "key_metrics": [
+   {
+    "hypothesis": "Смертность на единицу энергии у угля как минимум в десять раз выше, чем у атомной энергетики",
+    "metric": "Смерти на 1 ТВт·ч по каждому виду генерации, диапазоны оценок и их отношение"
+   },
+   {
+    "hypothesis": "Основная часть смертности от угля связана с загрязнением воздуха, а не с авариями и добычей",
+    "metric": "Доля каждого этапа и причины в общем числе смертей на 1 ТВт·ч, %"
+   },
+   {
+    "hypothesis": "Даже при высоких оценках последствий Чернобыля атомная энергетика остаётся менее смертоносной, чем угольная",
+    "metric": "Смерти от аварий по низким и высоким оценкам, делённые на суммарную атомную выработку, смертей на 1 ТВт·ч"
+   },
+   {
+    "hypothesis": "Современные системы очистки сокращают разрыв между углём и атомом, но не устраняют его",
+    "metric": "Смерти на 1 ТВт·ч для угольных станций с очисткой выбросов и без неё"
+   },
+   {
+    "hypothesis": "Последствия эвакуации после Фукусимы превышают прямой вред от радиации",
+    "metric": "Число смертей, связанных с эвакуацией, и смертей, приписываемых облучению, человек"
+   }
+  ],
+  "potential_biases": [
+   "Атомная отрасль может занижать последствия аварий, а противники атома завышать их; угольная отрасль склонна преуменьшать вред выбросов",
+   "Смерти от загрязнения воздуха и отдалённые раки рассчитываются по моделям, а прямые смерти от аварий подсчитываются напрямую, и эти величины не всегда сопоставимы",
+   "Результат для атома сильно зависит от применения линейной беспороговой модели к малым дозам",
+   "Оценки для угля зависят от страны, качества топлива, очистки и плотности населения, поэтому старые европейские коэффициенты нельзя без оговорок переносить на весь мир",
+   "Путаются преждевременные смерти и потерянные годы жизни, смерти от радиации и от эвакуации, выработка электроэнергии и первичная энергия",
+   "Статистика аварий и профзаболеваний горняков в ряде стран неполна"
+  ]
+ },
+ "sources": [
+  {
+   "id": "S1",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/40915197",
+   "site": "pubmed.ncbi.nlm.nih.gov",
+   "title": "Life cycle toxicity and reduction potential analysis of perovskite photovoltaic technology.",
+   "text": "",
+   "accessed_at": "2026-12-24T09:53:56.130355Z",
+   "truncated": false,
+   "published_date": "2025-09-06",
+   "quality": {
+    "source_type": "academic",
+    "is_primary": true,
+    "publisher": "Journal of environmental management",
+    "publisher_reputation": "recognized",
+    "author": "Xiaotian Ma, Xijing Yao, Yunzhi Zhao, Guyu Zhu, Honglin Zhong",
+    "evidence_quote": "Here we conducted a comparative life cycle toxicity impact assessment (human toxicity, aquatic ecotoxicity, and terrestrial ecotoxicity) for representative lead-containing and lead-free PSCs.",
+    "commercial_interest": false,
+    "relevance": "none"
+   },
+   "reliability": "low",
+   "reliability_reason": "за: первичный источник, известный издатель, указан автор, свежая публикация, видно, чем подтверждены данные; против: не относится к теме",
+   "methodology_quote": null,
+   "limitation_quotes": []
+  },
+  {
+   "id": "S2",
+   "url": "https://www.healthdata.org/sites/default/files/files/policy_report/2021/PolicyReport_GBD-MAPS_Press-Release_2021.pdf",
+   "site": "healthdata.org",
+   "title": "<u>Health Effects Institute</u>",
+   "text": "",
+   "accessed_at": "2026-12-24T09:53:52.856966Z",
+   "truncated": false,
+   "published_date": null,
+   "quality": {
+    "source_type": "analyst",
+    "is_primary": true,
+    "publisher": "Health Effects Institute",
+    "publisher_reputation": "recognized",
+    "author": null,
+    "evidence_quote": "The investigators examined specific health impacts of exposure to different sources of PM2.5 at global, regional, and national scales using updated emissions inventories, satellite and air quality monitoring, and relationships between air quality and health to determine results.",
+    "commercial_interest": false,
+    "relevance": "partial"
+   },
+   "reliability": "medium",
+   "reliability_reason": "за: первичный источник, известный издатель, видно, чем подтверждены данные; против: автор не указан, дата неизвестна, отвечает на вопросы лишь частично",
+   "methodology_quote": "The investigators examined specific health impacts of exposure to different sources of PM2.5 at global, regional, and national scales using updated emissions inventories, satellite and air quality monitoring, and relationships between air quality and health to determine results.",
+   "limitation_quotes": []
+  },
+  {
+   "id": "S3",
+   "url": "https://keinetwork.net/wp-content/uploads/2026/09/Deaths-pre-Terawatt.pdf",
+   "site": "keinetwork.net",
+   "title": "Comparative “Deaths per Terawatt Hour”",
+   "text": "",
+   "accessed_at": "2026-12-24T09:53:52.909394Z",
+   "truncated": false,
+   "published_date": null,
+   "quality": {
+    "source_type": "blog",
+    "is_primary": false,
+    "publisher": null,
+    "publisher_reputation": "questionable",
+    "author": null,
+    "evidence_quote": "Our World in Data / Wikipedia summary (EU averages):",
+    "commercial_interest": false,
+    "relevance": "high"
+   },
+   "reliability": "low",
+   "reliability_reason": "за: видно, чем подтверждены данные; против: пересказывает чужие данные, издатель малоизвестен, автор не указан, дата неизвестна, признаки ненадёжности",
+   "methodology_quote": null,
+   "limitation_quotes": []
+  },
+  {
+   "id": "S4",
+   "url": "http://econweb.umd.edu/~yao/files/applying_benefitcost_analysis_to_air_pollution_control_in_the_indian_power_sector.pdf",
+   "site": "econweb.umd.edu",
+   "title": "http://econweb.umd.edu/~yao/files/applying_benefitcost_analysis_to_air_pollution_control_in_the_indian_power_sector.pdf",
+   "text": "",
+   "accessed_at": "2026-12-24T09:53:52.895837Z",
+   "truncated": true,
+   "published_date": null,
+   "quality": {
+    "source_type": "academic",
+    "is_primary": true,
+    "publisher": "Society for Benefit-Cost Analysis",
+    "publisher_reputation": "recognized",
+    "author": "Maureen L. Cropper",
+    "evidence_quote": "It is estimated that emissions from coal-ﬁred power plants caused over 80,000 premature deaths in India in 2015, and will cause over 400,000 pre-mature deaths in 2050 if coal-ﬁred generating capacity continues to expand (GBD MAPS, 2018).",
+    "commercial_interest": false,
+    "relevance": "partial"
+   },
+   "reliability": "medium",
+   "reliability_reason": "за: первичный источник, известный издатель, указан автор, видно, чем подтверждены данные; против: дата неизвестна, отвечает на вопросы лишь частично",
+   "methodology_quote": null,
+   "limitation_quotes": []
+  },
+  {
+   "id": "S5",
+   "url": "https://hyugen-ai.medium.com/how-many-people-died-because-of-the-chernobyl-disaster-b01c392736b1",
+   "site": "hyugen-ai.medium.com",
+   "title": "Medium",
+   "text": "",
+   "accessed_at": "2026-12-24T09:53:56.130355Z",
+   "truncated": false,
+   "published_date": "2023-04-02",
+   "quality": {
+    "source_type": "blog",
+    "is_primary": false,
+    "publisher": "Medium",
+    "publisher_reputation": "unknown",
+    "author": null,
+    "evidence_quote": "These measures are done with a DDREF (Dose and Dose Rate Effectiveness Factor) of 2.",
+    "commercial_interest": false,
+    "relevance": "high"
+   },
+   "reliability": "low",
+   "reliability_reason": "за: видно, чем подтверждены данные; против: пересказывает чужие данные, издатель малоизвестен, автор не указан, старше 3 лет",
+   "methodology_quote": "I included 6 studies or reports from organizations in this review: UNSCEAR 2000V2J, WHO, UNSCEAR 2008V2D, OWID, Sovacool, Hirschberg1998.",
+   "limitation_quotes": []
+  },
+  {
+   "id": "S6",
+   "url": "https://grokipedia.com/page/Energy_accidents",
+   "site": "grokipedia.com",
+   "title": "Energy accidents — Grokipedia",
+   "text": "",
+   "accessed_at": "2026-12-24T09:53:53.597139Z",
+   "truncated": true,
+   "published_date": "2026-01-14",
+   "quality": {
+    "source_type": "other",
+    "is_primary": false,
+    "publisher": "Grokipedia",
+    "publisher_reputation": "questionable",
+    "author": null,
+    "evidence_quote": "The Energy-related Severe Accident Database (ENSAD), maintained by the",
+    "commercial_interest": false,
+    "relevance": "high"
+   },
+   "reliability": "low",
+   "reliability_reason": "за: свежая публикация, видно, чем подтверждены данные; против: пересказывает чужие данные, издатель малоизвестен, автор не указан, признаки ненадёжности",
+   "methodology_quote": null,
+   "limitation_quotes": []
+  },
+  {
+   "id": "S7",
+   "url": "https://undark.org/2023/01/26/why-are-we-so-afraid-of-nuclear-power",
+   "site": "undark.org",
+   "title": "Why Are We So Afraid of Nuclear Power?",
+   "text": "",
+   "accessed_at": "2026-12-24T09:53:56.130355Z",
+   "truncated": false,
+   "published_date": "2023-01-26",
+   "quality": {
+    "source_type": "media",
+    "is_primary": false,
+    "publisher": null,
+    "publisher_reputation": "unknown",
+    "author": "Tyler J. Kelley",
+    "evidence_quote": "The same analysis estimated the fatality rate for nuclear at 0.07 deaths per TWh, higher than wind, 0.04, and solar, 0.02. But lower than natural gas, estimated at 2.8 deaths per TWh, and much lower than coal power, at 24.6.",
+    "commercial_interest": false,
+    "relevance": "high"
+   },
+   "reliability": "low",
+   "reliability_reason": "за: указан автор, видно, чем подтверждены данные; против: пересказывает чужие данные, издатель малоизвестен, старше 3 лет",
+   "methodology_quote": null,
+   "limitation_quotes": []
+  },
+  {
+   "id": "S8",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/21339091",
+   "site": "pubmed.ncbi.nlm.nih.gov",
+   "title": "Estimating the global public health implications of electricity and coal consumption.",
+   "text": "",
+   "accessed_at": "2026-12-24T09:53:52.815134Z",
+   "truncated": false,
+   "published_date": "2011-02-21",
+   "quality": {
+    "source_type": "academic",
+    "is_primary": true,
+    "publisher": "Environmental health perspectives",
+    "publisher_reputation": "recognized",
+    "author": "Julia M Gohlke",
+    "evidence_quote": "Using time-series data sets from 41 countries with varying development trajectories between 1965 and 2005, we developed an autoregressive model of life expectancy (LE) and infant mortality (IM) based on electricity consumption, coal consumption, and previous year's LE or IM.",
+    "commercial_interest": false,
+    "relevance": "partial"
+   },
+   "reliability": "medium",
+   "reliability_reason": "за: первичный источник, известный издатель, указан автор, видно, чем подтверждены данные; против: старше 3 лет, отвечает на вопросы лишь частично",
+   "methodology_quote": "Using time-series data sets from 41 countries with varying development trajectories between 1965 and 2005, we developed an autoregressive model of life expectancy (LE) and infant mortality (IM) based on electricity consumption, coal consumption, and previous year's LE or IM.",
+   "limitation_quotes": []
+  }
+ ],
+ "claims": [
+  {
+   "id": "C2",
+   "source_id": "S2",
+   "question_id": "Q2",
+   "statement": "Сжигание ископаемого топлива стало причиной более миллиона смертей в мире в 2017 году, что составляет более 27% всех смертей от наружного PM2.5.",
+   "quote": "Fossil fuel combustion, a major source of air pollution, contributed to more than one million deaths globally in 2017, more than 27% of all deaths from outdoor fine particulate matter (PM2.5)",
+   "type": "estimate",
+   "data_period": "2017",
+   "original_source": "McDuffie et al., 2021",
+   "figures": [
+    "more than one million deaths",
+    "27%"
+   ],
+   "dates": [
+    "2017"
+   ],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "retelling"
+  },
+  {
+   "id": "C3",
+   "source_id": "S3",
+   "question_id": "Q1",
+   "statement": "Уголь: 24.6 смерти на ТВт·ч.",
+   "quote": "**Coal**: 24.6 deaths per TWh",
+   "type": "estimate",
+   "data_period": null,
+   "original_source": "Our World in Data",
+   "figures": [
+    "24.6 deaths per TWh"
+   ],
+   "dates": [],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": "данные — средние по ЕС (EU averages)",
+   "basis": "retelling"
+  },
+  {
+   "id": "C4",
+   "source_id": "S3",
+   "question_id": "Q1",
+   "statement": "Атомная энергетика: 0.07 смерти на ТВт·ч.",
+   "quote": "**Nuclear**: 0.07 deaths per TWh",
+   "type": "estimate",
+   "data_period": null,
+   "original_source": "Our World in Data",
+   "figures": [
+    "0.07 deaths per TWh"
+   ],
+   "dates": [],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": "данные — средние по ЕС (EU averages)",
+   "basis": "retelling"
+  },
+  {
+   "id": "C5",
+   "source_id": "S3",
+   "question_id": "Q1",
+   "statement": "Атомная энергетика обычно оценивается в 0.04–0.1 смерти на ТВт·ч.",
+   "quote": "commonly cited at 0.04 to 0.1 deaths per TWh",
+   "type": "estimate",
+   "data_period": null,
+   "original_source": null,
+   "figures": [
+    "0.04 to 0.1 deaths per TWh"
+   ],
+   "dates": [],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "retelling"
+  },
+  {
+   "id": "C6",
+   "source_id": "S3",
+   "question_id": "Q1",
+   "statement": "Цепочка угля: около 57 смертей в год на ГВт (около 57 на ТВт·ч).",
+   "quote": "Coal chain: ~57 deaths/GW-year (~57 per TWh)",
+   "type": "estimate",
+   "data_period": null,
+   "original_source": null,
+   "figures": [
+    "~57 deaths/GW-year",
+    "~57 per TWh"
+   ],
+   "dates": [],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": "оценка для Китая (China-focused), не общая",
+   "basis": "retelling"
+  },
+  {
+   "id": "C7",
+   "source_id": "S3",
+   "question_id": "Q1",
+   "statement": "Цепочка атомной энергетики: около 4.6 смерти в год на ГВт (около 4.6 на ТВт·ч).",
+   "quote": "Nuclear chain: ~4.6 deaths/GW-year (~4.6 per TWh)",
+   "type": "estimate",
+   "data_period": null,
+   "original_source": null,
+   "figures": [
+    "~4.6 deaths/GW-year",
+    "~4.6 per TWh"
+   ],
+   "dates": [],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": "оценка для Китая (China-focused), не общая",
+   "basis": "retelling"
+  },
+  {
+   "id": "C8",
+   "source_id": "S3",
+   "question_id": "Q1",
+   "statement": "Диапазон оценок смертности для угля по регионам составляет 6–98 на ТВт·ч; для атомной энергетики он значительно ниже.",
+   "quote": "(coal: 6–98; nuclear much lower)",
+   "type": "estimate",
+   "data_period": null,
+   "original_source": null,
+   "figures": [
+    "6–98"
+   ],
+   "dates": [],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "retelling"
+  },
+  {
+   "id": "C9",
+   "source_id": "S3",
+   "question_id": "Q1",
+   "statement": "Уголь: около 0.025–0.1 человека на МВт·ч.",
+   "quote": "Coal kills around **0.025–0.1 people**",
+   "type": "estimate",
+   "data_period": null,
+   "original_source": null,
+   "figures": [
+    "0.025–0.1 people"
+   ],
+   "dates": [],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "retelling"
+  },
+  {
+   "id": "C10",
+   "source_id": "S4",
+   "question_id": "Q2",
+   "statement": "По оценке, выбросы угольных электростанций в Индии вызвали более 80 000 преждевременных смертей в 2015 году, а к 2050 году могут вызвать более 400 000 при условии продолжения роста угольной генерации.",
+   "quote": "It is estimated that emissions from coal-ﬁred power plants caused over 80,000 premature deaths in India in 2015, and will cause over 400,000 pre-mature deaths in 2050 if coal-ﬁred generating capacity continues to expand (GBD MAPS, 2018).",
+   "type": "estimate",
+   "data_period": "2015; 2050 (прогноз)",
+   "original_source": "GBD MAPS, 2018",
+   "figures": [
+    "80,000",
+    "400,000"
+   ],
+   "dates": [
+    "2015",
+    "2050"
+   ],
+   "organizations": [
+    "GBD MAPS"
+   ],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "retelling"
+  },
+  {
+   "id": "C11",
+   "source_id": "S4",
+   "question_id": "Q2",
+   "statement": "Угольные электростанции были связаны примерно с 8 процентами всех преждевременных смертей, приписываемых PM2.5, в Индии в 2015 году, и по прогнозу будут связаны с 13 процентами таких смертей в 2050 году.",
+   "quote": "Coal-ﬁred power plants were responsible for approximately 8 percent of all premature deaths attributable to PM2.5 in India in 2015 and are projected to be responsible for 13 percent of PM2.5 deaths in 2050",
+   "type": "estimate",
+   "data_period": "2015; 2050 (прогноз)",
+   "original_source": "GBD MAPS, 2018",
+   "figures": [
+    "8 percent",
+    "13 percent"
+   ],
+   "dates": [
+    "2015",
+    "2050"
+   ],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": "только сценарий S2 с более энергоэффективными станциями; обычный сценарий — 23 процента",
+   "basis": "retelling"
+  },
+  {
+   "id": "C12",
+   "source_id": "S4",
+   "question_id": "Q2",
+   "statement": "По оценке Cropper et al. (2017), оснащение скрубберами парка угольных станций 2009 года позволило бы предотвратить 13 000 преждевременных смертей в год.",
+   "quote": "estimate that retroﬁtting the 2009 stock of plants with scrubbers would avoid 13,000 premature deaths per year, at an average cost of $131,000 (2013$) per death avoided.",
+   "type": "estimate",
+   "data_period": "парк станций на 2009 год",
+   "original_source": "Cropper et al., 2017",
+   "figures": [
+    "13,000",
+    "$131,000"
+   ],
+   "dates": [
+    "2009"
+   ],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "study"
+  },
+  {
+   "id": "C13",
+   "source_id": "S5",
+   "question_id": "Q3",
+   "statement": "Широкий научный консенсус существует по 31 смерти, наступившей вскоре после взрыва или от острого лучевого синдрома.",
+   "quote": "There is broad consensus on the 31 deaths that occurred shortly after the explosion or due to the acute radiation syndrome.",
+   "type": "fact",
+   "data_period": null,
+   "original_source": null,
+   "figures": [
+    "31 deaths"
+   ],
+   "dates": [],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "retelling"
+  },
+  {
+   "id": "C15",
+   "source_id": "S5",
+   "question_id": "Q3",
+   "statement": "Оценка UNSCEAR 2008: 9000 смертей.",
+   "quote": "UNSCEAR 2008V2D: 9000",
+   "type": "estimate",
+   "data_period": null,
+   "original_source": "UNSCEAR",
+   "figures": [
+    "9000"
+   ],
+   "dates": [],
+   "organizations": [
+    "UNSCEAR"
+   ],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": "долгосрочные радиационные смерти, расчёт при DDREF 2",
+   "basis": "retelling"
+  },
+  {
+   "id": "C16",
+   "source_id": "S5",
+   "question_id": "Q3",
+   "statement": "Оценка Hirschberg1998: 32700 смертей.",
+   "quote": "Hirschberg1998: 32700",
+   "type": "estimate",
+   "data_period": null,
+   "original_source": "Hirschberg1998",
+   "figures": [
+    "32700"
+   ],
+   "dates": [],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "retelling"
+  },
+  {
+   "id": "C17",
+   "source_id": "S5",
+   "question_id": "Q3",
+   "statement": "При доле 2.6% погибших среди эвакуированных расчётное число смертей от эвакуации при Чернобыле составило бы 8986; официальной оценки нет.",
+   "quote": "For Chernobyl, if 2.6% of evacuees died because of the evacuation, there would be 8986 evacuation-related deaths.",
+   "type": "estimate",
+   "data_period": null,
+   "original_source": null,
+   "figures": [
+    "2.6%",
+    "8986"
+   ],
+   "dates": [],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": "2.6% получено для Фукусимы; для Чернобыля это предположение, не данные",
+   "basis": "study"
+  },
+  {
+   "id": "C18",
+   "source_id": "S5",
+   "question_id": "Q3",
+   "statement": "Официально около 340000 человек были эвакуированы или переселены после Чернобыля.",
+   "quote": "Officially, 340000 people have been evacuated or relocated post-Chernobyl",
+   "type": "fact",
+   "data_period": null,
+   "original_source": "UNSCEAR",
+   "figures": [
+    "340000 people"
+   ],
+   "dates": [],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "retelling"
+  },
+  {
+   "id": "C19",
+   "source_id": "S5",
+   "question_id": "Q3",
+   "statement": "Коллективная доза облучения при Чернобыле составляет 360000 человеко-зивертов.",
+   "quote": "the collective exposure for Chernobyl is 360000 man.sievert",
+   "type": "fact",
+   "data_period": null,
+   "original_source": "UNSCEAR",
+   "figures": [
+    "360000 man.sievert"
+   ],
+   "dates": [],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "retelling"
+  },
+  {
+   "id": "C20",
+   "source_id": "S5",
+   "question_id": "Q3",
+   "statement": "Автор оценивает, что из-за Чернобыля погибло не более 41717 человек, если сложить максимальные оценки.",
+   "quote": "we can estimate that 31+32700+8986 = 41717 people at most died because of Chernobyl",
+   "type": "estimate",
+   "data_period": null,
+   "original_source": null,
+   "figures": [
+    "41717 people"
+   ],
+   "dates": [],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": "автор признаёт, что оценка может быть выше из-за DDREF и других последствий",
+   "basis": "study"
+  },
+  {
+   "id": "C21",
+   "source_id": "S6",
+   "question_id": "Q1",
+   "statement": "Оценка: аварии при добыче угля и его сгорании дают около 25 смертей на ТВт·ч выработанной электроэнергии.",
+   "quote": "coal miningand combustion accidents contribute to roughly 25 deaths per TWh, oil around 18, and",
+   "type": "estimate",
+   "data_period": null,
+   "original_source": null,
+   "figures": [
+    "25 deaths per TWh"
+   ],
+   "dates": [],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "retelling"
+  },
+  {
+   "id": "C22",
+   "source_id": "S6",
+   "question_id": "Q1",
+   "statement": "Оценка: для атомной энергетики около 0,04 смерти на ТВт·ч, что ниже, чем у солнечной энергетики (0,44).",
+   "quote": "nuclear powerregisters approximately 0.04—lower than solar (0.44) and",
+   "type": "estimate",
+   "data_period": null,
+   "original_source": null,
+   "figures": [
+    "0.04",
+    "0.44"
+   ],
+   "dates": [],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "retelling"
+  },
+  {
+   "id": "C23",
+   "source_id": "S6",
+   "question_id": "Q3",
+   "statement": "Острые смерти от Чернобыльской аварии (1986) исчисляются десятками, а долгосрочные оценки сильно расходятся из-за методологических споров.",
+   "quote": "Public perception often amplifies rare nuclear mishaps like Chernobyl (1986), where acute deaths numbered in dozens but long-term attributions vary widely due to methodological disputes",
+   "type": "fact",
+   "data_period": null,
+   "original_source": null,
+   "figures": [],
+   "dates": [
+    "1986"
+   ],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "retelling"
+  },
+  {
+   "id": "C24",
+   "source_id": "S6",
+   "question_id": "Q3",
+   "statement": "По базе ENSAD, при аварии на Чернобыльской АЭС (1986) было 31 немедленная смерть и 116,000–135,000 эвакуированных.",
+   "quote": "Nuclear releases, rarer, include the 1986 Chernobyl meltdown, the sole severe nuclear event in ENSAD with 31 immediate deaths but 116,000–135,000 evacuees and $344.6 billion in costs.",
+   "type": "fact",
+   "data_period": null,
+   "original_source": "ENSAD",
+   "figures": [
+    "31 immediate deaths",
+    "116,000–135,000 evacuees"
+   ],
+   "dates": [
+    "1986"
+   ],
+   "organizations": [
+    "ENSAD"
+   ],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "retelling"
+  },
+  {
+   "id": "C25",
+   "source_id": "S7",
+   "question_id": "Q1",
+   "statement": "Смертность атомной энергетики оценивается в 0.07 смерти на ТВт·ч, что выше, чем у ветра (0.04) и солнечной энергетики (0.02).",
+   "quote": "The same analysis estimated the fatality rate for nuclear at 0.07 deaths per TWh, higher than wind, 0.04, and solar, 0.02.",
+   "type": "estimate",
+   "data_period": null,
+   "original_source": "Our World in Data",
+   "figures": [
+    "0.07 deaths per TWh",
+    "0.04",
+    "0.02"
+   ],
+   "dates": [],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "retelling"
+  },
+  {
+   "id": "C26",
+   "source_id": "S7",
+   "question_id": "Q1",
+   "statement": "Смертность угольной энергетики оценивается в 24.6 смерти на ТВт·ч, а газовой в 2.8 смерти на ТВт·ч.",
+   "quote": "But lower than natural gas, estimated at 2.8 deaths per TWh, and much lower than coal power, at 24.6.",
+   "type": "estimate",
+   "data_period": null,
+   "original_source": "Our World in Data",
+   "figures": [
+    "2.8 deaths per TWh",
+    "24.6"
+   ],
+   "dates": [],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "retelling"
+  },
+  {
+   "id": "C27",
+   "source_id": "S7",
+   "question_id": "Q5",
+   "statement": "По данным статьи 2022 года, небольшое количество радиации, выброшенное при аварии на Три-Майл-Айленд, привело к локальному росту нескольких видов рака.",
+   "quote": "The small amount of radiation that escaped from Three Mile Island — long dismissed as harmless by experts and the government — has led to localized increases in several kinds of cancer, according to a 2022 paper published in the journal Risks Hazards Crisis Public Policy.",
+   "type": "fact",
+   "data_period": null,
+   "original_source": "Risks Hazards Crisis Public Policy",
+   "figures": [],
+   "dates": [
+    "2022"
+   ],
+   "organizations": [
+    "Risks Hazards Crisis Public Policy"
+   ],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "retelling"
+  },
+  {
+   "id": "C28",
+   "source_id": "S8",
+   "question_id": "Q2",
+   "statement": "Рост потребления угля был связан с ростом детской смертности и снижением ожидаемой продолжительности жизни после учёта потребления электроэнергии.",
+   "quote": "Increasing coal consumption was associated with increased IM and reduced LE after accounting for electricity consumption.",
+   "type": "fact",
+   "data_period": "1965–2005",
+   "original_source": null,
+   "figures": [],
+   "dates": [],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "study"
+  },
+  {
+   "id": "C29",
+   "source_id": "S8",
+   "question_id": "Q2",
+   "statement": "В странах с детской смертностью ниже 100 на 1000 живорождённых рост потребления электроэнергии не приводит к большим выгодам для здоровья, тогда как потребление угля оказывает значительное вредное влияние на здоровье.",
+   "quote": "Increased electricity consumption in countries with IM < 100/1,000 live births does not lead to greater health benefits, whereas coal consumption has significant detrimental health impacts.",
+   "type": "fact",
+   "data_period": "1965–2005",
+   "original_source": null,
+   "figures": [
+    "100/1,000"
+   ],
+   "dates": [],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "study"
+  }
+ ],
+ "answers": {
+  "evidence": {
+   "groups": [
+    {
+     "main_claim_id": "C26",
+     "supporting_claim_ids": [
+      "C3",
+      "C21"
+     ],
+     "contradicting": [
+      {
+       "claim_id": "C6",
+       "reason": "geography"
+      }
+     ]
+    },
+    {
+     "main_claim_id": "C25",
+     "supporting_claim_ids": [
+      "C4"
+     ],
+     "contradicting": [
+      {
+       "claim_id": "C22",
+       "reason": "method"
+      },
+      {
+       "claim_id": "C7",
+       "reason": "geography"
+      }
+     ]
+    },
+    {
+     "main_claim_id": "C8",
+     "supporting_claim_ids": [],
+     "contradicting": []
+    },
+    {
+     "main_claim_id": "C10",
+     "supporting_claim_ids": [],
+     "contradicting": []
+    },
+    {
+     "main_claim_id": "C2",
+     "supporting_claim_ids": [],
+     "contradicting": []
+    },
+    {
+     "main_claim_id": "C12",
+     "supporting_claim_ids": [],
+     "contradicting": []
+    },
+    {
+     "main_claim_id": "C13",
+     "supporting_claim_ids": [
+      "C24",
+      "C23"
+     ],
+     "contradicting": []
+    },
+    {
+     "main_claim_id": "C15",
+     "supporting_claim_ids": [],
+     "contradicting": [
+      {
+       "claim_id": "C16",
+       "reason": "method"
+      },
+      {
+       "claim_id": "C20",
+       "reason": "definition"
+      }
+     ]
+    },
+    {
+     "main_claim_id": "C17",
+     "supporting_claim_ids": [],
+     "contradicting": []
+    },
+    {
+     "main_claim_id": "C27",
+     "supporting_claim_ids": [],
+     "contradicting": []
+    }
+   ],
+   "hypotheses": [
+    {
+     "hypothesis_id": "H1",
+     "claim_type": "fact",
+     "supporting_claim_ids": [],
+     "contradicting": [],
+     "together_claim_ids": [
+      "C26",
+      "C25",
+      "C3",
+      "C4",
+      "C21",
+      "C22",
+      "C6",
+      "C7"
+     ],
+     "partial_claim_ids": [
+      "C8"
+     ]
+    },
+    {
+     "hypothesis_id": "H2",
+     "claim_type": "fact",
+     "supporting_claim_ids": [],
+     "contradicting": [],
+     "together_claim_ids": [],
+     "partial_claim_ids": [
+      "C10"
+     ]
+    },
+    {
+     "hypothesis_id": "H3",
+     "claim_type": "fact",
+     "supporting_claim_ids": [],
+     "contradicting": [],
+     "together_claim_ids": [],
+     "partial_claim_ids": [
+      "C26",
+      "C25",
+      "C3",
+      "C4"
+     ]
+    },
+    {
+     "hypothesis_id": "H4",
+     "claim_type": "fact",
+     "supporting_claim_ids": [],
+     "contradicting": [],
+     "together_claim_ids": [],
+     "partial_claim_ids": [
+      "C12"
+     ]
+    },
+    {
+     "hypothesis_id": "H5",
+     "claim_type": "fact",
+     "supporting_claim_ids": [],
+     "contradicting": [],
+     "together_claim_ids": [],
+     "partial_claim_ids": [
+      "C17"
+     ]
+    }
+   ],
+   "same_origin": [
+    [
+     "C3",
+     "C4",
+     "C25",
+     "C26"
+    ]
+   ]
+  },
+  "recheck": {
+   "answers": [
+    {
+     "item_id": "H2",
+     "status": "partly",
+     "supporting_claim_ids": [],
+     "together_claim_ids": [],
+     "partial_claim_ids": [
+      "C2",
+      "C10",
+      "C11",
+      "C12"
+     ],
+     "contradicting_claim_ids": [
+      "C21"
+     ]
+    },
+    {
+     "item_id": "H3",
+     "status": "partly",
+     "supporting_claim_ids": [],
+     "together_claim_ids": [],
+     "partial_claim_ids": [
+      "C3",
+      "C4",
+      "C26",
+      "C25",
+      "C5",
+      "C8",
+      "C6",
+      "C7",
+      "C21",
+      "C22",
+      "C16",
+      "C20"
+     ],
+     "contradicting_claim_ids": []
+    },
+    {
+     "item_id": "H4",
+     "status": "partly",
+     "supporting_claim_ids": [],
+     "together_claim_ids": [],
+     "partial_claim_ids": [
+      "C12",
+      "C11"
+     ],
+     "contradicting_claim_ids": []
+    },
+    {
+     "item_id": "H5",
+     "status": "partly",
+     "supporting_claim_ids": [],
+     "together_claim_ids": [],
+     "partial_claim_ids": [
+      "C17"
+     ],
+     "contradicting_claim_ids": []
+    },
+    {
+     "item_id": "Q4",
+     "status": "partly",
+     "supporting_claim_ids": [],
+     "together_claim_ids": [],
+     "partial_claim_ids": [
+      "C21",
+      "C6",
+      "C7"
+     ],
+     "contradicting_claim_ids": []
+    }
+   ]
+  }
+ }
+}

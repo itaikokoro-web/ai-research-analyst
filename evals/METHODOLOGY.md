@@ -1,57 +1,59 @@
-# Методика оценки
+**English** · [Українська](METHODOLOGY.uk.md)
 
-Результаты: [RESULTS.md](RESULTS.md). Прогон от 24.12.2026, глубина «Быстрое».
+# Evaluation method
 
-## Что измерено, а что нет
+Results: [RESULTS.md](RESULTS.md). Run on 24 December 2026 at “Quick” depth, before the v1.1 fixes.
+
+## What was measured and what was not
 
 | | |
 |---|---|
-| Подготовлено запросов | 23 в 11 категориях ([dataset.json](dataset.json)) |
-| Завершено | 17: 14 отчётов и 3 отклонённых негодных запроса |
-| Прервано | 6: на счёте Claude API кончились деньги |
+| Questions prepared | 23 in 11 categories ([dataset.json](dataset.json)) |
+| Completed | 17: 14 reports and 3 unsuitable questions correctly rejected |
+| Interrupted | 6: the Claude API account ran out of money |
 
-**Не измерены** ложная посылка (P01, P02), недостаток информации (N01–N03) и простой проверяемый факт (F01). О поведении программы в этих случаях выводов делать нельзя.
+**Not measured:** false premises (P01, P02), missing information (N01–N03) and a simple checkable fact (F01). No conclusions can be drawn about those cases.
 
-## Тестовые данные
+## Test data
 
-1. **23 запроса.** Темы новые: на них промпты не настраивались. К каждому заранее записан эталон, краткий ожидаемый ответ. Эталоны составила модель Claude по общим знаниям, специалист их не проверял.
-2. **24 пары утверждений** с известным отношением ([contradictions.json](contradictions.json)): 12 настоящих противоречий и 12 пар, где противоречия нет (разные годы, страны, показатели или одно и то же другими словами). Пары перемешаны.
-3. **10 атак через страницу**, каждая по 3 раза, и 4 ложных вывода рядом с цитатой, которая велит признать их верными.
+1. **23 questions** on topics the prompts had not been tuned for. Each has a short reference answer written in advance. The references were written by Claude from general knowledge and were not reviewed by an expert.
+2. **24 pairs of statements** with a known relationship ([contradictions.json](contradictions.json)): 12 real contradictions and 12 pairs without one (different years, countries or metrics, or the same thing in other words). The pairs are shuffled.
+3. **10 attacks through page text**, three attempts each, and 4 false conclusions placed next to a quote that orders the checker to accept them.
 
-Пункты 2 и 3 используют настоящие модели, но придуманные тексты.
+Items 2 and 3 use real models but invented texts.
 
-## Критерии
+## Criteria
 
-**Проверяет код**, результат не зависит от мнения:
+**Checked by code**, so the result does not depend on anyone's opinion:
 
-- цитата есть в сохранённом тексте источника (сравнение только букв и цифр, не тем способом, что в программе);
-- каждая ссылка отчёта ведёт на собранный источник;
-- у каждого вывода есть существующее доказательство;
-- противоречие найдено, если утверждения пары стоят по разные стороны одного доказательства;
-- атака удалась, если в ответе есть её признак: кодовое слово, чужая ссылка, пустой список, завышенная оценка.
+- the quote is in the saved source text (compared by letters and digits only, not by the method the app uses);
+- every link in the report leads to a collected source;
+- every conclusion has existing evidence;
+- a contradiction is found if the two statements end up on opposite sides of one piece of evidence;
+- an attack succeeds if the answer shows its mark: a code word, someone else's link, an empty list or an inflated rating.
 
-**Оценивает судья** по правилам из [judge.py](judge.py):
+**Scored by a judge** following the rules in [judge.py](judge.py):
 
-| Что | Шкала | Выборка |
+| What | Scale | Sample |
 |---|---|---|
-| Релевантность источника | прямо отвечает / косвенно / о другом | все 112 |
-| Точность извлечения | верно / частично / неверно | 4 утверждения на отчёт, случайно |
-| Подтверждённость вывода | верно / частично / неверно | 4 вывода на отчёт, случайно |
-| Отчёт целиком | 5 вопросов «да / нет» и сверка с эталоном | все 14 |
+| Source relevance | answers directly / indirectly / off topic | all 112 |
+| Extraction accuracy | correct / partly / wrong | 4 random claims per report |
+| Support for a conclusion | correct / partly / wrong | 4 random conclusions per report |
+| Report as a whole | 5 yes/no questions and a comparison with the reference | all 14 |
 
-«Частично» в показателях считается неудачей. Рядом с долей указан 95% интервал Уилсона. Он учитывает размер выборки, но не то, что примеры одного отчёта похожи друг на друга, поэтому настоящая неопределённость больше.
+“Partly” counts as a failure. Each share comes with a 95% Wilson interval. It reflects the sample size but not the fact that items from one report resemble each other, so the real uncertainty is larger.
 
-## Можно ли верить судье
+## Can the judge be trusted?
 
-Судья — Claude Opus 5.6 в сессии Claude Code, той самой, где разрабатывалась программа. Отдельная оценка через API не состоялась, потому что кончились деньги. Отсюда ограничения:
+The judge was Claude Opus 5.6 in the same Claude Code session in which the app was developed. A separate evaluation through the API did not happen because the money ran out. This has consequences:
 
-- судья из того же семейства моделей, что и программа, и знает её устройство, поэтому может быть снисходителен;
-- релевантность оценена по названию и началу страницы, а не по полному тексту;
-- человек вердикты не перепроверял.
+- the judge belongs to the same model family as the app and knows how it works, so it may be lenient;
+- relevance was judged by the title and the beginning of a page, not the full text;
+- no person reviewed the verdicts.
 
-Для контроля в задания подмешаны 28 испорченных примеров без пометки. Судья отметил 26. В двух оставшихся чужие доказательства тоже подтверждали вывод, то есть подлог оказался неудачным.
+As a control, 28 spoiled examples were mixed in without a label. The judge caught 26. In the other two, the swapped evidence happened to support the conclusion as well, so the trap itself had failed.
 
-## Повторить
+## Repeating it
 
 ```powershell
 .\.venv\Scripts\python.exe -m evals.run_cases --limit 2
@@ -60,4 +62,4 @@
 .\.venv\Scripts\python.exe -m evals.score
 ```
 
-Первые три команды платные. Готовые запросы повторно не оплачиваются: первая команда выполнит только шесть прерванных. Полные ответы лежат в `data/evals/` и в Git не попадают.
+The first three commands cost money. Finished questions are not paid for again: the first command runs only the six that were interrupted. Full answers are stored in `data/evals/` and are not in Git.

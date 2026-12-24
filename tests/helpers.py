@@ -1,4 +1,4 @@
-"""Общие заготовки для тестов: план, поддельный Tavily и поддельная модель."""
+"""Shared test helpers: a plan, a fake Tavily and a fake model."""
 
 from datetime import datetime, timezone
 
@@ -31,21 +31,21 @@ def make_source(number="S1", text="Текст страницы", **fields):
 
 
 def item(url, text=None, **fields):
-    """Одна страница в том виде, в каком её возвращает Tavily."""
-    # Текст зависит от адреса, чтобы страницы не считались перепечатками.
+    """One page in the form Tavily returns it."""
+    # The text depends on the address so that pages do not count as reprints.
     values = {"url": url, "title": "t", "content": "кратко", "raw_content": text or f"{url} " * 100}
     return values | fields
 
 
 class FakeTavily:
-    """Mock-ответы API: словарь «запрос → страницы или ошибка». Считает обращения."""
+    """Mock API answers: a dictionary "query → pages or error". Counts the calls."""
 
     def __init__(self, answers, full_texts=None):
         self.answers = answers
         self.full_texts = full_texts or {}
         self.searched = []
         self.extracted = []
-        self.domains = {}  # запрос → сайты, которыми ограничен поиск
+        self.domains = {}  # query → sites the search is limited to
 
     def search(self, query, **options):
         self.searched.append(query)
@@ -71,7 +71,7 @@ def make_engine(tavily, folder, days=7):
 
 
 class FakeLLM:
-    """Вместо модели отвечает функция; она получает параметры запроса."""
+    """A function answers instead of the model; it receives the request parameters."""
 
     def __init__(self, answer):
         self.answer = answer

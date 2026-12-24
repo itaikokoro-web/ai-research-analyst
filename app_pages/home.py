@@ -1,4 +1,4 @@
-"""Главная: тема, параметры и запуск."""
+"""Home page: topic, options and launch."""
 
 from datetime import date
 
@@ -12,13 +12,13 @@ from research.storage import report_ids
 from research.validation import MAX_TOPIC_LENGTH
 from ui.data import find_specimen
 from ui.render import show_quotes
-from ui.text import plain
+from ui.text import plain, t, texts
 
 AUTO = "Определить по теме"
 GEOGRAPHIES = ["Весь мир", "Европейский союз", "Европа", "США", "Азия", "Латинская Америка"]
 
 state = st.session_state
-# Повтор исследования или подсказка планировщика: заполняем форму до её показа.
+# A repeated run or a suggestion from the planner: fill in the form before it is shown.
 if options := state.pop("prefill", None):
     state.topic = options.topic
     state.depth = options.depth
@@ -28,6 +28,7 @@ if options := state.pop("prefill", None):
 
 running = current_job()
 missing = state.settings.missing_keys()
+label = texts()  # the language is fixed here: options and their selected values are shown alike
 
 
 saved = report_ids()
@@ -36,54 +37,58 @@ specimen = find_specimen(saved[0]) if saved else None
 with st.container(key="top"):
     intro, number = st.columns([2, 1]) if specimen else (st.container(), None)
 with intro, st.container(key="hero", height="stretch"):
-    st.title("Ответ, который можно проверить до последней цитаты", anchor=False)
+    st.title(t("Ответ, который можно проверить до последней цитаты"), anchor=False)
     with st.container(key="lede"):
-        st.markdown("Задайте вопрос. Программа найдёт источники, сверит их между собой "
-                    "и соберёт отчёт.")
+        st.markdown(t("Задайте вопрос. Программа найдёт источники, сверит их между собой "
+                      "и соберёт отчёт."))
 if specimen:
     with number, st.container(key="number", height="stretch"):
-        st.metric("Утверждений с цитатами в последнем отчёте", specimen["claims"])
+        st.metric(t("Утверждений с цитатами в последнем отчёте"), specimen["claims"])
 
 main, side = st.columns([7, 5]) if specimen else (st.container(), None)
 with main:
     if missing:
-        st.warning(f"Впишите в файл .env: {', '.join(missing)}. До этого запуск невозможен.",
-                   title="Не заполнены ключи")
+        st.warning(t("Впишите в файл .env: {keys}. До этого запуск невозможен.",
+                     keys=", ".join(missing)),
+                   title=t("Не заполнены ключи"))
     if running:
-        st.info(plain(running.options.topic), title="Уже идёт исследование")
-        if st.button("Посмотреть ход", icon=":material/pending:"):
+        st.info(plain(running.options.topic), title=t("Уже идёт исследование"))
+        if st.button(t("Посмотреть ход"), icon=":material/pending:"):
             st.switch_page("app_pages/research.py", query_params={"job": running.id})
     elif state.pop("repeated", False):
-        st.caption("Параметры подставлены из прошлого исследования. Их можно изменить.")
+        st.caption(t("Параметры подставлены из прошлого исследования. Их можно изменить."))
 
     with st.container(border=True, key="form"):
         st.text_area(
-            "Тема исследования", key="topic", persist_state="session", max_chars=MAX_TOPIC_LENGTH,
-            placeholder="Насколько перспективен рынок AI-агентов в Европе в ближайшие 3–5 лет?",
-            help="Лучше всего работает конкретный вопрос.",
+            t("Тема исследования"), key="topic", persist_state="session", max_chars=MAX_TOPIC_LENGTH,
+            placeholder=t("Насколько перспективен рынок AI-агентов в Европе в ближайшие 3–5 лет?"),
+            help=t("Лучше всего работает конкретный вопрос."),
         )
         st.segmented_control(
-            "Глубина исследования", list(DEPTHS), default=None if "depth" in state else "standard",
+            t("Глубина исследования"), list(DEPTHS), default=None if "depth" in state else "standard",
             required=True, key="depth", persist_state="session",
-            format_func=lambda depth: DEPTHS[depth].name,
+            format_func=lambda depth: label(DEPTHS[depth].name),
         )
         limits = DEPTHS[state.depth]
-        st.caption(f"До {limits.max_sources} источников, примерно \\${limits.cost_usd:.2f} "
-                   f"и до {limits.credits} бесплатных кредитов Tavily.")
+        st.caption(t("До {sources} источников, примерно \\${cost} и до {credits} бесплатных "
+                     "кредитов Tavily.", sources=limits.max_sources,
+                     cost=f"{limits.cost_usd:.2f}", credits=limits.credits))
 
         geography, period = st.columns(2)
         geography.selectbox(
-            "География", [AUTO, *GEOGRAPHIES], key="geography", persist_state="session",
-            accept_new_options=True, placeholder="Выберите или впишите",
-            help="Можно вписать свою страну или регион.",
+            t("География"), [AUTO, *GEOGRAPHIES], key="geography", persist_state="session",
+            format_func=label,
+            accept_new_options=True, placeholder=t("Выберите или впишите"),
+            help=t("Можно вписать свою страну или регион."),
         )
         period.selectbox(
-            "Период", [AUTO, *period_choices(date.today())], key="period",
-            persist_state="session", accept_new_options=True, placeholder="Выберите или впишите",
-            help="Можно вписать свои годы.",
+            t("Период"), [AUTO, *period_choices(date.today())], key="period",
+            persist_state="session", format_func=label, accept_new_options=True,
+            placeholder=t("Выберите или впишите"),
+            help=t("Можно вписать свои годы."),
         )
         started = st.button(
-            "Start Research", key="start", type="primary", icon=":material/play_arrow:", width="stretch",
+            t("Start Research"), key="start", type="primary", icon=":material/play_arrow:", width="stretch",
             disabled=bool(missing or running),
         )
 
@@ -91,22 +96,22 @@ with main:
         chosen = ResearchOptions(
             topic=state.topic or "",
             depth=state.depth,
-            geography=None if state.geography in (None, AUTO) else state.geography,
+            geography=None if state.geography in (None, AUTO) else t(state.geography),
             period=None if state.period in (None, AUTO) else state.period,
         )
         try:
             job = start_job(chosen, state.settings)
         except ResearchError as error:
-            st.error(plain(str(error)))
+            st.error(plain(texts().note(str(error))))
         else:
             st.switch_page("app_pages/research.py", query_params={"job": job.id})
 
-# Настоящая цитата из последнего отчёта: видно, что получится в итоге.
+# A real quote from the latest report shows what the result looks like.
 if specimen:
     with side, st.container(key="quote", height="stretch"):
         show_quotes([specimen["quote"]], specimen["urls"], "")
         with st.container():
-            st.caption("На неё опирается вывод:")
+            st.caption(t("На неё опирается вывод:"))
             st.markdown(plain(specimen["text"]))
-            if st.button("Открыть отчёт", icon=":material/arrow_forward:", icon_position="right"):
+            if st.button(t("Открыть отчёт"), icon=":material/arrow_forward:", icon_position="right"):
                 st.switch_page("app_pages/report.py", query_params={"id": saved[0]})

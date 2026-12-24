@@ -1,1 +1,1 @@
-"""Части интерфейса, общие для нескольких страниц."""
+"""Parts of the interface shared by several pages."""

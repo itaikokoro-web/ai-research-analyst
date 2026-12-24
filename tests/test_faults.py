@@ -1,7 +1,7 @@
-"""Сбои внешнего мира: сеть, странные ответы, повреждённые файлы.
+"""Failures of the outside world: network, strange answers, damaged files.
 
-Работают настоящие библиотеки Anthropic и Tavily, подменена только сеть. Любой сбой должен
-закончиться ошибкой ResearchError с текстом для пользователя или пропуском одной страницы.
+The real Anthropic and Tavily libraries run, only the network is replaced. Any failure must
+end with a ResearchError that has a text for the user, or with one page skipped.
 """
 
 import json
@@ -23,7 +23,7 @@ from tests.test_clients import ask, claude_reply, make_llm
 
 
 class Network(requests.adapters.BaseAdapter):
-    """Вместо интернета: отвечает функция от адреса запроса."""
+    """Instead of the internet: a function of the request address answers."""
 
     def __init__(self, answer):
         super().__init__()
@@ -155,7 +155,7 @@ def test_lost_connection_to_claude_is_explained(error):
         ask(make_llm(fail))
 
 
-# --- Файлы ---
+# --- Files ---
 
 @pytest.mark.parametrize("content", [b"", b"{", b"[]", b"null", b"\xff\xfe\x00", b'{"plan": 1}'])
 def test_damaged_files_are_explained(monkeypatch, tmp_path, content):

@@ -1,15 +1,19 @@
-"""Чтение сохранённых отчётов и переход к повтору исследования."""
+"""Reading saved reports and going on to repeat a run."""
+
+import tempfile
+from pathlib import Path
 
 import streamlit as st
 
 from research import storage
-from research.errors import InputError
+from research.errors import ExportError, InputError
+from research.export import export_report
 from research.export.document import source_number
 from research.schemas import Report, ResearchOptions
 from ui.render import pick_quote
 
 
-# Отчёт после сохранения не меняется, поэтому кешу не нужен срок.
+# A saved report never changes, so the cache needs no expiry.
 @st.cache_data(max_entries=20, show_spinner=False)
 def load_report(report_id: str) -> Report:
     return storage.load_report(report_id)
@@ -17,7 +21,7 @@ def load_report(report_id: str) -> Report:
 
 @st.cache_data(max_entries=500, show_spinner=False)
 def load_summary(report_id: str) -> dict:
-    """Строка истории: без текстов страниц, чтобы список открывался быстро."""
+    """A history row: without page texts, so that the list opens quickly."""
     report = storage.load_report(report_id)
     return {
         "id": report_id,
@@ -33,7 +37,7 @@ def load_summary(report_id: str) -> dict:
 
 @st.cache_data(max_entries=20, show_spinner=False)
 def find_specimen(report_id: str) -> dict | None:
-    """Вывод с короткой подтверждающей цитатой, чтобы показать его на главной."""
+    """A conclusion with a short supporting quote to show on the home page."""
     try:
         report = storage.load_report(report_id)
     except InputError:
@@ -41,7 +45,7 @@ def find_specimen(report_id: str) -> dict | None:
     items = {item.id: item for item in report.analysis.evidence_map}
     for statement in [*report.key_findings, *report.summary]:
         if statement.contradicting_ids:
-            continue  # спорный вывод с одной цитатой выглядел бы убедительнее, чем есть
+            continue  # a disputed conclusion with one quote would look more convincing than it is
         quote = pick_quote([ref for number in statement.evidence_ids
                             for ref in items[number].supporting_sources])
         if quote:
@@ -50,12 +54,23 @@ def find_specimen(report_id: str) -> dict | None:
     return None
 
 
+def export_file(report_id: str, extension: str, language: str) -> bytes:
+    """Report file in the interface language. Created on click: PDF layout takes seconds."""
+    with tempfile.TemporaryDirectory() as folder:
+        try:
+            export_report(storage.load_report(report_id), Path(folder), "report", language)
+        except ExportError:
+            if extension == "pdf":
+                raise  # Markdown is created first and does not depend on a layout failure
+        return (Path(folder) / f"report.{extension}").read_bytes()
+
+
 def options_of(report: Report) -> ResearchOptions:
-    """Параметры для повтора. У отчётов из терминала известна только тема."""
+    """Options for a repeat. For reports from the terminal only the topic is known."""
     return report.run.options if report.run else ResearchOptions(topic=report.plan.research_topic)
 
 
 def repeat(options: ResearchOptions) -> None:
-    """Открыть форму с теми же параметрами. Запуск платный, поэтому его жмёт пользователь."""
+    """Open the form with the same options. A run costs money, so the user presses the button."""
     st.session_state.prefill = options
     st.switch_page("app_pages/home.py")

@@ -1,4 +1,4 @@
-"""Оценка качества источников: признаки находит модель, уровень считает код."""
+"""Source rating: the model finds the signs, the code sets the level."""
 
 import logging
 from concurrent.futures import ThreadPoolExecutor
@@ -24,7 +24,7 @@ logger = logging.getLogger(__name__)
 
 PARALLEL_REQUESTS = 5
 FRESH_YEARS = 3
-# Автор и методика обычно в начале или в конце, поэтому середину длинных страниц не читаем.
+# The author and method are usually at the beginning or end, so the middle of long pages is skipped.
 HEAD_CHARS, TAIL_CHARS = 12_000, 3_000
 
 
@@ -42,10 +42,10 @@ class QualityDraft(BaseModel):
 def assess_sources(
     sources: list[Source], plan: ResearchPlan, llm: LLMClient, model: str
 ) -> list[Source]:
-    """Добавить каждому источнику признаки качества и уровень надёжности.
+    """Add quality signs and a reliability level to every source.
 
-    Если оценить страницу не удалось, уровень остаётся None: «не оценено» честнее,
-    чем уровень наугад.
+    If a page could not be rated, the level stays None: "not rated" is more honest than
+    a guess.
     """
     system = load_prompt("assess")
 
@@ -85,7 +85,7 @@ def _build_prompt(source: Source, plan: ResearchPlan) -> str:
 
 
 def _verify(draft: QualityDraft, source: Source) -> SourceQuality:
-    """Оставить автора, издателя и доказательство, только если они есть на странице."""
+    """Keep the author, publisher and evidence only if they are on the page."""
     page = normalize(f"{source.title}\n{source.text}")
 
     def confirmed(value: str | None) -> str | None:
@@ -100,10 +100,10 @@ def _verify(draft: QualityDraft, source: Source) -> SourceQuality:
 
 
 def rate(quality: SourceQuality, published_date: str | None) -> tuple[Reliability, str]:
-    """Уровень надёжности и его объяснение по открытым правилам.
+    """Reliability level and its explanation, by open rules.
 
-    Известный издатель — лишь один из признаков: сам по себе он не даёт даже
-    среднего уровня.
+    A well-known publisher is only one of the signs: alone it does not earn even
+    a medium level.
     """
     fresh = _is_fresh(published_date)
     recognized = quality.publisher_reputation == "recognized"
@@ -129,12 +129,12 @@ def rate(quality: SourceQuality, published_date: str | None) -> tuple[Reliabilit
         bad.append("не относится к теме")
 
     named_or_fresh = quality.author is not None or fresh is True
-    # Собственные данные ведомства или научная работа весомее собственных данных компании.
+    # An agency's own data or a scholarly work weighs more than a company's own data.
     institutional = quality.is_primary and quality.source_type in ("official", "academic")
     supporting = sum(
         [quality.is_primary, institutional, recognized, quality.author is not None, fresh is True]
     )
-    # Продавец пересказывает чужие данные: выбирает то, что помогает продать.
+    # A seller retelling other people's data picks what helps to sell.
     biased_retelling = quality.commercial_interest and not (quality.is_primary or recognized)
     if quality.relevance == "none" or quality.publisher_reputation == "questionable":
         level = "low"
@@ -160,7 +160,7 @@ def rate(quality: SourceQuality, published_date: str | None) -> tuple[Reliabilit
 
 
 def _is_fresh(published_date: str | None) -> bool | None:
-    """None, если дата неизвестна или записана непонятно."""
+    """None if the date is unknown or written unclearly."""
     try:
         published = date.fromisoformat((published_date or "")[:10])
     except ValueError:

@@ -1,4 +1,4 @@
-"""Клиенты Claude и Tavily. Сеть заменена заглушками: тесты бесплатны."""
+"""Claude and Tavily clients. The network is replaced with stubs: the tests are free."""
 
 import json
 from types import SimpleNamespace
@@ -21,7 +21,7 @@ class Answer(BaseModel):
 
 
 def make_llm(handler, max_cost_usd=0.50):
-    """Настоящий SDK, но вместо интернета отвечает функция handler."""
+    """The real SDK, but the handler function answers instead of the internet."""
     sdk = anthropic.Anthropic(
         api_key="test",
         max_retries=0,
@@ -83,7 +83,7 @@ def test_bad_format_is_retried_once():
     replies = [claude_reply('{"value": "abc"}'), claude_reply('{"value": 7}')]
     llm = make_llm(lambda request: replies.pop(0))
     assert ask(llm).value == 7
-    assert len(llm.calls) == 2  # обе попытки оплачены
+    assert len(llm.calls) == 2  # both attempts are paid for
 
     llm = make_llm(lambda request: claude_reply("", "schema_enforcement_failed"))
     with pytest.raises(LLMError):
@@ -93,7 +93,7 @@ def test_bad_format_is_retried_once():
     llm = make_llm(lambda request: claude_reply("", "refusal"))
     with pytest.raises(LLMError):
         ask(llm)
-    assert len(llm.calls) == 1  # отказ не повторяем
+    assert len(llm.calls) == 1  # a refusal is not retried
 
 
 def test_budget_stops_the_next_call():

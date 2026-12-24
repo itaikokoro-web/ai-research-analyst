@@ -1,4 +1,4 @@
-"""Что пользователь выбирает перед запуском: глубина, география, период."""
+"""What the user chooses before the start: depth, region, period."""
 
 from dataclasses import dataclass
 from datetime import date
@@ -8,31 +8,31 @@ from research.schemas import Depth, ResearchOptions
 from research.text import one_line
 from research.validation import validate_topic
 
-MAX_LIMIT_LENGTH = 80  # для географии и периода, введённых вручную
+MAX_LIMIT_LENGTH = 80  # for a region or period typed by hand
 
 
 @dataclass(frozen=True)
 class DepthLimits:
-    """Сколько искать и читать. Больше источников — дороже и дольше."""
+    """How much to search and read. More sources cost more and take longer."""
 
     name: str
-    questions: str  # текст для планировщика
+    questions: str  # text for the planner
     max_queries: int
     max_results: int
     max_sources: int
-    credits: int  # не больше стольких кредитов Tavily: поиски и полные тексты
-    cost_usd: float  # ориентир для пользователя, а не лимит
+    credits: int  # at most this many Tavily credits: searches and full texts
+    cost_usd: float  # a guide for the user, not a limit
 
 
 DEPTHS: dict[Depth, DepthLimits] = {
-    "quick": DepthLimits("Быстрое", "ровно 5", 6, 30, 8, 9, 0.20),
-    "standard": DepthLimits("Стандартное", "от 5 до 10, обычно 5–7", 10, 30, 15, 15, 0.25),
-    "deep": DepthLimits("Глубокое", "от 8 до 10", 12, 45, 22, 17, 0.35),
+    "quick": DepthLimits("Быстрое", "ровно 5", 6, 30, 8, 9, 0.30),
+    "standard": DepthLimits("Стандартное", "от 5 до 10, обычно 5–7", 10, 30, 15, 15, 0.40),
+    "deep": DepthLimits("Глубокое", "от 8 до 10", 12, 45, 22, 17, 0.55),
 }
 
 
 def period_choices(today: date) -> list[str]:
-    """Периоды конкретными годами: «последние 3 года» через год значили бы другое."""
+    """Periods as specific years: a year from now "the last 3 years" would mean something else."""
     year = today.year
     return [
         f"{year - 1}–{year}",
@@ -43,7 +43,7 @@ def period_choices(today: date) -> list[str]:
 
 
 def check_options(options: ResearchOptions) -> ResearchOptions:
-    """Очистить ввод или объяснить, что с ним не так. Платных запросов ещё нет."""
+    """Clean the input or explain what is wrong with it. No paid requests yet."""
     return options.model_copy(update={
         "topic": validate_topic(options.topic),
         "geography": _clean(options.geography, "География"),

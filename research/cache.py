@@ -1,4 +1,4 @@
-"""Простой кеш: один ответ — один JSON-файл."""
+"""A simple cache: one answer, one JSON file."""
 
 import hashlib
 import json
@@ -12,14 +12,14 @@ logger = logging.getLogger(__name__)
 
 
 class JsonCache:
-    """Хранит ответы `days` дней. При days=0 кеш выключен."""
+    """Keeps answers for `days` days. With days=0 the cache is off."""
 
     def __init__(self, folder: Path, days: int):
         self._folder = folder
         self._max_age = timedelta(days=days)
 
     def get(self, key: str):
-        """Вернуть сохранённые данные или None, если их нет или они устарели."""
+        """Return saved data, or None if there is none or it is out of date."""
         path = self._path(key)
         if not self._max_age or not path.exists():
             return None
@@ -29,7 +29,7 @@ class JsonCache:
             if entry["key"] == key and age < self._max_age:
                 return entry["data"]
         except (OSError, ValueError, KeyError, TypeError):
-            # Повреждённый кеш не должен ломать поиск: просто спросим API заново.
+            # A damaged cache must not break the search: just ask the API again.
             logger.warning("Повреждённый файл кеша пропущен: %s", path.name)
         return None
 
@@ -39,7 +39,7 @@ class JsonCache:
         entry = {"key": key, "saved_at": datetime.now(timezone.utc).isoformat(), "data": data}
         try:
             self._folder.mkdir(parents=True, exist_ok=True)
-            # Пишем во временный файл и переименовываем: сбой не оставит половину записи.
+            # Write to a temporary file and rename it: a failure will not leave half a record.
             with tempfile.NamedTemporaryFile(
                 "w", encoding="utf-8", dir=self._folder, suffix=".tmp", delete=False
             ) as file:
@@ -49,5 +49,5 @@ class JsonCache:
             logger.warning("Не удалось записать кеш: %s", type(error).__name__)
 
     def _path(self, key: str) -> Path:
-        # Хеш вместо текста запроса: в запросе могут быть недопустимые для файла символы.
+        # A hash instead of the query text, which may contain characters not allowed in file names.
         return self._folder / f"{hashlib.sha256(key.encode()).hexdigest()}.json"

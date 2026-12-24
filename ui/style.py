@@ -1,8 +1,11 @@
-"""Внешний вид, который нельзя задать в .streamlit/config.toml."""
+"""Appearance that cannot be set in .streamlit/config.toml."""
 
 from pathlib import Path
 
 import streamlit as st
+
+from research.i18n import LANGUAGES
+from ui.text import language, t
 
 _ASSETS = Path(__file__).parent / "assets"
 _COLORS = {
@@ -20,7 +23,19 @@ _COLORS = {
 def apply_style() -> None:
     theme = "dark" if st.context.theme.type == "dark" else "light"
     colors = "".join(f"--{name}:{value};" for name, value in _COLORS[theme].items())
-    # Только наши собственные файлы: текст страниц и моделей сюда не попадает.
+    # Only our own files: text from pages and models never gets here.
     css = (_ASSETS / "style.css").read_text(encoding="utf-8")
     st.html(f"<style>:root{{{colors}}}\n{css}</style>")
     st.logo(_ASSETS / f"logo-{theme}.svg", size="large")
+
+
+def language_switch() -> None:
+    """Language switch in the header. style.css sets its place: class st-key-language_bar."""
+    if language() not in LANGUAGES:
+        return  # APP_LANGUAGE=ru: the source texts, nothing to choose
+    with st.container(key="language_bar", width="content"):
+        st.segmented_control(
+            t("Язык"), list(LANGUAGES), key="language", required=True, persist_state="session",
+            default=None if "language" in st.session_state else language(),
+            format_func={"en": "EN", "uk": "УКР"}.get, label_visibility="collapsed", size="small",
+        )

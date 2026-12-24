@@ -1,4 +1,4 @@
-"""Работа с AI API: единственное место, где вызывается Claude."""
+"""Work with the AI API: the only place where Claude is called."""
 
 import logging
 from dataclasses import dataclass
@@ -18,18 +18,18 @@ from research.errors import BudgetExceededError, ConfigError, LLMError, StoppedE
 
 logger = logging.getLogger(__name__)
 
-# T — «тот же тип, что передали»: просим ResearchPlan, получаем ResearchPlan.
+# T means "the type that was passed in": ask for ResearchPlan, get ResearchPlan.
 T = TypeVar("T", bound=BaseModel)
 Effort = Literal["low", "medium", "high"]
 
 
 class _BadFormatError(LLMError):
-    """Ответ не подошёл по формату: имеет смысл спросить ещё раз."""
+    """The answer does not fit the format: worth asking once more."""
 
 
 @dataclass(frozen=True)
 class LLMCall:
-    """Запись об одном вызове для учёта расходов."""
+    """Record of one call for cost tracking."""
 
     step: str
     model: str
@@ -39,7 +39,7 @@ class LLMCall:
 
 
 def calculate_cost(model: str, input_tokens: int, output_tokens: int) -> float:
-    """Стоимость вызова в долларах. Кэширование промптов проект пока не использует."""
+    """Price of a call in dollars. The project does not use prompt caching yet."""
     price = MODEL_PRICES[model]
     if model == "claude-haiku-5-5" and input_tokens > HAIKU_LONG_PROMPT_TOKENS:
         price = HAIKU_LONG_PROMPT_PRICE
@@ -47,7 +47,7 @@ def calculate_cost(model: str, input_tokens: int, output_tokens: int) -> float:
 
 
 class LLMClient:
-    """Клиент на одно исследование: копит расходы и следит за лимитом."""
+    """One client per research run: adds up the cost and watches the limit."""
 
     def __init__(
         self,
@@ -55,11 +55,11 @@ class LLMClient:
         client: anthropic.Anthropic | None = None,
         stop: Event | None = None,
     ):
-        # Параметр client нужен тестам: они подставляют заглушку вместо сети.
+        # Tests need the client parameter: they pass a stub instead of the network.
         if client is None:
             if not settings.anthropic_api_key:
                 raise ConfigError("Не задан ANTHROPIC_API_KEY. Добавьте его в файл .env.")
-            # Временные сбои SDK повторяет сам (max_retries), свой цикл не нужен.
+            # The SDK retries temporary failures itself (max_retries), so no loop of our own.
             client = anthropic.Anthropic(
                 api_key=settings.anthropic_api_key, timeout=180, max_retries=2
             )
@@ -83,10 +83,10 @@ class LLMClient:
         effort: Effort = "medium",
         max_tokens: int = 16_000,
     ) -> T:
-        """Задать вопрос и получить ответ в виде объекта `output_type`.
+        """Ask a question and get the answer as an `output_type` object.
 
-        Если ответ не подошёл по формату, делаем одну повторную попытку. Отказ модели
-        и нехватка токенов повторятся снова, поэтому за них второй раз не платим.
+        If the answer does not fit the format, we try once more. A refusal or a lack of tokens
+        would happen again, so we do not pay for those twice.
         """
         request = dict(
             step=step, model=model, system=system, prompt=prompt,
@@ -109,11 +109,11 @@ class LLMClient:
         effort: Effort,
         max_tokens: int,
     ) -> T:
-        # Проверяем перед каждым запросом: после остановки новые деньги не тратятся.
+        # Checked before every request: after a stop no new money is spent.
         if self._stop.is_set():
             raise StoppedError()
-        # Цена вызова известна только после ответа, поэтому уже начатые вызовы могут
-        # немного превысить лимит. Следующий уже не начнётся.
+        # The price of a call is known only after the answer, so calls already started may slightly
+        # exceed the limit. The next one will not start.
         if self.total_cost_usd >= self._max_cost_usd:
             raise BudgetExceededError(
                 f"Достигнут лимит расходов на исследование: ${self._max_cost_usd:.2f}."
@@ -126,7 +126,7 @@ class LLMClient:
             messages=[{"role": "user", "content": prompt}],
             output_config={
                 "effort": effort,
-                # Схема заставляет модель вернуть JSON с нужными полями.
+                # The schema makes the model return JSON with the required fields.
                 "format": {
                     "type": "json_schema",
                     "schema": anthropic.transform_schema(output_type),
@@ -134,7 +134,7 @@ class LLMClient:
             },
         )
 
-        # Сначала учёт, потом проверка ответа: непригодный ответ тоже оплачен.
+        # Record the cost first, then check the answer: an unusable answer is paid for too.
         self._record(step, model, response.usage)
 
         if response.stop_reason != "end_turn":
@@ -149,7 +149,7 @@ class LLMClient:
             error_type = _BadFormatError if bad_format else LLMError
             raise error_type(f"Claude не дал пригодного ответа: {reason}.")
 
-        # Кроме текста в ответе бывают служебные блоки размышлений: пропускаем их.
+        # Besides text, an answer may contain thinking blocks: skip them.
         text = "".join(block.text for block in response.content if block.type == "text")
         try:
             return output_type.model_validate_json(text)
@@ -158,8 +158,8 @@ class LLMClient:
             raise _BadFormatError("Claude вернул данные в неожиданном формате.") from error
 
     def _send(self, **request) -> anthropic.types.Message:
-        """Отправить запрос и перевести ошибки SDK в понятные сообщения."""
-        # Порядок важен: сначала частные случаи, затем общие.
+        """Send a request and turn SDK errors into clear messages."""
+        # The order matters: specific cases first, then general ones.
         try:
             response = self._client.messages.create(**request)
         except anthropic.AuthenticationError as error:
@@ -176,12 +176,12 @@ class LLMClient:
             raise LLMError(
                 f"Claude API вернул ошибку {error.status_code}: {error.message}"
             ) from error
-        except anthropic.APIConnectionError as error:  # сюда входит и таймаут
+        except anthropic.APIConnectionError as error:  # includes timeouts
             raise LLMError("Нет связи с Claude API. Проверьте интернет.") from error
-        except (anthropic.APIError, ValueError) as error:  # ответ прочитать не удалось
+        except (anthropic.APIError, ValueError) as error:  # the answer could not be read
             logger.error("Claude API: нечитаемый ответ, %s", type(error).__name__)
             raise LLMError("Claude API прислал нечитаемый ответ. Повторите позже.") from error
-        # Прокси или шлюз может ответить страницей HTML с кодом 200.
+        # A proxy or gateway may answer with an HTML page and code 200.
         if isinstance(response, str):
             logger.error("Claude API: вместо ответа пришёл посторонний текст")
             raise LLMError("Claude API прислал нечитаемый ответ. Повторите позже.")

@@ -1,4 +1,4 @@
-"""Поиск информации: единственное место, где вызывается Tavily."""
+"""Web search: the only place where Tavily is called."""
 
 import logging
 import threading
@@ -18,29 +18,29 @@ from research.schemas import PageText, SearchResult
 
 logger = logging.getLogger(__name__)
 
-MAX_URLS_PER_FETCH = 20  # ограничение Tavily
+MAX_URLS_PER_FETCH = 20  # Tavily's limit
 RETRY_DELAY_SECONDS = 1
 
 
 class WebSearchClient:
     def __init__(self, settings: Settings, client: TavilyClient | None = None):
-        # Параметр client нужен тестам: они подставляют заглушку вместо сети.
+        # Tests need the client parameter: they pass a stub instead of the network.
         if client is None:
             if not settings.tavily_api_key:
                 raise ConfigError("Не задан TAVILY_API_KEY. Добавьте его в файл .env.")
             client = TavilyClient(api_key=settings.tavily_api_key)
         self._client = client
         self.credits_used = 0
-        self._lock = threading.Lock()  # запросы идут параллельно, счётчик общий
+        self._lock = threading.Lock()  # requests run in parallel, the counter is shared
 
     def search(
         self, query: str, max_results: int = 5, domains: list[str] | None = None
     ) -> list[SearchResult]:
-        """Найти страницы по запросу, при необходимости только на сайтах `domains`.
+        """Find pages for a query, if needed only on the `domains` sites.
 
-        Базовый поиск стоит 1 кредит Tavily.
+        A basic search costs 1 Tavily credit.
 
-        Текст страниц здесь неполный: Tavily отдаёт примерно первые 10 тыс. символов.
+        The page text here is incomplete: Tavily returns roughly the first 10,000 characters.
         """
         response = self._call(
             self._client.search,
@@ -49,7 +49,7 @@ class WebSearchClient:
             max_results=max_results,
             include_domains=domains or None,
             include_raw_content="markdown",
-            include_published_date=True,  # бета-функция: дата есть не всегда
+            include_published_date=True,  # beta feature: the date is not always there
         )
         now = datetime.now(timezone.utc)
         found = (_read_result(item, now) for item in response["results"])
@@ -58,9 +58,9 @@ class WebSearchClient:
         return results
 
     def fetch_texts(self, urls: list[str]) -> dict[str, PageText]:
-        """Получить полные тексты страниц (до MAX_URLS_PER_FETCH адресов). 1 кредит за 5 страниц.
+        """Get the full text of pages (up to MAX_URLS_PER_FETCH addresses). 1 credit per 5 pages.
 
-        Страниц, которые не удалось прочитать, в ответе не будет.
+        Pages that could not be read are missing from the answer.
         """
         response = self._call(
             self._client.extract, urls, extract_depth="basic", format="markdown"
@@ -76,7 +76,7 @@ class WebSearchClient:
         return texts
 
     def _call(self, method: Callable[..., dict], *args, **options) -> dict:
-        """Выполнить запрос, учесть кредиты и перевести ошибки в понятные сообщения."""
+        """Make a request, count the credits and turn errors into clear messages."""
         try:
             response = _with_retry(lambda: method(*args, include_usage=True, **options))
         except tavily_errors.InvalidAPIKeyError as error:
@@ -89,15 +89,15 @@ class WebSearchClient:
         except tavily_errors.BadRequestError as error:
             logger.error("Tavily не принял запрос: %s", error)
             raise SearchError("Tavily не принял запрос.") from error
-        # У Tavily свой класс таймаута; прочие сетевые сбои приходят из requests.
+        # Tavily has its own timeout class; other network failures come from requests.
         except (tavily_errors.TimeoutError, requests.RequestException) as error:
             logger.error("Сбой связи с Tavily: %s", type(error).__name__)
             raise SearchError("Tavily недоступен. Проверьте интернет и повторите.") from error
         except (AttributeError, TypeError, ValueError):
-            # Библиотека сама спотыкается, если вместо словаря пришло что-то другое.
+            # The library itself fails if something other than a dictionary arrives.
             response = None
 
-        # Ответ пришёл из внешнего мира: форму проверяем до того, как на неё полагаться.
+        # The answer comes from outside: check its shape before relying on it.
         results = response.get("results") if isinstance(response, dict) else None
         if not isinstance(results, list):
             logger.error("Tavily вернул данные в неожиданном формате")
@@ -110,7 +110,7 @@ class WebSearchClient:
 
 
 def _with_retry(send: Callable[[], dict]) -> dict:
-    """Повторить один раз при временном сбое. Неверный ключ и лимит не повторяем."""
+    """Retry once after a temporary failure. A wrong key or a limit is not retried."""
     try:
         return send()
     except (tavily_errors.TimeoutError, requests.RequestException) as error:
@@ -120,10 +120,10 @@ def _with_retry(send: Callable[[], dict]) -> dict:
 
 
 def _read_result(item: dict, now: datetime) -> SearchResult | None:
-    """Одна страница выдачи. None, если запись испорчена: остальные из-за неё не теряем."""
+    """One search result. None if the record is broken: the others are not lost because of it."""
     try:
         parts = urlsplit(item.get("url"))
-        # Ссылки вида javascript: и адреса без сайта показывать нельзя.
+        # Links such as javascript: and addresses without a site must not be shown.
         if parts.scheme not in ("http", "https") or not parts.hostname:
             return None
         return SearchResult(
@@ -141,7 +141,7 @@ def _read_result(item: dict, now: datetime) -> SearchResult | None:
 
 
 def _iso_date(value: str | None) -> str | None:
-    """«Fri, 27 Nov 2026 08:54:05 GMT» → «2026-11-27». Другой формат не меняем."""
+    """"Fri, 27 Nov 2026 08:54:05 GMT" → "2026-11-27". Other formats are left alone."""
     if not value:
         return None
     try:

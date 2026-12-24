@@ -1,68 +1,75 @@
+**English** · [Українська](README.uk.md)
+
 # AI Research Analyst
 
-Приложение исследует тему в интернете и собирает отчёт, где каждый вывод можно проследить до дословной цитаты и страницы.
+**Ask a question and get a research report where every conclusion can be traced to a verbatim quote on a real page.**
 
-![Отчёт с цитатами на полях](docs/images/report.jpg)
+![Research report with quotes in the margin](docs/images/en/report.jpg)
 
-> **Статус:** рабочий прототип. Весь путь от темы до PDF проходит, ограничения перечислены [ниже](#ограничения).
-
-## Зачем
-
-Обычный чат с LLM даёт гладкий ответ, но трудно понять, откуда взята каждая цифра. Здесь сохраняется вся цепочка:
+Ask a chatbot for a market overview and you get a smooth answer. What you do not get is an easy way to tell which numbers are real. AI Research Analyst keeps the whole chain visible:
 
 ```text
-вывод → утверждение → дословная цитата → источник
+conclusion → claim → verbatim quote → source
 ```
 
-- Адреса источников подставляет код, а не модель.
-- Цитата, которой нет в тексте источника, в отчёт не попадёт.
-- Факты, оценки, прогнозы и мнения различаются.
-- «Недостаточно данных» — допустимый результат.
+- **Links come from code, not from the model.** The model refers to sources by number and cannot invent an address.
+- **Every quote is matched against the page.** If the quote is not there, the claim is dropped.
+- **Disagreement is shown, not smoothed over.** Each report has a section on contradictions.
+- **“Not enough data” is an acceptable answer.** The app says so instead of filling the gap.
 
-## Как это выглядит
+> **Status:** a working prototype. It takes a topic all the way to a PDF report. Its [limitations](#limitations) are listed below.
 
-| Новое исследование | Карта доказательств | Противоречия |
+## A look inside
+
+| New research | Evidence map | Contradictions |
 |---|---|---|
-| ![Форма](docs/images/home.jpg) | ![Карта](docs/images/evidence.jpg) | ![Противоречия](docs/images/contradictions.jpg) |
+| ![Start page](docs/images/en/home.jpg) | ![Evidence map](docs/images/en/evidence.jpg) | ![Contradictions](docs/images/en/contradictions.jpg) |
 
-Пример отчёта: [Markdown](examples/report.md), [PDF](examples/report.pdf). Источники в нём придуманы; на скриншотах настоящие исследования.
+The first two show a real run made with version 1.0. The contradictions tab shows the sample report, whose data is made up. You can open that sample as [Markdown](examples/report.md) or [PDF](examples/report.pdf).
 
-## Как это работает
+The interface and the report layout come in English and Ukrainian, with a switch in the header. Conclusions are written in the language of your question.
+
+## How it works
 
 ```mermaid
 flowchart LR
-    A[Тема] --> B[План]
-    B --> C[Поиск Tavily]
-    C --> D[Оценка источников]
-    D --> E[Утверждения с цитатами]
-    E --> F[Карта доказательств]
-    F --> G[Отчёт]
-    G --> H[Проверка выводов]
+    A[Question] --> B[Plan]
+    B --> C[Web search]
+    C --> D[Source rating]
+    D --> E[Claims with quotes]
+    E --> F[Context check]
+    F --> G[Evidence map]
+    G --> H[Report]
+    H --> I[Conclusion check]
 ```
 
-Порядок шагов задан кодом. Модель читает и формулирует, а код проверяет цитаты и числа, считает уровни надёжности и подставляет ссылки. Подробнее в [ARCHITECTURE.md](docs/ARCHITECTURE.md).
+The order of steps is fixed in code. The model reads and writes; the code verifies quotes and numbers, calculates evidence levels and inserts links. This keeps the cost predictable and makes it easy to find the step where something went wrong. More in [Architecture](docs/ARCHITECTURE.md).
 
-## Результаты проверки
+## Results
 
-14 быстрых исследований на новых темах, 24.12.2026:
+The first evaluation covered 14 quick research runs on topics the prompts had not been tuned for (24 December 2026):
 
-| Показатель | Результат |
-|---|---|
-| Цитаты найдены в источниках | 429 из 429 |
-| Вывод полностью следует из цитат | 53 из 56 |
-| Источник прямо отвечает на вопросы | 84 из 112 |
-| Подготовленные противоречия найдены | 12 из 12 |
-| Средняя цена и медианное время | $0.185, 109 с |
+| What was measured | Result | Judged by |
+|---|---|---|
+| Quotes found in the source text | 429 of 429 | code |
+| Planted contradictions found | 12 of 12, no false alarms | code |
+| Simple attacks through page text blocked | 30 of 30 | code |
+| Conclusions fully supported by their quotes | 53 of 56 | AI |
+| Sources that directly answer the question | 84 of 112 | AI |
 
-Вторую и третью строки оценивала модель, а не человек. Шесть запросов из 23 не выполнены: кончились деньги на счёте API. [Методика](evals/METHODOLOGY.md), [все результаты](evals/RESULTS.md), [аудит](docs/AUDIT.md).
+**No person has reviewed the reports yet.** The last two rows are an AI model's opinion, and six of the 23 planned questions were not run. [Method](evals/METHODOLOGY.md) · [All results](evals/RESULTS.md) · [Plan for a human review](evals/INDEPENDENT_VALIDATION_PLAN.md)
 
-## Технологии
+An audit then found serious weaknesses, such as reports claiming “not confirmed” when the data was there. Version 1.1 fixes them. [What changed and how it was checked](QUALITY_IMPROVEMENT_REPORT.md).
 
-Python 3.14, Claude API (Sonnet 5.6 и Haiku 5.5), Tavily, Pydantic, Streamlit, fpdf2, pytest.
+A quick run in v1.1 costs about **$0.28** and takes about two minutes.
 
-## Установка (Windows, PowerShell)
+## Technology
 
-Нужны [Python](https://www.python.org/downloads/) (проверено на 3.14.6) и Git. Команды выполняются в папке проекта.
+Python 3.14 · Claude API (Sonnet 5.6 and Haiku 5.5) · Tavily search · Pydantic · Streamlit · fpdf2 · pytest
+
+## Installation (Windows, PowerShell)
+
+You need [Python](https://www.python.org/downloads/) (tested on 3.14.6) and Git. Run the commands in the project folder.
 
 ```powershell
 python -m venv .venv
@@ -70,75 +77,76 @@ python -m venv .venv
 Copy-Item .env.example .env
 ```
 
-Откройте `.env` и впишите ключи. Этот файл не попадает в Git.
+Open `.env` and add your keys. Git ignores this file.
 
-| Ключ | Где получить | Стоимость |
+| Key | Where to get it | Price |
 |---|---|---|
-| `ANTHROPIC_API_KEY` | [Claude Console](https://platform.claude.com/settings/keys) | Предоплата от $5 |
-| `TAVILY_API_KEY` | [Tavily](https://app.tavily.com) | 1000 кредитов в месяц бесплатно |
+| `ANTHROPIC_API_KEY` | [Claude Console](https://platform.claude.com/settings/keys) | Prepaid, from $5 |
+| `TAVILY_API_KEY` | [Tavily](https://app.tavily.com) | 1,000 credits a month for free |
 
-На macOS и Linux вместо `.\.venv\Scripts\python.exe` используйте `.venv/bin/python`.
+On macOS and Linux, use `.venv/bin/python` instead of `.\.venv\Scripts\python.exe`.
 
-## Запуск
+## Running the app
 
 ```powershell
 .\.venv\Scripts\python.exe -m streamlit run app.py
 ```
 
-Приложение откроется на http://localhost:8501. Введите тему, выберите глубину и нажмите Start Research. Исследование занимает 2–4 минуты и стоит примерно $0.20–0.35; отчёт откроется сам и останется в истории.
+The app opens at http://localhost:8501. Type a question, choose the depth and press **Start research**. A run takes 2–4 minutes and costs roughly $0.30–0.55. The report opens by itself and stays in the history.
 
-### Команды терминала
+### From the terminal
 
 ```powershell
-# Проверить настройки, бесплатно
+# Check the setup, free
 .\.venv\Scripts\python.exe -m scripts.check_setup
 
-# То же и по одному реальному запросу к каждой модели и к Tavily (меньше $0.01)
+# The same plus one real request to each model and to Tavily (under $0.01)
 .\.venv\Scripts\python.exe -m scripts.check_setup --live
 
-# Провести исследование: около $0.25 и до 15 кредитов Tavily
-.\.venv\Scripts\python.exe -m scripts.run_research "Повышает ли удалённая работа продуктивность?"
+# Run a research: about $0.40 and up to 15 Tavily credits
+.\.venv\Scripts\python.exe -m scripts.run_research "Does remote work raise productivity?"
 
-# Только план исследования в JSON: около $0.03, без Tavily
-.\.venv\Scripts\python.exe -m scripts.run_research "Когда зелёный водород станет дешевле серого в ЕС?" --plan-only
+# Only the research plan as JSON: about $0.03, no Tavily
+.\.venv\Scripts\python.exe -m scripts.run_research "When will green hydrogen be cheaper than grey in the EU?" --plan-only
 
-# План, поиск и оценка источников, без анализа доказательств
-.\.venv\Scripts\python.exe -m scripts.run_research "Тема" --search-only
+# Plan, search and source rating, without evidence analysis
+.\.venv\Scripts\python.exe -m scripts.run_research "Topic" --search-only
 
-# Продолжить с сохранённого поиска, не ища заново
-.\.venv\Scripts\python.exe -m scripts.run_research --from-search data\searches\ИМЯ_ФАЙЛА.json
+# Continue from a saved search
+.\.venv\Scripts\python.exe -m scripts.run_research --from-search data\searches\FILE.json
 
-# Собрать отчёт заново по готовому исследованию: около $0.10, без Tavily
-.\.venv\Scripts\python.exe -m scripts.run_research --from-run data\runs\ИМЯ_ФАЙЛА.json
+# Rebuild the report from finished research: about $0.15, no Tavily
+.\.venv\Scripts\python.exe -m scripts.run_research --from-run data\runs\FILE.json
 
-# Собрать пример отчёта из учебных данных, бесплатно
+# Build the sample reports, free
 .\.venv\Scripts\python.exe -m scripts.build_example
 
-# Тесты: без интернета, ключей и расходов
+# Tests: no internet, keys or cost
 .\.venv\Scripts\python.exe -m pytest
 ```
 
-Приложение останавливается сочетанием `Ctrl+C`. Логи лежат в `logs/app.log`, отчёты — в `data/reports/`, данные исследований — в `data/runs/`, поиски — в `data/searches/`. Ответы Tavily кешируются на 7 дней (`SEARCH_CACHE_DAYS`).
+Stop the app with `Ctrl+C`. Reports are saved in `data/reports/`, research data in `data/runs/`, searches in `data/searches/` and logs in `logs/app.log`. Tavily answers are reused for 7 days (`SEARCH_CACHE_DAYS`). `APP_LANGUAGE` in `.env` sets the language of saved files and terminal output: `en` or `uk`.
 
-## Ограничения
+## Limitations
 
-- Цитата доказывает, что так написано на странице, а не что это правда.
-- Утверждение иногда теряет год, страну или название компании: 7 случаев из 56.
-- Резюме может не дать прямого ответа, хотя данные в отчёте есть: 2 отчёта из 14.
-- Не проверено, как программа отвечает о выдуманном предмете и на вопрос с ложной посылкой.
-- Период и география влияют на запросы, но не отсеивают страницы.
-- Прерванное исследование не продолжается, план нельзя поправить до поиска.
-- Одновременно идёт одно исследование. Приложение рассчитано на одного человека на своём компьютере: входа по паролю нет.
+- A quote proves that a page says something, not that it is true.
+- The conclusion check is strict and sometimes removes a correct statement.
+- On topics with weak sources, almost everything is rated “low”.
+- Nobody has tested how the app handles an invented subject or a question built on a false premise.
+- Region and period guide the search but do not filter out pages.
+- An interrupted run cannot be resumed, and the plan cannot be edited before the search.
+- One run at a time, one user, one computer. There is no login.
 
-## Документация
+## Documentation
 
-- [PORTFOLIO_CASE_STUDY.md](PORTFOLIO_CASE_STUDY.md): разбор проекта
-- [AUDIT.md](docs/AUDIT.md): тестирование, безопасность, стоимость, оставшиеся проблемы
+- [Case study](PORTFOLIO_CASE_STUDY.md): the project in one read
+- [Architecture](docs/ARCHITECTURE.md): components and how they connect
+- [Quality improvement report](QUALITY_IMPROVEMENT_REPORT.md): what v1.1 fixed and the evidence
+- [Quality audit](AUDIT_REPORT.md) and [pre-release audit](docs/AUDIT.md): problems found, with file and line
+- [Requirements](docs/PRD.md) and [roadmap](docs/ROADMAP.md)
 
-- [ARCHITECTURE.md](docs/ARCHITECTURE.md): компоненты и связи между ними
-- [ROADMAP.md](docs/ROADMAP.md): этапы и текущее состояние
-- [PRD.md](docs/PRD.md): требования, стоимость, риски, критерии успеха
+The prompts and internal messages are in Russian, the language the project was developed in. The quality checks were run on those prompts, so they were not translated.
 
-## Лицензия
+## License
 
 [MIT](LICENSE)

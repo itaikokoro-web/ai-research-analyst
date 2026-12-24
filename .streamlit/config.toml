@@ -1,21 +1,21 @@
 [browser]
-# Не отправлять статистику использования разработчикам Streamlit.
+# Do not send usage statistics to the Streamlit developers.
 gatherUsageStats = false
 
 [client]
-# Скрыть кнопки разработчика. Выбор темы в меню остаётся.
+# Hide developer buttons. The theme choice stays in the menu.
 toolbarMode = "viewer"
 
 [server]
-# Не спрашивать email в терминале при первом запуске.
+# Do not ask for an email in the terminal on the first start.
 showEmailPrompt = false
-# Приложение доступно только с этого компьютера.
+# The app is available only from this computer.
 address = "localhost"
 
-# Есть и светлая, и тёмная тема, поэтому приложение следует настройке системы.
-# Сиреневый, персиковый и голубой. Плитки и остальное: ui/style.py и ui/assets/.
+# There are light and dark themes, so the app follows the system setting.
+# Lilac, peach and light blue. Tiles and the rest: ui/style.py and ui/assets/.
 [theme]
-# Шрифт входит в состав Streamlit: запросов к чужим серверам нет.
+# The font ships with Streamlit: no requests to other servers.
 font = "sans-serif"
 headingFont = "sans-serif"
 baseFontSize = 16
@@ -34,7 +34,7 @@ secondaryBackgroundColor = "#ECE8F5"
 textColor = "#1D1833"
 linkColor = "#5142B8"
 borderColor = "#DCD6EA"
-# Жёлтая метка Streamlit — это цитата «за», красная — «против».
+# Streamlit's yellow label is a quote in favour, the red one is against.
 yellowBackgroundColor = "#CBE6FF"
 yellowTextColor = "#123F63"
 redBackgroundColor = "#FFD3BA"

@@ -1,8 +1,8 @@
-"""Генерация отчёта: карта доказательств → выводы со ссылками на неё.
+"""Report generation: evidence map → conclusions that refer to it.
 
-Модель пишет короткие выводы и называет номера доказательств. Код проверяет номера, тип
-и числа, а источники подставляет сам. Остальные разделы отчёта собираются без модели,
-см. research/export/document.py.
+The model writes short conclusions and names evidence numbers. Code checks the numbers, type
+and figures, and fills in the sources itself. The other sections are built without a model,
+see research/export/document.py.
 """
 
 import logging
@@ -54,25 +54,27 @@ def build_report(
     model: str,
     now: datetime | None = None,
 ) -> Report:
-    """Собрать отчёт. Его ещё должна проверить `verify_findings`."""
+    """Build the report. `verify_findings` must still check it."""
     draft = ReportDraft(summary=[], key_findings=[], overview=[], outlook=[], conclusions=[])
-    # Если источники ничего не подтвердили, писать не о чем: платный запрос не нужен.
-    if any(item.supporting_sources for item in analysis.evidence_map):
+    # If the sources confirmed nothing, there is nothing to write: no paid request is needed.
+    if any(item.supporting_sources or item.partial_sources for item in analysis.evidence_map):
         draft = llm.ask(
             step="report",
             model=model,
             system=load_prompt("report"),
-            prompt=_build_prompt(plan, analysis, sources),
+            prompt=_build_prompt(plan, analysis, sources, claims),
             output_type=ReportDraft,
         )
 
     items = {item.id: item for item in analysis.evidence_map}
-    years = {source.id: str(source.published_date or "")[:4] for source in sources}
+    checked = _checked_text(claims, sources)
+    questions = " ; ".join(question.text for question in plan.research_questions)
+    about = f"{plan.research_topic} ; {plan.scope.time_period} ; {questions}"
     accepted: dict[str, list[ReportStatement]] = {name: [] for name in SECTIONS}
     removed = []
     for name in SECTIONS:
         for statement in getattr(draft, name):
-            result = _check(statement, items, plan.research_topic, years)
+            result = _check(statement, items, about, checked)
             if isinstance(result, str):
                 logger.warning("Вывод отклонён: %s", result)
                 removed.append(RemovedStatement(
@@ -91,9 +93,9 @@ def build_report(
 
 
 def _check(
-    draft: StatementDraft, items: dict[str, EvidenceItem], topic: str, years: dict[str, str]
+    draft: StatementDraft, items: dict[str, EvidenceItem], about: str, checked: dict[str, str]
 ) -> ReportStatement | str:
-    """Готовый вывод либо причина, по которой он в отчёт не попадёт."""
+    """A finished conclusion, or the reason it will not enter the report."""
     ids = list(dict.fromkeys(draft.evidence_ids))
     if not ids or not draft.text.strip():
         return "не указано ни одного доказательства"
@@ -101,18 +103,18 @@ def _check(
         return "ссылка на несуществующее доказательство"
 
     used = [items[number] for number in ids]
-    supporting = [ref for item in used for ref in item.supporting_sources]
+    # A "partly confirmed" conclusion rests on partial data, so it needs references as well.
+    supporting = [ref for item in used for ref in item.supporting_sources or item.partial_sources]
     contradicting = [ref for item in used for ref in item.contradicting_sources]
     kind = _safe_kind(draft.kind, used)
     if kind != "analysis" and any(not item.supporting_sources for item in used):
         return "у доказательства нет подтверждающих источников"
 
-    # Гипотеза — текст из плана, а не из источника, поэтому числа из неё допустимы
-    # только в аналитическом выводе о самой гипотезе.
-    # Числа из темы — часть её названия: «диабет 2 типа».
-    known = [topic, *(ref.quote for ref in supporting + contradicting)]
-    # Год публикации модель видит рядом с цитатой: «в метаанализе 2013 года».
-    known += [years[ref.source_id] for ref in supporting + contradicting]
+    # A hypothesis comes from the plan, not from a source, so its numbers are allowed only in an
+    # analytical conclusion about the hypothesis itself. Numbers from the topic, period and
+    # questions are part of the task, not findings: "2019–2026".
+    refs = supporting + contradicting
+    known = [about, *(ref.quote for ref in refs), *(checked.get(ref.claim_id, "") for ref in refs)]
     if kind == "analysis":
         known += [item.claim for item in used]
     if not numbers_supported(draft.text, " ; ".join(known)):
@@ -124,13 +126,31 @@ def _check(
         evidence_ids=ids,
         source_ids=list(dict.fromkeys(ref.source_id for ref in supporting)),
         contradicting_ids=list(dict.fromkeys(ref.source_id for ref in contradicting)),
-        # Вывод не надёжнее самого слабого из своих доказательств.
+        # A conclusion is no more reliable than its weakest evidence.
         strength=min((item.evidence_strength for item in used), key=_LEVELS.index),
     )
 
 
+def _checked_text(claims: list[Claim], sources: list[Source]) -> dict[str, str]:
+    """What else, besides the quote, has been matched with the page: claim number → text.
+
+    A year, sample size or study number is often next to the quote rather than in it. verify_quotes
+    and check_context have matched them, so a conclusion is not removed for this again.
+    """
+    by_id = {source.id: source for source in sources}
+    result = {}
+    for claim in claims:
+        source = by_id.get(claim.source_id)
+        # The model sees the publication year next to the quote: "in a 2013 meta-analysis".
+        parts = [str(source.published_date or "")[:4], source.title] if source else []
+        if claim.numbers_verified:
+            parts.append(claim.statement)
+        result[claim.id] = " ; ".join([*parts, claim.context_note or ""])
+    return result
+
+
 def _safe_kind(kind: StatementKind, used: list[EvidenceItem]) -> StatementKind:
-    """Не дать прогнозу или мнению выглядеть фактом."""
+    """Do not let a forecast or an opinion look like a fact."""
     types = {item.claim_type for item in used}
     if kind == "analysis" or "opinion" in types:
         return "analysis"
@@ -139,9 +159,12 @@ def _safe_kind(kind: StatementKind, used: list[EvidenceItem]) -> StatementKind:
     return "fact" if kind == "fact" else "analysis"
 
 
-def _build_prompt(plan: ResearchPlan, analysis: EvidenceAnalysis, sources: list[Source]) -> str:
+def _build_prompt(
+    plan: ResearchPlan, analysis: EvidenceAnalysis, sources: list[Source], claims: list[Claim]
+) -> str:
     questions = "\n".join(f"{item.id}. {item.text}" for item in plan.research_questions)
-    card = "\n\n".join(describe_item(item, sources) for item in analysis.evidence_map)
+    notes = {claim.id: claim.context_note for claim in claims if claim.context_note}
+    card = "\n\n".join(describe_item(item, sources, notes) for item in analysis.evidence_map)
     gaps = "\n".join(analysis.gaps) or "нет"
     return (
         f"Тема: {plan.research_topic}\nГеография: {plan.scope.geography}\n"
@@ -150,16 +173,26 @@ def _build_prompt(plan: ResearchPlan, analysis: EvidenceAnalysis, sources: list[
     )
 
 
-def describe_item(item: EvidenceItem, sources: list[Source]) -> str:
-    """Одно доказательство для модели: утверждение, уровень и цитаты обеих сторон."""
+def describe_item(
+    item: EvidenceItem, sources: list[Source], notes: dict[str, str] | None = None
+) -> str:
+    """One piece of evidence for the model: the statement, its level and quotes from both sides.
+
+    `notes` holds caveats from the pages: claim number → what it leaves out.
+    """
     by_id = {source.id: source for source in sources}
     origin = f"вопрос {item.question_id}" if item.question_id else "гипотеза плана"
     lines = [f"{item.id} [{origin}; {item.claim_type}; {item.evidence_strength}] {item.claim}"]
-    for sign, refs in (("За", item.supporting_sources), ("Против", item.contradicting_sources)):
+    if item.joint:
+        lines.append("Следует только из всех цитат «За» вместе:")
+    for sign, refs in (("За", item.supporting_sources), ("Против", item.contradicting_sources),
+                       ("Частично", item.partial_sources)):
         for ref in refs:
             source = by_id[ref.source_id]
             date = source.published_date or "дата неизвестна"
             lines.append(f"{sign} ({source.site}, {date}): {ref.quote}")
+            if note := (notes or {}).get(ref.claim_id):
+                lines.append(f"  Оговорка на странице: {note}")
     if not item.supporting_sources:
         lines.append("Подтверждающих цитат нет.")
     return "\n".join(lines)

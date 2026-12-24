@@ -1,4 +1,4 @@
-"""Отбор источников и извлечение утверждений. Без сети."""
+"""Source selection and claim extraction. No network."""
 
 import re
 
@@ -10,7 +10,7 @@ from research.steps.sources import MAX_SOURCES, MAX_TEXT_CHARS, collect_sources
 from tests.helpers import FakeLLM, FakeTavily, item, make_engine, make_plan, make_source
 
 
-# --- Источники ---
+# --- Sources ---
 
 def collect(folder, pages, full_texts=None):
     engine = make_engine(FakeTavily({"a": pages}, full_texts), folder)
@@ -22,7 +22,7 @@ def test_empty_pages_and_crowded_sites_are_skipped(tmp_path):
     sources = collect(tmp_path, [
         item("https://www.one.com/x"),
         item("https://one.com/y"),
-        item("https://one.com/z"),  # третья с одного сайта
+        item("https://one.com/z"),  # the third from one site
         item("https://two.com/", text="Enable JavaScript"),
         item("https://four.com/"),
     ])
@@ -48,7 +48,7 @@ def test_full_text_replaces_the_beginning_given_by_search(tmp_path):
     assert len(source.text) > 15_000
     assert not source.truncated
 
-    # Полный текст получить не удалось: работаем с началом и помечаем это.
+    # The full text could not be fetched: work with the beginning and flag it.
     source = collect(tmp_path / "2", [start])[0]
     assert len(source.text) > 10_000
     assert source.truncated
@@ -59,7 +59,7 @@ def test_no_readable_pages_is_explained(tmp_path):
         collect(tmp_path, [])
 
 
-# --- Извлечение ---
+# --- Extraction ---
 
 def claim(question_id="Q1", quote="цитата"):
     return dict(question_id=question_id, quote=quote, statement="утверждение", type="fact",

@@ -1,4 +1,4 @@
-"""Отчёт: что в него попадает, что отбрасывается и как он выглядит в Markdown и PDF."""
+"""The report: what enters it, what is dropped, and how it looks in Markdown and PDF."""
 
 import json
 import re
@@ -29,7 +29,7 @@ def example():
 
 
 def draft_report(*statements):
-    """Отчёт, в котором модель написала только эти выводы в разделе key_findings."""
+    """A report where the model wrote only these conclusions in the key_findings section."""
     sources = [Source(**item) for item in EXAMPLE["sources"]]
     claims = [Claim(**item, quote_verified=True, numbers_verified=True)
               for item in EXAMPLE["claims"]]
@@ -44,7 +44,7 @@ def draft_report(*statements):
     return build_report(plan, analysis, claims, sources, llm, "m", NOW)
 
 
-# --- Что может попасть в отчёт ---
+# --- What may enter the report ---
 
 
 @pytest.mark.parametrize(
@@ -68,9 +68,9 @@ def test_unsupported_statement_is_removed(text, kind, ids, reason):
     "kind, ids, expected",
     [
         ("fact", ["E2"], "fact"),
-        ("fact", ["E6"], "forecast"),  # прогноз нельзя выдать за факт
+        ("fact", ["E6"], "forecast"),  # a forecast cannot be presented as a fact
         ("fact", ["E2", "E6"], "forecast"),
-        ("forecast", ["E2"], "analysis"),  # о будущем источник не говорил
+        ("forecast", ["E2"], "analysis"),  # the source said nothing about the future
         ("analysis", ["E2"], "analysis"),
     ],
 )
@@ -83,7 +83,7 @@ def test_sources_strength_and_objections_come_from_the_evidence():
     [statement] = draft_report(("Доля спорная, крупные впереди.", "analysis", ["E1", "E2"])).key_findings
     assert statement.source_ids == ["S1", "S2", "S7"]
     assert statement.contradicting_ids == ["S3"]
-    assert statement.strength == "low"  # по самому слабому доказательству
+    assert statement.strength == "low"  # by the weakest evidence
 
 
 def test_nothing_to_write_about_means_no_paid_request():
@@ -125,7 +125,7 @@ def test_unchecked_report_cannot_be_exported(tmp_path):
     assert list(tmp_path.iterdir()) == []
 
 
-# --- Пример и форматы ---
+# --- The sample and the formats ---
 
 
 def test_example_loses_nothing_in_the_checks(example):
@@ -172,7 +172,7 @@ def test_page_text_cannot_become_markup(example):
     sources = [example.sources[0].model_copy(update={"title": evil}), *example.sources[1:]]
     text = to_markdown(build_document(example.model_copy(update={"sources": sources})))
     assert "<script>" not in text
-    # Ни одна неэкранированная скобка не открывает чужую ссылку.
+    # No unescaped bracket opens someone else's link.
     assert re.search(r"(?<!\\)\]\(https://evil", text) is None
 
 
@@ -181,7 +181,7 @@ def test_export_creates_both_files(example, tmp_path):
     assert markdown.read_text(encoding="utf-8").startswith("# Использование")
     data = pdf.read_bytes()
     assert data.startswith(b"%PDF") and data.rstrip().endswith(b"%%EOF")
-    # Все источники доступны по настоящим ссылкам.
+    # Every source is available through a real link.
     for source in EXAMPLE["sources"]:
         assert source["url"].encode() in data
 

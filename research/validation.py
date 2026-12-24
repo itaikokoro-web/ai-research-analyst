@@ -1,4 +1,4 @@
-"""Проверка пользовательского ввода до того, как он вызовет платные запросы."""
+"""Checks user input before it can cause paid requests."""
 
 from research.errors import InputError
 from research.text import one_line
@@ -8,7 +8,7 @@ MAX_TOPIC_LENGTH = 500
 
 
 def validate_topic(raw: str) -> str:
-    """Вернуть очищенную тему или объяснить, что с ней не так."""
+    """Return the cleaned topic or explain what is wrong with it."""
     topic = one_line(raw)
 
     if not topic:

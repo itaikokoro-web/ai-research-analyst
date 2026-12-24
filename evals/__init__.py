@@ -1,1 +1,1 @@
-"""Оценка качества на настоящих запросах. Методика: evals/METHODOLOGY.md."""
+"""Quality evaluation on real questions. Method: evals/METHODOLOGY.md."""

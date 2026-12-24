@@ -1,7 +1,7 @@
-"""Search Engine: поисковые запросы → список найденных страниц.
+"""Search engine: queries → a list of pages found.
 
-Объединяет результаты нескольких запросов, убирает дубли, считает расходы и хранит
-ответы Tavily в кеше. Сам запрос в сеть выполняет clients/web_search.py.
+Merges the results of several queries, removes duplicates, counts the cost and keeps Tavily's
+answers in a cache. The network request itself is made by clients/web_search.py.
 """
 
 import json
@@ -26,11 +26,11 @@ logger = logging.getLogger(__name__)
 DATA_FOLDER = PROJECT_ROOT / "data"
 RESULTS_PER_QUERY = 5
 MAX_RESULTS = 30
-MIN_RESULTS = 5  # если страниц меньше, предупреждаем пользователя
+MIN_RESULTS = 5  # with fewer pages, warn the user
 PARALLEL_REQUESTS = 4
 
-# https://docs.tavily.com/documentation/api-credits, проверено 24.12.2026.
-# Первые 1000 кредитов в месяц бесплатны, эта цена действует только сверх них.
+# https://docs.tavily.com/documentation/api-credits, checked on 24 December 2026. The first 1,000
+# credits a month are free, this price applies only above them.
 USD_PER_CREDIT = 0.008
 
 _RESULTS = TypeAdapter(list[SearchResult])
@@ -39,7 +39,7 @@ TRACKING_PARAMETERS = ("utm_", "gclid", "fbclid", "yclid")
 
 
 class SavedSearch(BaseModel):
-    """Содержимое файла с результатами: их можно использовать без нового поиска."""
+    """Contents of a results file: they can be used without a new search."""
 
     plan: ResearchPlan
     search: SearchReport
@@ -65,7 +65,7 @@ class SearchEngine:
         per_query: int = RESULTS_PER_QUERY,
         max_results: int = MAX_RESULTS,
     ) -> SearchReport:
-        """Выполнить все запросы. Сбой одного не останавливает остальные."""
+        """Run all queries. A failure of one does not stop the others."""
         credits_before = self.credits_used
         with ThreadPoolExecutor(max_workers=PARALLEL_REQUESTS) as pool:
             answers = list(pool.map(lambda item: self._search_one(item, per_query), queries))
@@ -105,7 +105,7 @@ class SearchEngine:
         return report
 
     def fetch_texts(self, urls: list[str]) -> dict[str, PageText]:
-        """Получить полные тексты. Страниц, которые прочитать не удалось, в ответе нет."""
+        """Get full texts. Pages that could not be read are missing from the answer."""
         texts = {}
         for url in urls:
             if cached := self._cache.get(f"page|{url}"):
@@ -119,7 +119,7 @@ class SearchEngine:
             try:
                 fetched = self._client.fetch_texts(missing[start : start + MAX_URLS_PER_FETCH])
             except SearchError as error:
-                # Лучше работать с началом страниц, чем потерять оплаченный поиск.
+                # Better to work with the beginning of pages than to lose a search already paid for.
                 logger.warning("Полные тексты не получены: %s", error)
                 break
             for url, page in fetched.items():
@@ -130,7 +130,7 @@ class SearchEngine:
     def _search_one(
         self, item: SearchQuery, per_query: int
     ) -> tuple[list[SearchResult], bool] | SearchError:
-        """Результаты и признак «взято из кеша» либо ошибка."""
+        """Results and a "from cache" flag, or an error."""
         words = " ".join(item.query.casefold().split())
         key = f"search|{per_query}|{','.join(sorted(item.domains))}|{words}"
         if cached := self._cache.get(key):
@@ -143,17 +143,17 @@ class SearchEngine:
         except SearchError as error:
             logger.warning("Поисковый запрос не выполнен: %s", error)
             return error
-        # Пустой ответ не сохраняем: возможно, это временный сбой.
+        # An empty answer is not saved: it may be a temporary failure.
         if results:
             self._cache.set(key, [result.model_dump(mode="json") for result in results])
         return results, False
 
 
 def save_search(plan: ResearchPlan, report: SearchReport, folder: Path | None = None) -> Path:
-    """Сохранить план и результаты поиска в JSON."""
+    """Save the plan and the search results as JSON."""
     folder = folder or DATA_FOLDER / "searches"
     folder.mkdir(parents=True, exist_ok=True)
-    # Микросекунды в имени: два поиска в одну секунду не перезапишут друг друга.
+    # Microseconds in the name: two searches in one second will not overwrite each other.
     path = folder / f"{datetime.now():%Y-%m-%d_%H-%M-%S-%f}.json"
     data = SavedSearch(plan=plan, search=report).model_dump(mode="json")
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
@@ -161,20 +161,20 @@ def save_search(plan: ResearchPlan, report: SearchReport, folder: Path | None = 
 
 
 def load_search(path: Path) -> SavedSearch:
-    """Прочитать сохранённый поиск. Обращений к API не будет."""
+    """Read a saved search. No API calls are made."""
     try:
         return SavedSearch.model_validate_json(Path(path).read_text(encoding="utf-8"))
     except OSError as error:
         raise InputError(f"Не удалось открыть файл поиска: {path}") from error
-    except ValueError as error:  # и чужой формат, и нечитаемые символы
+    except ValueError as error:  # both a foreign format and unreadable characters
         raise InputError(f"Файл не похож на сохранённый поиск: {path}") from error
 
 
 def _merge(found: list[list[SearchResult]]) -> list[SearchResult]:
-    """Объединить выдачи без дублей.
+    """Merge search results without duplicates.
 
-    Порядок: первые результаты всех запросов, затем вторые и так далее. Иначе места
-    заняли бы первые запросы, а последние вопросы остались без источников.
+    Order: the first results of all queries, then the second ones, and so on. Otherwise the first
+    queries would take all the places and the last questions would be left without sources.
     """
     unique: dict[str, SearchResult] = {}
     url_by_text: dict[str, str] = {}
@@ -184,7 +184,7 @@ def _merge(found: list[list[SearchResult]]) -> list[SearchResult]:
         key = _url_key(result.url)
         text = clean_page(result.text or "")
         if len(text) >= 500:
-            # Одинаковый текст на разных сайтах — перепечатка, а не второй источник.
+            # The same text on different sites is a reprint, not a second source.
             key = url_by_text.setdefault(text, key)
         if key in unique:
             same = unique[key]
@@ -195,7 +195,7 @@ def _merge(found: list[list[SearchResult]]) -> list[SearchResult]:
 
 
 def _url_key(url: str) -> str:
-    """Адрес без рекламных меток и якоря: по нему видно, что страница та же."""
+    """Address without tracking tags and anchor: shows that the page is the same."""
     parts = urlsplit(url)
     query = [
         (name, value)
@@ -207,7 +207,7 @@ def _url_key(url: str) -> str:
 
 
 def _find_gaps(queries: list[SearchQuery], results: list[SearchResult], failed: int) -> list[str]:
-    """Объяснить, чего не хватает в результатах."""
+    """Explain what is missing from the results."""
     warnings = []
     if failed:
         warnings.append(f"Не выполнено запросов: {failed} из {len(queries)}.")

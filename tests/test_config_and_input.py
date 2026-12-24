@@ -1,4 +1,4 @@
-"""Настройки, проверка ввода и логирование."""
+"""Settings, input checks and logging."""
 
 import logging
 
@@ -52,7 +52,7 @@ def test_bad_topics_are_rejected(topic):
 
 @pytest.fixture
 def clean_logger():
-    """Вернуть логгер в исходное состояние, чтобы не влиять на другие тесты."""
+    """Restore the logger so that other tests are not affected."""
     logger = logging.getLogger(LOGGER_NAME)
     saved = logger.handlers[:], logger.propagate, logger.level
     logger.handlers = []

@@ -1,7 +1,7 @@
-"""Research Planner: тема пользователя → структурированный план исследования.
+"""Research planner: the user's topic → a structured research plan.
 
-Модель предлагает содержание, код отвечает за форму: проверяет, что ничего не пусто,
-расставляет номера и ограничивает число поисковых запросов.
+The model proposes the content, the code is responsible for the form: it checks that nothing
+is empty, assigns numbers and limits the number of searches.
 """
 
 import logging
@@ -20,9 +20,9 @@ from research.schemas import KeyMetric, ResearchPlan, ResearchQuestion, Scope, S
 
 logger = logging.getLogger(__name__)
 
-MAX_QUERIES = DEPTHS["standard"].max_queries  # каждый поиск стоит 1 кредит Tavily
-# Поиск первоисточников: обычно до 4 запросов в пределах общего лимита. Если вопросов
-# много, 2 запроса добавляются сверх него, чтобы первоисточники не пропали совсем.
+MAX_QUERIES = DEPTHS["standard"].max_queries  # every search costs 1 Tavily credit
+# Search for original sources: usually up to 4 queries within the overall limit. With many
+# questions, 2 more are added above it so that original sources do not disappear completely.
 MAX_PRIMARY, MIN_PRIMARY = 4, 2
 
 _DOMAIN = re.compile(r"([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}")
@@ -82,10 +82,10 @@ def create_plan(
     geography: str | None = None,
     period: str | None = None,
 ) -> ResearchPlan:
-    """Составить план или вызвать TopicError, если тему сначала нужно уточнить.
+    """Make a plan, or raise TopicError if the topic needs clarifying first.
 
-    Слишком короткую тему раньше отсекает `validate_topic`, бесплатно. Широту темы
-    длиной не измерить, поэтому её оценивает модель в том же запросе.
+    A topic that is too short is rejected earlier by `validate_topic`, for free. Length does not
+    measure how broad a topic is, so the model judges that in the same request.
     """
     answer = llm.ask(
         step="plan",
@@ -100,7 +100,7 @@ def create_plan(
         raise TopicError(f"Тема {reason}. {answer.comment}".strip(), answer.suggestions)
 
     draft = answer.plan
-    # Выбор пользователя код записывает сам: модель могла его перефразировать.
+    # Code writes the user's choice itself: the model could have rephrased it.
     chosen = {"geography": geography, "time_period": period}
     scope = draft.scope.model_copy(update={k: v for k, v in chosen.items() if v})
     return ResearchPlan(
@@ -132,14 +132,14 @@ def _build_prompt(
 
 
 def _choose_queries(questions: list[QuestionDraft], max_queries: int) -> list[SearchQuery]:
-    """Распределить поиски: первоисточники, затем по запросу на вопрос, затем вторые.
+    """Distribute the searches: original sources, then one query per question, then second ones.
 
-    Первоисточники стоят первыми, поэтому при отборе страниц у них есть преимущество.
+    Original sources come first, which gives them priority when pages are selected.
     """
     primary = []
     for number, question in enumerate(questions, 1):
         domains = _clean_domains(question.primary.domains) if question.primary else []
-        # Без сайтов это был бы обычный поиск, а такие запросы уже есть.
+        # Without sites this would be an ordinary search, and those already exist.
         if domains:
             primary.append(
                 SearchQuery(
@@ -165,7 +165,7 @@ def _choose_queries(questions: list[QuestionDraft], max_queries: int) -> list[Se
 
 
 def _clean_domains(domains: list[str]) -> list[str]:
-    """Оставить только правильно записанные домены: https://www.oecd.org/x → oecd.org."""
+    """Keep only correctly written domains: https://www.oecd.org/x → oecd.org."""
     clean = []
     for domain in domains:
         domain = domain.strip().lower().split("://")[-1].split("/")[0].removeprefix("www.")

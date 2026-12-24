@@ -1,21 +1,29 @@
-/* Только то, чего нет в .streamlit/config.toml. Цвета приходят из ui/style.py.
-   Своим элементам даём key: Streamlit превращает его в класс st-key-…
+/* Only what .streamlit/config.toml cannot do. Colours come from ui/style.py.
+   Our own elements get a key: Streamlit turns it into a class st-key-…
 
-   Правила стиля:
-   1. Страница собрана из плиток: один радиус, один отступ, всё ровно.
-   2. Сиреневый — о чём страница. Голубой — слова источников. Персиковый — числа и возражения.
-   3. Самое тёмное на экране — главное действие. */
+   Style rules:
+   1. A page is built of tiles: one radius, one gap, everything aligned.
+   2. Lilac: what the page is about. Light blue: words of sources. Peach: numbers and objections.
+   3. The darkest thing on the screen is the main action. */
 
 [data-testid="stMainBlockContainer"] { max-width: 1360px; margin-inline: auto; }
 
-/* ---------- Шапка и меню ---------- */
+/* ---------- Header and menu ---------- */
 [data-testid="stHeader"] { background: var(--page); }
 [data-testid="stTopNavLink"] { border-radius: 99px; padding-inline: 0.95rem; }
 [data-testid="stTopNavLink"]:hover { background: var(--tile); }
 [data-testid="stTopNavLink"][aria-current="page"] { background: var(--strong); }
 [data-testid="stTopNavLink"][aria-current="page"] * { color: var(--on-strong) !important; }
 
-/* ---------- Плитки ---------- */
+/* The running indicator gives way to the language switch. */
+[data-testid="stStatusWidget"] { margin-right: 7rem; }
+/* The language switch is in the header, to the left of the Streamlit menu. */
+[data-testid="stLayoutWrapper"]:has(> .st-key-language_bar) {
+  position: fixed; top: 0.8rem; right: 3.6rem; left: auto; width: auto; z-index: 999991;
+}
+.st-key-language_bar [role="radio"][aria-checked="true"] { background: var(--lilac); }
+
+/* ---------- Tiles ---------- */
 .st-key-hero, .st-key-form, .st-key-number, .st-key-quote, .st-key-stages, .st-key-notes,
 .st-key-numbers [data-testid="stMetric"], [class*="st-key-card_"], [class*="st-key-row_"] {
   border: 0;
@@ -27,7 +35,7 @@
 .st-key-number { background: var(--peach); justify-content: space-between; }
 .st-key-quote { background: var(--blue); justify-content: space-between; }
 
-/* ---------- Типографика ---------- */
+/* ---------- Typography ---------- */
 [data-testid="stMain"] h1 {
   font-weight: 650; font-size: clamp(2.1rem, 4.3vw, 3.5rem);
   letter-spacing: -0.04em; line-height: 1.04; text-wrap: balance; padding-top: 0;
@@ -39,11 +47,11 @@
 .st-key-number [data-testid="stMetricLabel"], .st-key-number [data-testid="stMetricLabel"] * { color: var(--soft); opacity: 1; }
 [data-testid="stMetricValue"] { font-weight: 550; letter-spacing: -0.05em; line-height: 1; }
 
-/* ---------- Главная ---------- */
+/* ---------- Home page ---------- */
 .st-key-lede p { font-size: 1.15rem; color: var(--soft); }
 .st-key-hero:has(.st-key-lede) { justify-content: space-between; min-height: 17rem; }
 .st-key-number [data-testid="stMetricLabel"] * { white-space: normal; font-size: 1rem; }
-/* Подпись сверху, число внизу: растягиваем всё между плиткой и числом. */
+/* Label at the top, number at the bottom: stretch everything between the tile and the number. */
 .st-key-number div:has([data-testid="stMetricValue"]) { display: flex; flex-direction: column; flex: 1; justify-content: space-between; }
 .st-key-number [data-testid="stMetricValue"] { font-size: clamp(4rem, 9.5vw, 7.8rem); line-height: 0.85; letter-spacing: -0.07em; }
 .st-key-form textarea { font-size: 1.15rem; line-height: 1.45; }
@@ -52,14 +60,14 @@
 .st-key-form [role="radio"][aria-checked="true"] { background: var(--lilac) !important; border-color: var(--lilac) !important; }
 [role="radio"][aria-checked="true"] * { color: var(--ink) !important; font-weight: 600; }
 
-/* Кнопки: главная — самая тёмная */
+/* Buttons: the main one is the darkest */
 button[kind="primary"] { background: var(--strong); border-color: var(--strong); }
 button[kind="primary"] * { color: var(--on-strong); }
 button[kind="primary"]:hover:not(:disabled) { background: var(--strong-hover); border-color: var(--strong-hover); }
 .st-key-hero .stButton button, .st-key-hero .stDownloadButton button, .st-key-quote .stButton button { background: var(--glass); border-color: transparent; }
 .st-key-hero .stButton button:hover, .st-key-hero .stDownloadButton button:hover, .st-key-quote .stButton button:hover { background: var(--tile); }
 
-/* ---------- Цитаты ---------- */
+/* ---------- Quotes ---------- */
 [data-testid="stMarkdownContainer"] blockquote {
   border-left: 0; padding: 0; margin: 0.2rem 0 0.8rem;
   color: inherit; opacity: 1; line-height: 1.75;
@@ -70,25 +78,25 @@ button[kind="primary"]:hover:not(:disabled) { background: var(--strong-hover); b
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
-/* Плитка уже голубая, поэтому внутри неё цитата без фона. */
+/* The tile is already blue, so the quote inside it has no background. */
 .st-key-quote blockquote { font-size: clamp(1.25rem, 1.9vw, 1.55rem); line-height: 1.32; letter-spacing: -0.02em; font-weight: 500; margin: 0; }
 .st-key-quote blockquote .stMarkdownColoredBackground { background: none !important; padding: 0; }
 
-/* Голубой занят цитатами, поэтому предупреждения персиковые. */
+/* Blue is taken by quotes, so warnings are peach. */
 [data-testid="stAlertContainer"]:has([data-testid="stAlertContentWarning"]) { background: var(--peach); }
 [data-testid="stAlertContentWarning"] * { color: var(--ink) !important; }
 
-/* ---------- Числа отчёта и хода исследования ---------- */
+/* ---------- Numbers in the report and progress pages ---------- */
 .st-key-numbers [data-testid="stMetric"] { padding: 1.15rem 1.4rem 1.3rem; }
 .st-key-numbers [data-testid="stMetricValue"] { font-size: clamp(2.3rem, 4vw, 3.3rem); }
 
-/* ---------- Отчёт ---------- */
-/* Первый вывод — ответ на вопрос, поэтому он крупнее. */
+/* ---------- Report ---------- */
+/* The first conclusion answers the question, so it is larger. */
 .st-key-lead_summary_0 > div:first-child p { font-size: clamp(1.2rem, 1.9vw, 1.5rem); line-height: 1.38; letter-spacing: -0.015em; font-weight: 500; }
 [class*="st-key-margin_"] blockquote { font-size: 0.98rem; margin-top: 0; }
 [role="tab"] p { font-size: 1.02rem; font-weight: 600; }
 
-/* ---------- История ---------- */
+/* ---------- History ---------- */
 [class*="st-key-row_"] { transition: background 0.15s; }
 [class*="st-key-row_"] h3 { font-size: 1.25rem; line-height: 1.25; }
 @media (hover: hover) { [class*="st-key-row_"]:hover { background: var(--lilac); } }

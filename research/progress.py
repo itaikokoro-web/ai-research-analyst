@@ -1,7 +1,7 @@
-"""Ход исследования: что уже сделано и не попросил ли пользователь остановиться.
+"""Research progress: what is done and whether the user asked to stop.
 
-Конвейер записывает сюда свои шаги, интерфейс только читает. Поэтому конвейер
-ничего не знает об интерфейсе.
+The pipeline writes its steps here and the interface only reads them. That is why the
+pipeline knows nothing about the interface.
 """
 
 from dataclasses import dataclass, field
@@ -25,7 +25,7 @@ STAGES = {
 class Progress:
     stage: str | None = None
     plan: ResearchPlan | None = None
-    # None = этот шаг ещё не выполнен. Ноль означал бы «ничего не найдено».
+    # None = this step has not run yet. Zero would mean "nothing found".
     pages_found: int | None = None
     sources: int | None = None
     claims: int | None = None

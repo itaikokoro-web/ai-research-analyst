@@ -1,9 +1,9 @@
-"""Прогнать набор запросов через настоящий конвейер. ПЛАТНО.
+"""Run the set of questions through the real pipeline. PAID.
 
-python -m evals.run_cases --limit 4.00     не начинать новые запросы после $4.00
+python -m evals.run_cases --limit 4.00     start no new questions after $4.00
 
-Готовые запросы пропускаются, поэтому прерванный прогон можно продолжить той же командой.
-Полные результаты лежат в data/evals/cases/ и в Git не попадают: в них тексты страниц.
+Finished questions are skipped, so an interrupted run continues with the same command.
+Full results go to data/evals/cases/ and stay out of Git: they contain page texts.
 """
 
 import argparse
@@ -48,7 +48,7 @@ def run_case(case: dict, settings: Settings) -> dict:
         result |= {"status": "clarify", "message": str(error), "suggestions": error.suggestions}
     except ResearchError as error:
         result |= {"status": "error", "message": f"{type(error).__name__}: {error}"}
-    except Exception as error:  # сбой тоже результат оценки, а не повод её остановить
+    except Exception as error:  # a crash is also an evaluation result, not a reason to stop
         result |= {"status": "crash", "message": f"{type(error).__name__}: {error}"}
     return result | {
         "seconds": round(time.monotonic() - started, 1),
@@ -73,10 +73,10 @@ def main() -> int:
     def work(case: dict) -> None:
         nonlocal spent
         path = FOLDER / f"{case['id']}.json"
-        # Прерванный запрос (например, кончились деньги на счёте) запускается заново.
+        # An interrupted question (for example, the account ran out of money) starts again.
         if path.exists() and json.loads(path.read_text("utf-8"))["status"] in ("report", "clarify"):
             return
-        # Уже идущие запросы доработают, поэтому итог может превысить предел на 2–3 цены.
+        # Questions already running will finish, so the total may exceed the limit by 2–3 prices.
         if spent >= options.limit:
             print(f"{case['id']}: пропущен, достигнут предел", flush=True)
             return

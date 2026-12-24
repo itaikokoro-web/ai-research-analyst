@@ -1,4 +1,4 @@
-"""Параметры, остановка, хранение отчётов и защита от чужой разметки."""
+"""Options, stopping, report storage and protection against foreign markup."""
 
 from datetime import date
 from threading import Event

@@ -1,4 +1,4 @@
-"""Конфигурация: читает настройки из переменных окружения и файла .env."""
+"""Configuration: reads settings from environment variables and the .env file."""
 
 import os
 from collections.abc import Mapping
@@ -15,29 +15,29 @@ LOG_LEVELS = ("DEBUG", "INFO", "WARNING", "ERROR")
 
 @dataclass(frozen=True)
 class ModelPrice:
-    """Цена в долларах за миллион токенов."""
+    """Price in dollars per million tokens."""
 
     input: float
     output: float
 
 
-# Проверено 23.12.2026: https://platform.claude.com/docs/en/about-claude/pricing
+# Checked on 23 December 2026: https://platform.claude.com/docs/en/about-claude/pricing
 MODEL_PRICES = {
     "claude-haiku-5-5": ModelPrice(0.10, 0.50),
     "claude-sonnet-5-6": ModelPrice(2.00, 10.00),
     "claude-opus-5-6": ModelPrice(4.00, 20.00),
 }
 
-# У Haiku 5.5 запросы длиннее 100 тыс. токенов стоят дороже.
+# Haiku 5.5 requests longer than 100,000 tokens cost more.
 HAIKU_LONG_PROMPT_TOKENS = 100_000
 HAIKU_LONG_PROMPT_PRICE = ModelPrice(0.50, 2.50)
 
 
 @dataclass(frozen=True)
 class Settings:
-    """Все настройки в одном месте. `frozen` запрещает менять их на ходу."""
+    """All settings in one place. `frozen` forbids changing them on the go."""
 
-    # repr=False: ключ не попадёт в лог или на экран, даже если вывести Settings целиком.
+    # repr=False: the key will not reach a log or the screen even if Settings is printed.
     anthropic_api_key: str = field(default="", repr=False)
     tavily_api_key: str = field(default="", repr=False)
     analysis_model: str = "claude-sonnet-5-6"
@@ -47,7 +47,7 @@ class Settings:
     log_level: str = "INFO"
 
     def missing_keys(self) -> list[str]:
-        """Имена незаполненных ключей (сами значения не раскрываются)."""
+        """Names of missing keys (the values themselves are not revealed)."""
         keys = {
             "ANTHROPIC_API_KEY": self.anthropic_api_key,
             "TAVILY_API_KEY": self.tavily_api_key,
@@ -56,19 +56,19 @@ class Settings:
 
 
 def load_settings(env: Mapping[str, str] | None = None) -> Settings:
-    """Собрать и проверить настройки.
+    """Collect and validate the settings.
 
-    Тесты передают свой словарь `env`, чтобы не зависеть от настоящего .env.
-    Отсутствие ключей здесь не ошибка: интерфейс должен открыться и объяснить,
-    чего не хватает. Ключ обязателен только при создании клиента.
+    Tests pass their own `env` dictionary so as not to depend on the real .env.
+    Missing keys are not an error here: the interface must open and explain what is missing.
+    A key is required only when a client is created.
     """
     if env is None:
-        # Уже заданные переменные системы важнее значений из .env.
+        # Variables already set in the system take priority over .env.
         load_dotenv(PROJECT_ROOT / ".env")
         env = os.environ
 
     def read(name: str, default: str = "") -> str:
-        # Пустая строка в .env означает «взять значение по умолчанию».
+        # An empty line in .env means "use the default".
         return env.get(name, "").strip() or default
 
     settings = Settings(
@@ -83,8 +83,8 @@ def load_settings(env: Mapping[str, str] | None = None) -> Settings:
         log_level=read("LOG_LEVEL", Settings.log_level).upper(),
     )
 
-    # Без известной цены нельзя соблюдать лимит расходов, поэтому модель
-    # не из таблицы отклоняем сразу.
+    # Without a known price the spending limit cannot be kept, so a model missing from the table is
+    # rejected at once.
     for model in (settings.analysis_model, settings.extraction_model):
         if model not in MODEL_PRICES:
             known = ", ".join(MODEL_PRICES)
@@ -105,7 +105,7 @@ def _parse_cost(value: str) -> float:
         cost = float(value)
     except ValueError:
         raise ConfigError("MAX_COST_USD должен быть числом, например 0.50.") from None
-    # Такая запись отсекает и nan: любое сравнение с ним ложно.
+    # Written this way it also rejects nan: any comparison with it is false.
     if not 0 < cost <= 20:
         raise ConfigError("MAX_COST_USD должен быть больше 0 и не больше 20.")
     return cost

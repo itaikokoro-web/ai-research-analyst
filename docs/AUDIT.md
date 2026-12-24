@@ -1,108 +1,94 @@
-# Технический аудит
+**English** · [Українська](AUDIT.uk.md)
 
-24.12.2026, перед публикацией. Качество ответов описано отдельно: [методика](../evals/METHODOLOGY.md), [результаты](../evals/RESULTS.md).
+# Pre-release technical audit
 
-## Главное
+24 December 2026, before the first publication on GitHub. This is a snapshot of that moment; the problems with the content of reports were studied later in the [quality audit](../AUDIT_REPORT.md) and addressed in [v1.1](../QUALITY_IMPROVEMENT_REPORT.md). The evaluation has its own [method](../evals/METHODOLOGY.md) and [results](../evals/RESULTS.md).
 
-- Цитаты, ссылки и связь выводов с доказательствами держатся: 429 из 429 цитат найдены в источниках.
-- Слабое место — полезность резюме. В 2 отчётах из 14 оно не дало прямого ответа, хотя данные были собраны.
-- Найдено 16 дефектов в коде, все исправлены и закрыты тестами. Влияние последних двух исправлений на готовые отчёты **не измерено**: для этого нужен новый платный прогон.
+## In short
 
-## Техническое тестирование
+- Quotes, links and the connection between conclusions and evidence hold: 429 of 429 quotes were found in the sources.
+- The weak spot is the summary. In 2 of 14 reports it gave no direct answer although the data had been collected.
+- Sixteen defects were found in the code. All were fixed and covered by tests.
 
-| Проверка | Как | Результат |
+## Technical testing
+
+| Check | How | Result |
 |---|---|---|
-| Установка с нуля | Чистая копия файлов, новое окружение, `pip install` | Работает |
-| Запуск | Сервер из чистой копии отвечает `ok` | Работает |
-| Нет ключей | `check_setup` без ключей | Понятное сообщение |
-| Claude и Tavily | 14 полных исследований | 14 из 14 дошли до отчёта |
-| Кончились деньги на счёте | Случилось на самом деле | Работа остановилась без падения; сообщение было непонятным, исправлено |
-| Сбои API | Настоящие библиотеки, подменена только сеть: таймаут, лимит, HTML и битый JSON вместо ответа, пустые и странные поля | 10 дефектов, исправлены |
-| Недоступные страницы | Там же | Источник пропускается с предупреждением |
-| Хранилище | Повреждённые файлы и кеш, ошибка диска | 3 дефекта, исправлены |
-| Экспорт | 14 пар PDF и Markdown, враждебный текст | 1 дефект, исправлен |
-| Кнопки скачивания | — | **Нажатием не проверены**, проверены только файлы |
+| Clean installation | A fresh copy, a new environment, `pip install` | Works |
+| Start | The server from the clean copy answers `ok` | Works |
+| No keys | `check_setup` without keys | Clear message |
+| Claude and Tavily | 14 full research runs | 14 of 14 reached a report |
+| Account out of money | Happened for real | The run stopped without crashing; the message was unclear and has been fixed |
+| API failures | Real libraries with only the network replaced: timeout, limits, HTML or broken JSON instead of an answer, empty and odd fields | 10 defects, fixed |
+| Unavailable pages | Same | The source is skipped with a warning |
+| Storage | Damaged files and cache, disk error | 3 defects, fixed |
+| Export | 14 pairs of PDF and Markdown, hostile text | 1 defect, fixed |
+| Download buttons | — | **Not clicked**; only the files were checked |
 
-**Базы данных в проекте нет.** История хранится в файлах JSON, поэтому проверялись они. SQLite — [этап 3](ROADMAP.md).
+**The project has no database.** History is kept in JSON files, so those were tested. SQLite is [stage 3](ROADMAP.md).
 
-### Исправленные дефекты
+### Defects fixed
 
-1. Восемь видов неожиданного ответа Tavily (не тот тип, пустые записи, неверный адрес) обрывали исследование.
-2. Два вида нечитаемого ответа Claude (HTML и битый JSON с кодом 200) вызывали непредвиденную ошибку.
-3. Повреждённый отчёт, повреждённый кеш и ошибка диска обрывали работу, в том числе уже оплаченную.
-4. Очень длинная ячейка таблицы ломала PDF, а с ним терялся весь отчёт.
-5. Проверка чисел отклоняла верные выводы: не знала год публикации, который модель видит рядом с цитатой, и читала «[1.36,3.55]» как одно число. Из-за этого из отчёта о семаглутиде пропал главный ответ: 14,9% за 68 недель. Из 28 выводов, отклонённых в прогоне из-за чисел, новое правило может пропустить до 20. Это верхняя граница: номера доказательств у отклонённых выводов тогда не сохранялись.
+1. Eight kinds of unexpected Tavily answers (wrong type, empty records, invalid address) stopped the research.
+2. Two kinds of unreadable Claude answers (HTML and broken JSON with code 200) caused an unhandled error.
+3. A damaged report, a damaged cache or a disk error stopped work that had already been paid for.
+4. A very long table cell broke the PDF, and the whole report was lost with it.
+5. The number check rejected correct conclusions. It did not know the publication year that the model sees next to the quote, and it read “[1.36,3.55]” as one number. As a result, the report on semaglutide lost its main answer: 14.9% in 68 weeks.
 
-Также исправлено: невидимые символы в теме доходили до модели, а сообщение о пустом счёте было на английском.
+Two smaller fixes: invisible characters in a topic reached the model, and the message about an empty account was in English.
 
-## Безопасность
+## Security
 
-| Проверка | Результат |
+| Check | Result |
 |---|---|
-| Ключи в файлах, которые попадут в Git | Не найдены. `.env`, `data/`, `logs/` исключены |
-| Ключи в логах и сообщениях об ошибках | Не найдены |
-| Доступ к серверу | Только с этого компьютера (`localhost`) |
-| Чтение чужих файлов через адрес отчёта | Не удалось: номер проверяется по шаблону |
-| Ввод | Длина ограничена, невидимые символы удаляются |
-| Опасный код (`eval`, `pickle`, запуск команд) | Нет |
-| Сырой HTML | Только собственные стили из `ui/assets/`, чужой текст туда не попадает |
-| Известные уязвимости 60 пакетов (OSV) | 2, обе среднего уровня, см. ниже |
+| Keys in files that go to Git | None found. `.env`, `data/` and `logs/` are excluded |
+| Keys in logs and error messages | None found |
+| Access to the server | Only from the same computer (`localhost`) |
+| Reading other files through the report address | Not possible: the number is checked against a pattern |
+| Input | Length is limited, invisible characters are removed |
+| Dangerous code (`eval`, `pickle`, running commands) | None |
+| Raw HTML | Only the project's own styles from `ui/assets/`; outside text never gets there |
+| Known vulnerabilities in 60 packages (OSV) | 2, both moderate, see below |
 
-**Prompt injection.** 30 попыток из 30 не сработали, 4 ложных вывода из 4 отклонены. Проверены 10 простых атак на двух шагах с Haiku и одна на проверке выводов. Это не доказывает защиты от целенаправленной атаки. Главная защита не в модели: текст страниц отделён случайным тегом, у модели нет инструментов, а адреса и цитаты подставляет и сверяет код.
+**Prompt injection.** 30 attempts of 30 failed, and 4 false conclusions of 4 were rejected. Ten simple attacks were tried on the two Haiku steps and one on the conclusion check. This does not prove protection against a determined attack. The main defence is outside the model: page text is isolated by a random tag, the model has no tools, and code inserts addresses and checks quotes.
 
-**Что защита не закрывает:** страница может просто врать. Программа докажет, что цитата на ней есть, но не что она правдива.
+**What the protection does not cover:** a page can simply lie. The program proves that a quote is there, not that it is true.
 
-**Уязвимости:** `pillow` 13.0.0 — функция ImageMath, которую проект не вызывает, исправления пока нет. `pip` 26.1.2 — нужен вредоносный каталог пакетов, исправлено в 26.2.
+**Vulnerabilities.** `pillow` 13.0.0: the ImageMath function, which the project does not use; no fix is available yet. `pip` 26.1.2: requires a malicious package index; fixed in 26.2.
 
-## Стоимость
+## Cost before v1.1
 
-### Измерено
+### Measured
 
-| Глубина | Исследований | Claude, среднее | Разброс | Вызовов Claude | Поисков | Кредитов Tavily |
+| Depth | Runs | Claude, average | Range | Claude calls | Searches | Tavily credits |
 |---|---|---|---|---|---|---|
-| Быстрое | 14 | $0.185 | $0.158–0.217 | 20 | 7 | 8,3 |
-| Глубокое | 1 | $0.323 | — | — | 12 | — |
+| Quick | 14 | $0.185 | $0.158–0.217 | 20 | 7 | 8.3 |
+| Deep | 1 | $0.323 | — | 48 | 12 | 16 |
 
-Отклонённый запрос стоит около $0.012. Медианное время быстрого исследования 109 с при трёх одновременных.
+A rejected question costs about $0.012. The median time of a quick run was 109 s with three running at once.
 
-### Рассчитано
+### Estimated
 
-| | Быстрое | Стандартное | Глубокое |
+| | Quick | Standard | Deep |
 |---|---|---|---|
-| Одно исследование | $0.185 | ≈ $0.25 (сумма шагов по 2–5 темам) | ≈ $0.32 (один замер) |
-| Вызовов Claude (4 + 2 на источник) | 20 | 34 | 48 |
-| 100 исследований, Claude | ≈ $18.5 | ≈ $25 | ≈ $32 |
-| 100 исследований, Tavily сверх 1000 бесплатных кредитов | $0 | ≈ $4 | ≈ $6 |
-| **100 исследований за месяц** | **≈ $19** | **≈ $29** | **≈ $38** |
-| Хватит на $20 в месяц | ≈ 100 | ≈ 75 | ≈ 60 |
+| One run | $0.185 | ≈ $0.25 (sum of steps measured on 2–5 topics) | ≈ $0.32 (one measurement) |
+| 100 runs, Claude | ≈ $18.5 | ≈ $25 | ≈ $32 |
+| 100 runs, Tavily above 1,000 free credits | $0 | ≈ $4 | ≈ $6 |
+| **100 runs in a month** | **≈ $19** | **≈ $29** | **≈ $38** |
 
-### Как снизить
+In v1.1 a quick run costs about $0.28; see the [report](../QUALITY_IMPROVEMENT_REPORT.md#cost).
 
-65% цены — сопоставление, отчёт и проверка на Sonnet. Экономия ниже рассчитана по ценам, влияние на качество не измерено.
+### Ways to reduce it
 
-| Способ | Экономия | Цена вопроса |
+Savings are calculated from prices; their effect on quality has not been measured.
+
+| Way | Saving | Trade-off |
 |---|---|---|
-| Пакетный режим Claude | до 50% | Ответ может идти долго, до суток |
-| План на Haiku | около 15% | План может стать хуже |
-| Кеш поиска | Кредиты Tavily при повторе темы | Уже работает, 7 дней |
-| Продолжение после сбоя | Цена готовых шагов | Нужен этап 3 |
+| Claude batch mode | up to 50% | An answer may take up to a day |
+| Planning on Haiku | about 15% | The plan may get worse |
+| Search cache | Tavily credits when a topic is repeated | Already works, 7 days |
+| Resuming after a failure | The price of finished steps | Needs stage 3 |
 
-Весь проект, включая разработку и эту оценку, израсходовал на Claude около $4.5 по журналу программы.
+## What came next
 
-## Оставшиеся проблемы и план
-
-| № | Проблема | Что сделать | Готово, когда |
-|---|---|---|---|
-| 1 | Шесть запросов не выполнены: нет данных, ложная посылка, простой факт | Пополнить счёт, `python -m evals.run_cases --limit 2` | Все 23 запроса имеют результат |
-| 2 | Исправление проверки чисел не измерено на новых отчётах | Повторить M02, M03, G02 | В резюме M02 есть главное число |
-| 3 | Гипотеза помечается «не подтверждено», хотя ответ есть в соседних доказательствах (E03, G02) | Отдельный шаг связывания гипотез в `evidence.py` | Нет выводов, спорящих с данными отчёта |
-| 4 | Утверждение теряет год, страну или компанию (7 из 56) | Добавить эти поля в `extract` и проверять их | Не менее 95% верных |
-| 5 | Проверка чисел отклоняет единицу измерения «на 1 ТВт·ч» и год в имени «Hirschberg 1998» | Дополнить `numbers_supported` | Выводы G02 проходят |
-| 6 | Четверть источников отвечает на вопросы лишь косвенно | Отсеивать до извлечения, искать замену | Не менее 85% |
-| 7 | Одна работа или страница может попасть в источники с нескольких сайтов (S01, M03) | Удалять дубли по содержанию | В восьмёрке нет повторов |
-| 8 | После сбоя оплаченные шаги теряются | SQLite и продолжение, этап 3 | Повтор не платит за готовое |
-| 9 | План нельзя поправить до поиска | Экран правки плана | Правка меняет поиск |
-| 10 | Оценки ставила модель, не человек | Вручную проверить 50 пар «вывод — цитата» | Известно согласие с судьёй |
-| 11 | Нет автотестов на GitHub | GitHub Actions | Тесты идут при каждом изменении |
-
-Порядок: 1 и 2 сразу после пополнения счёта, затем 3–5 (они прямо влияют на ответ), потом остальное.
+The eleven open problems of this audit became the starting point for the later work. The false “not confirmed”, the loss of context and the coarse evidence scale were handled in v1.1. SQLite, plan editing, automated tests on GitHub and a human review are still open and listed in the [roadmap](ROADMAP.md).

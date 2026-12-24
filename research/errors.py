@@ -1,24 +1,24 @@
-"""Ошибки приложения.
+"""Application errors.
 
-Текст этих ошибок пишется для пользователя, поэтому интерфейс может показать его
-как есть. Технические подробности попадают в лог.
+Their text is written for the user, so the interface may show it as it is.
+Technical details go to the log.
 """
 
 
 class ResearchError(Exception):
-    """Общий предок: `except ResearchError` ловит все ожидаемые ошибки приложения."""
+    """Common ancestor: `except ResearchError` catches every expected application error."""
 
 
 class ConfigError(ResearchError):
-    """Неверная или неполная настройка: нет ключа, опечатка в числе."""
+    """A wrong or incomplete setting: a missing key, a typo in a number."""
 
 
 class InputError(ResearchError):
-    """Пользователь ввёл то, с чем нельзя начать исследование."""
+    """The user entered something research cannot start with."""
 
 
 class TopicError(InputError):
-    """Тема слишком широкая или непонятная. Содержит варианты, как её уточнить."""
+    """The topic is too broad or unclear. Contains suggestions for narrowing it down."""
 
     def __init__(self, message: str, suggestions: list[str]):
         super().__init__(message)
@@ -26,20 +26,20 @@ class TopicError(InputError):
 
 
 class LLMError(ResearchError):
-    """Claude API недоступен или вернул непригодный ответ."""
+    """The Claude API is unavailable or returned an unusable answer."""
 
 
 class SearchError(ResearchError):
-    """Поисковый сервис недоступен или отклонил запрос."""
+    """The search service is unavailable or rejected the request."""
 
 
 class BudgetExceededError(ResearchError):
-    """Исследование достигло лимита расходов."""
+    """The research run reached its spending limit."""
 
 
 class StoppedError(ResearchError):
-    """Пользователь остановил исследование."""
+    """The user stopped the research."""
 
 
 class ExportError(ResearchError):
-    """Отчёт не удалось сохранить в нужном формате."""
+    """The report could not be saved in the required format."""

@@ -1,6 +1,7 @@
-"""Результаты исследования."""
+"""Results of a research run."""
 
 from collections import Counter
+from functools import partial
 
 import pandas as pd
 import streamlit as st
@@ -10,30 +11,28 @@ from research.export.document import (
     RELIABILITY_NAMES,
     STRENGTH_NAMES,
     TYPE_NAMES,
-    format_date,
     source_number,
     with_numbers,
 )
 from research.schemas import Report
-from research.storage import report_file
-from ui.charts import level_bars
-from ui.data import load_report, options_of, repeat
-from ui.render import show_quotes, show_section, strength_badge
-from ui.text import duration, link, plain
+from ui.charts import GROUP, level_bars
+from ui.data import export_file, load_report, options_of, repeat
+from ui.render import AGAINST, FOR, PARTLY, show_quotes, show_section, strength_badge
+from ui.text import duration, language, link, plain, t, texts
 
 SOURCE_TYPES = {
     "official": "Официальный", "academic": "Научный", "analyst": "Аналитика", "media": "СМИ",
     "company": "Компания", "blog": "Блог", "other": "Другое",
 }
-TEXT_WIDTH = 760  # строки длиннее трудно читать
+TEXT_WIDTH = 760  # longer lines are hard to read
 TITLE_WIDTH = 1080
 
 
 def show_header(report: Report, report_id: str) -> None:
     plan, run = report.plan, report.run
     st.title(plain(plan.research_topic), anchor=False, width=TITLE_WIDTH)
-    details = [f"{report.created_at.astimezone():%d.%m.%Y %H:%M}", plan.scope.geography,
-               plan.scope.time_period]
+    details = [texts().date(report.created_at.astimezone(), time=True),
+               texts().assumption(plan.scope.geography), texts().assumption(plan.scope.time_period)]
     if run:
         details += [duration(run.seconds), f"${run.cost_usd:.2f}"]
     st.caption(plain(" · ".join(details)))
@@ -41,131 +40,133 @@ def show_header(report: Report, report_id: str) -> None:
     with st.container(horizontal=True):
         for name, extension, mime in (("PDF", "pdf", "application/pdf"),
                                       ("Markdown", "md", "text/markdown")):
-            data = report_file(report_id, extension)
             st.download_button(
-                name, data or b"", f"research_{report_id}.{extension}", mime,
-                icon=":material/download:", disabled=data is None, on_click="ignore",
-                help=None if data else "Файл не создан, причина записана в logs/app.log.",
+                name, partial(export_file, report_id, extension, language()),
+                f"research_{report_id}.{extension}", mime,
+                icon=":material/download:", on_click="ignore",
             )
-        if st.button("Повторить исследование", icon=":material/replay:"):
+        if st.button(t("Повторить исследование"), icon=":material/replay:"):
             repeat(options_of(report))
 
 
 def show_warnings(report: Report) -> None:
     run = report.run
     if report.notice:
-        st.warning(plain(report.notice))
+        st.warning(plain(texts().note(report.notice)))
     if run and run.warnings:
-        st.warning("\n".join(f"- {plain(w)}" for w in run.warnings), title="Данных не хватает")
+        st.warning("\n".join(f"- {plain(texts().note(w))}" for w in run.warnings), title=t("Данных не хватает"))
 
 
 def show_numbers(report: Report) -> None:
     items = report.analysis.evidence_map
     solid = sum(item.evidence_strength in ("high", "medium") for item in items)
     with st.grid(4, min_column_width=140):
-        st.metric("Источников", len(report.sources))
-        st.metric("Утверждений", len(report.claims),
-                  help="Извлечены из источников, у каждого есть проверенная цитата.")
-        st.metric("Подтверждено", f"{solid} из {len(items)}",
-                  help="Сколько сопоставленных утверждений и гипотез имеют высокую или среднюю "
-                       "доказательность.")
-        st.metric("Спорных", sum(bool(i.contradicting_sources) for i in items),
-                  help="Источники говорят и за, и против.")
+        st.metric(t("Источников"), len(report.sources))
+        st.metric(t("Утверждений"), len(report.claims),
+                  help=t("Извлечены из источников, у каждого есть проверенная цитата."))
+        st.metric(t("Подтверждено"), t("{solid} из {total}", solid=solid, total=len(items)),
+                  help=t("Сколько сопоставленных утверждений и гипотез имеют высокую или среднюю "
+                         "доказательность."))
+        st.metric(t("Спорных"), sum(bool(i.contradicting_sources) for i in items),
+                  help=t("Источники говорят и за, и против."))
 
 
 def show_evidence(report: Report) -> None:
     directions = {q.id: q.direction for q in report.plan.research_questions}
     items = report.analysis.evidence_map
     if not items:
-        st.info("Источники не дали утверждений, которые можно сопоставить.")
+        st.info(t("Источники не дали утверждений, которые можно сопоставить."))
         return
 
-    counts = Counter((directions.get(i.question_id, "Гипотезы"), i.evidence_strength) for i in items)
-    groups = [g for g in [*directions.values(), "Гипотезы"] if any(k[0] == g for k in counts)]
-    st.subheader("Насколько подтверждены направления", anchor=False)
+    names = {key: t(name) for key, name in STRENGTH_NAMES.items()}
+    counts = Counter((directions.get(i.question_id, t("Гипотезы")), i.evidence_strength) for i in items)
+    groups = [g for g in [*directions.values(), t("Гипотезы")] if any(k[0] == g for k in counts)]
+    st.subheader(t("Насколько подтверждены направления"), anchor=False)
     level_bars(
         pd.DataFrame([
-            {"Группа": group} | {n: counts[group, key] for key, n in STRENGTH_NAMES.items()}
+            {GROUP: group} | {n: counts[group, key] for key, n in names.items()}
             for group in dict.fromkeys(groups)
         ]),
-        list(STRENGTH_NAMES.values()),
-        alt="Число утверждений по направлениям и уровню доказательности. Те же данные в таблице",
+        list(names.values()),
+        alt=t("Число утверждений по направлениям и уровню доказательности. Те же данные в таблице"),
     )
 
-    st.subheader("Утверждения и доказательства", anchor=False)
-    levels = st.pills("Доказательность", list(STRENGTH_NAMES), selection_mode="multi",
-                      format_func=STRENGTH_NAMES.get)
-    disputed = st.toggle("Только спорные")
+    st.subheader(t("Утверждения и доказательства"), anchor=False)
+    levels = st.pills(t("Доказательность"), list(STRENGTH_NAMES), selection_mode="multi",
+                      format_func=names.get)
+    disputed = st.toggle(t("Только спорные"))
     shown = [i for i in items if (not levels or i.evidence_strength in levels)
              and (not disputed or i.contradicting_sources)]
     if not shown:
-        st.info("Под такой фильтр ничего не подходит.")
+        st.info(t("Под такой фильтр ничего не подходит."))
         return
     table = pd.DataFrame([
         {
             "№": item.id,
-            "Утверждение": item.claim,
-            "Направление": directions.get(item.question_id, "Гипотеза"),
-            "Тип": TYPE_NAMES[item.claim_type],
-            "Доказательность": STRENGTH_NAMES[item.evidence_strength],
-            "За": len(item.supporting_sources),
-            "Против": len(item.contradicting_sources),
+            t("Утверждение"): item.claim,
+            t("Направление"): directions.get(item.question_id, t("Гипотеза")),
+            t("Тип"): t(TYPE_NAMES[item.claim_type]),
+            t("Доказательность"): names[item.evidence_strength],
+            t("За"): len(item.supporting_sources),
+            t("Против"): len(item.contradicting_sources),
         }
         for item in shown
     ])
-    st.caption("Нажмите на строку, чтобы увидеть цитаты под таблицей.")
+    st.caption(t("Нажмите на строку, чтобы увидеть цитаты под таблицей."))
     event = st.dataframe(
         table, hide_index=True, on_select="rerun", selection_mode="single-cell",
-        height=min(400, 38 + 35 * len(shown)), alt="Утверждения и уровень их доказательности",
-        # Другой фильтр — другая таблица: старый выбор к ней не относится.
+        height=min(400, 38 + 35 * len(shown)), alt=t("Утверждения и уровень их доказательности"),
+        # Another filter means another table: the old selection does not apply to it.
         key=f"evidence_{'-'.join(levels)}_{disputed}",
-        column_config={"Утверждение": st.column_config.TextColumn(width="large")},
+        column_config={t("Утверждение"): st.column_config.TextColumn(width="large")},
     )
     cells = event.selection.cells
     item = shown[cells[0][0] if cells else 0]
     urls = {source_number(s.id): s.url for s in report.sources}
     with st.container(border=True):
         st.markdown(f"**{item.id}\\.** {plain(item.claim)}")
-        st.markdown(f":gray-badge[{TYPE_NAMES[item.claim_type]}] "
+        st.markdown(f":gray-badge[{t(TYPE_NAMES[item.claim_type])}] "
                     f"{strength_badge(item.evidence_strength)}")
-        st.caption(plain(with_numbers(item.explanation)))
-        show_quotes(item.supporting_sources, urls, "За")
-        show_quotes(item.contradicting_sources, urls, "Против")
+        st.caption(plain(with_numbers(texts().note(item.explanation))))
+        show_quotes(item.supporting_sources, urls, FOR)
+        show_quotes(item.contradicting_sources, urls, AGAINST)
+        show_quotes(item.partial_sources, urls, PARTLY)
 
 
 def show_sources(report: Report) -> None:
     sources = report.sources
-    kinds = {s.id: SOURCE_TYPES[s.quality.source_type] if s.quality else "Не оценён"
+    kinds = {s.id: t(SOURCE_TYPES[s.quality.source_type]) if s.quality else t("Не оценён")
              for s in sources}
+    names = {key: t(name) for key, name in RELIABILITY_NAMES.items()}
     counts = Counter((kinds[s.id], s.reliability) for s in sources)
-    st.subheader("Надёжность по типам источников", anchor=False)
+    st.subheader(t("Надёжность по типам источников"), anchor=False)
     level_bars(
         pd.DataFrame([
-            {"Группа": kind} | {n: counts[kind, key] for key, n in RELIABILITY_NAMES.items()}
+            {GROUP: kind} | {n: counts[kind, key] for key, n in names.items()}
             for kind, _ in Counter(kinds.values()).most_common()
         ]),
-        list(RELIABILITY_NAMES.values()),
-        alt="Число источников по типу и надёжности. Те же данные в таблице",
+        list(names.values()),
+        alt=t("Число источников по типу и надёжности. Те же данные в таблице"),
     )
-    st.subheader("Список источников", anchor=False)
-    st.caption("Нажмите на строку, чтобы увидеть оценку источника под таблицей.")
+    st.subheader(t("Список источников"), anchor=False)
+    st.caption(t("Нажмите на строку, чтобы увидеть оценку источника под таблицей."))
     event = st.dataframe(
         pd.DataFrame([
             {
                 "№": source_number(s.id),
-                "Источник": s.title,
-                "Страница": s.url,
-                "Тип": kinds[s.id],
-                "Надёжность": RELIABILITY_NAMES[s.reliability],
-                "Дата": format_date(s.published_date) if s.published_date else "не указана",
+                t("Источник"): s.title,
+                t("Страница"): s.url,
+                t("Тип"): kinds[s.id],
+                t("Надёжность"): names[s.reliability],
+                t("Дата"): texts().iso_date(s.published_date) if s.published_date else t("не указана"),
             }
             for s in sources
         ]),
         hide_index=True, on_select="rerun", selection_mode="single-cell", key="sources",
-        alt="Источники, их тип, надёжность и дата",
+        alt=t("Источники, их тип, надёжность и дата"),
         column_config={
-            "Источник": st.column_config.TextColumn(width="large"),
-            "Страница": st.column_config.LinkColumn(
+            t("Источник"): st.column_config.TextColumn(width="large"),
+            t("Страница"): st.column_config.LinkColumn(
                 display_text=r"https?://(?:www\.)?([^/]+)", width="medium"),
         },
     )
@@ -175,13 +176,13 @@ def show_sources(report: Report) -> None:
     source = sources[cells[0][0] if cells else 0]
     with st.container(border=True):
         st.markdown(f"**{source_number(source.id)}\\.** {link(source.title, source.url)}")
-        st.markdown(f"Надёжность {RELIABILITY_NAMES[source.reliability]}\\. "
-                    f"{plain(with_numbers(source.reliability_reason))}")
-        notes = [f"просмотрено {source.accessed_at.astimezone():%d.%m.%Y}"]
+        st.markdown(f"{t('Надёжность {name}', name=names[source.reliability])}\\. "
+                    f"{plain(texts().reasons(source.reliability_reason))}")
+        notes = [t("просмотрено {day}", day=texts().date(source.accessed_at.astimezone()))]
         if source.quality:
             notes = [n for n in (source.quality.author, source.quality.publisher) if n] + notes
         if source.truncated:
-            notes.append("прочитано не полностью")
+            notes.append(t("прочитано не полностью"))
         st.caption(plain(" · ".join(notes)))
 
 
@@ -189,8 +190,8 @@ report_id = st.query_params.get("id", "")
 try:
     report = load_report(report_id)
 except InputError as error:
-    st.error(str(error))
-    if st.button("Открыть историю", icon=":material/history:"):
+    st.error(texts().note(str(error)))
+    if st.button(t("Открыть историю"), icon=":material/history:"):
         st.switch_page("app_pages/history.py")
     st.stop()
 
@@ -201,15 +202,15 @@ with st.container(key="numbers"):
 show_warnings(report)
 
 findings, evidence, sources, contradictions, limits, overview = st.tabs([
-    "Выводы", "Evidence Mapping", "Источники", "Противоречия", "Ограничения", "Обзор и прогнозы",
+    t("Выводы"), t("Evidence Mapping"), t("Источники"), t("Противоречия"), t("Ограничения"), t("Обзор и прогнозы"),
 ])
 with findings:
-    st.header("Executive Summary", anchor=False)
-    # Таблица с числами из этого раздела уже показана карточками выше.
+    st.header(t("Executive Summary"), anchor=False)
+    # The table of numbers from this section is already shown as tiles above.
     show_section(report, "summary", limit=-2, margin_quotes=True)
-    st.header("Key Findings", anchor=False)
+    st.header(t("Key Findings"), anchor=False)
     show_section(report, "key_findings", margin_quotes=True)
-    st.header("Финальные выводы", anchor=False)
+    st.header(t("Финальные выводы"), anchor=False)
     show_section(report, "conclusions", margin_quotes=True)
 with evidence:
     show_evidence(report)
@@ -220,7 +221,7 @@ with contradictions, st.container(width=TEXT_WIDTH):
 with limits, st.container(width=TEXT_WIDTH):
     show_section(report, "limitations")
 with overview, st.container(width=TEXT_WIDTH):
-    st.header("Обзор темы", anchor=False)
+    st.header(t("Обзор темы"), anchor=False)
     show_section(report, "overview")
-    st.header("Прогнозы", anchor=False)
+    st.header(t("Прогнозы"), anchor=False)
     show_section(report, "outlook")

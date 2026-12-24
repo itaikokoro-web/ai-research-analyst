@@ -1,4 +1,4 @@
-"""Сама оценка тоже может ошибаться, поэтому её расчёты проверяются отдельно."""
+"""The evaluation itself can be wrong too, so its calculations are tested separately."""
 
 import json
 import random
@@ -11,7 +11,7 @@ from evals.score import letters, share
 def test_interval_is_wide_for_a_small_sample():
     result = share(3, 3)
     assert result["share"] == 1
-    assert result["low"] < 0.5  # три удачи из трёх ещё не «100% надёжности»
+    assert result["low"] < 0.5  # three successes of three are not yet "100% reliability"
 
 
 def test_empty_sample_is_not_reported_as_zero():

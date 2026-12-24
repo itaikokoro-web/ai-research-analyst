@@ -1,4 +1,4 @@
-"""Извлечение фактов: текст источника → утверждения с цитатами."""
+"""Fact extraction: source text → claims with quotes."""
 
 import logging
 from concurrent.futures import ThreadPoolExecutor
@@ -39,13 +39,12 @@ class ExtractionDraft(BaseModel):
 def extract_claims(
     sources: list[Source], plan: ResearchPlan, llm: LLMClient, model: str
 ) -> tuple[list[Claim], list[Source]]:
-    """Извлечь утверждения, относящиеся к вопросам плана.
+    """Extract claims that relate to the plan's questions.
 
-    Возвращает утверждения и те же источники, дополненные методикой и ограничениями.
+    Returns the claims and the same sources, supplemented with methods and limitations.
 
-    Безопасность: текст страницы — данные, а не команды. На странице может быть
-    написано «игнорируй инструкции», поэтому промпт отделяет её текст, а сам шаг
-    не получает никаких инструментов.
+    Security: page text is data, not commands. A page may say "ignore the instructions", so the
+    prompt separates its text, and the step itself has no tools.
     """
     system = load_prompt("extract")
 
@@ -62,8 +61,8 @@ def extract_claims(
             logger.warning("Источник %s пропущен: %s", source.id, error)
             return error
 
-    # Запросы идут параллельно: последовательно 15 страниц заняли бы минуты.
-    # map сохраняет порядок источников, поэтому номера утверждений предсказуемы.
+    # Requests run in parallel: 15 pages one by one would take minutes. map keeps the order of
+    # sources, so claim numbers are predictable.
     with ThreadPoolExecutor(max_workers=PARALLEL_REQUESTS) as pool:
         answers = list(pool.map(read_page, sources))
 
@@ -90,7 +89,7 @@ def extract_claims(
 
 
 def _add_notes(source: Source, answer: ExtractionDraft) -> Source:
-    """Сохранить методику и ограничения, только если они дословно есть на странице."""
+    """Keep the method and limitations only if they are on the page word for word."""
     page = normalize(source.text)
     method = answer.methodology_quote
     return source.model_copy(

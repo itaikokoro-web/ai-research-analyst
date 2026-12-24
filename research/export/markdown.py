@@ -1,4 +1,4 @@
-"""Документ → Markdown."""
+"""Document → Markdown."""
 
 import re
 
@@ -13,22 +13,24 @@ from research.export.document import (
     Table,
     statement_notes,
 )
+from research.i18n import Texts
 
 
 def to_markdown(document: Document) -> str:
     urls = {b.number: b.url for b in document.blocks if isinstance(b, Reference)}
-    parts = [f"# {_escape(document.title)}", f"Аналитический отчёт · {document.date}"]
+    t = Texts(document.language)
+    parts = [f"# {_escape(document.title)}", f"{t('Аналитический отчёт')} · {document.date}"]
     if document.notice:
         parts.append(f"> **{_escape(document.notice)}**")
     parts.append("\n".join(f"- **{name}:** {_escape(value)}" for name, value in document.facts))
 
     sections = [b.text for b in document.blocks if isinstance(b, Heading) and b.level == 1]
-    parts.append("**Содержание**\n\n" + "\n".join(f"- {_escape(title)}" for title in sections))
-    parts += [_render(block, urls) for block in document.blocks]
+    parts.append(f"**{t('Содержание')}**\n\n" + "\n".join(f"- {_escape(title)}" for title in sections))
+    parts += [_render(block, urls, t) for block in document.blocks]
     return "\n\n".join(parts) + "\n"
 
 
-def _render(block, urls: dict[int, str]) -> str:
+def _render(block, urls: dict[int, str], t: Texts) -> str:
     match block:
         case Heading():
             return f"{'#' * (block.level + 1)} {_escape(block.text)}"
@@ -41,11 +43,11 @@ def _render(block, urls: dict[int, str]) -> str:
             text = f"{_escape(block.text)} {links}".rstrip()
             if block.contradicting:
                 against = " ".join(_citation(number, urls) for number in block.contradicting)
-                text += f" (против: {against})"
-            return f"- {text}<br>\n  <sub>{_escape(statement_notes(block))}</sub>"
+                text += f" ({t('против')}: {against})"
+            return f"- {text}<br>\n  <sub>{_escape(statement_notes(block, t.language))}</sub>"
         case Quote():
-            label = f"**{block.label}:** " if block.label else ""
-            return f"> {label}«{_escape(block.text)}» {_citation(block.source, urls)}"
+            label = f"**{t(block.label)}:** " if block.label else ""
+            return f"> {label}{t.quote(_escape(block.text))} {_citation(block.source, urls)}"
         case Table():
             lines = [block.header, ["---"] * len(block.header), *block.rows]
             return "\n".join(
@@ -63,7 +65,7 @@ def _citation(number: int, urls: dict[int, str]) -> str:
 
 
 def _url(url: str) -> str:
-    """Скобки и пробелы в адресе оборвали бы ссылку."""
+    """Brackets and spaces in an address would break the link."""
     for char, code in ((" ", "%20"), ("(", "%28"), (")", "%29"), ("<", "%3C"), (">", "%3E")):
         url = url.replace(char, code)
     return url
@@ -74,7 +76,7 @@ def _cell(text: str) -> str:
 
 
 def _escape(text: str) -> str:
-    """Текст со страниц не должен стать разметкой: ссылкой, картинкой или тегом."""
+    """Text from pages must not become markup: a link, an image or a tag."""
     text = " ".join(text.split())
     text = re.sub(r"([\\`*_\[\]|~])", r"\\\1", text).replace("&", "&amp;")
     return text.replace("<", "&lt;").replace(">", "&gt;")

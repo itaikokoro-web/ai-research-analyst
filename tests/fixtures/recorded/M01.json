@@ -1,0 +1,1397 @@
+{
+ "case": "M01",
+ "model": "claude-sonnet-5-6",
+ "plan": {
+  "research_topic": "Помогает ли приём витамина D предотвращать острые респираторные инфекции",
+  "scope": {
+   "geography": "Весь мир (предположение)",
+   "time_period": "2007–2026 годы (предположение)",
+   "industry": "Здравоохранение, профилактическая медицина и нутрициология (предположение)"
+  },
+  "research_questions": [
+   {
+    "id": "Q1",
+    "direction": "Общий эффект",
+    "text": "Как приём витамина D по сравнению с плацебо влияет на риск острых респираторных инфекций по данным рандомизированных исследований и метаанализов?"
+   },
+   {
+    "id": "Q2",
+    "direction": "Группы населения",
+    "text": "Различается ли эффект витамина D в зависимости от исходного уровня 25(OH)D, возраста и состояния здоровья участников?"
+   },
+   {
+    "id": "Q3",
+    "direction": "Режим приёма",
+    "text": "Как доза, частота и длительность приёма витамина D связаны с его профилактическим эффектом в отношении респираторных инфекций?"
+   },
+   {
+    "id": "Q4",
+    "direction": "Доводы против",
+    "text": "Какие крупные исследования не обнаружили профилактического эффекта витамина D и какие ограничения, включая публикационное смещение и вред высоких доз, выявлены в доказательной базе?"
+   },
+   {
+    "id": "Q5",
+    "direction": "Клинические рекомендации",
+    "text": "Рекомендуют ли международные и национальные организации здравоохранения принимать витамин D для профилактики острых респираторных инфекций?"
+   }
+  ],
+  "search_queries": [
+   {
+    "question_id": "Q1",
+    "query": "vitamin D respiratory infections meta-analysis",
+    "domains": [
+     "pubmed.ncbi.nlm.nih.gov",
+     "thelancet.com",
+     "cochranelibrary.com",
+     "bmj.com"
+    ]
+   },
+   {
+    "question_id": "Q2",
+    "query": "vitamin D deficiency respiratory infection subgroup",
+    "domains": [
+     "pubmed.ncbi.nlm.nih.gov",
+     "thelancet.com",
+     "jamanetwork.com",
+     "bmj.com"
+    ]
+   },
+   {
+    "question_id": "Q1",
+    "query": "vitamin D supplementation acute respiratory infections meta-analysis randomised controlled trials",
+    "domains": []
+   },
+   {
+    "question_id": "Q2",
+    "query": "vitamin D respiratory infection subgroup baseline 25(OH)D deficiency age individual participant data",
+    "domains": []
+   },
+   {
+    "question_id": "Q3",
+    "query": "vitamin D daily versus bolus dose respiratory infection prevention",
+    "domains": []
+   },
+   {
+    "question_id": "Q4",
+    "query": "vitamin D large randomised trial no effect respiratory infections COVID-19",
+    "domains": []
+   },
+   {
+    "question_id": "Q5",
+    "query": "vitamin D guideline prevention acute respiratory infections recommendation WHO NICE SACN",
+    "domains": []
+   }
+  ],
+  "preferred_source_types": [
+   "Систематические обзоры и метаанализы рандомизированных исследований, включая анализ индивидуальных данных участников",
+   "Крупные двойные слепые плацебо-контролируемые исследования в рецензируемых журналах",
+   "Клинические рекомендации и экспертные заключения ВОЗ, NICE, SACN, EFSA и Endocrine Society",
+   "Справочные материалы NIH Office of Dietary Supplements о дозах и безопасности",
+   "Регистрационные записи клинических испытаний, включая ещё не опубликованные результаты"
+  ],
+  "key_metrics": [
+   {
+    "hypothesis": "Приём витамина D снижает долю людей, перенёсших хотя бы одну острую респираторную инфекцию",
+    "metric": "Отношение шансов или относительный риск против плацебо с 95% доверительным интервалом; абсолютная разница риска в процентных пунктах"
+   },
+   {
+    "hypothesis": "Эффект сильнее у людей с исходным дефицитом витамина D",
+    "metric": "Отношение шансов инфекции в подгруппах по уровню 25(OH)D (нмоль/л) и тест взаимодействия (p)"
+   },
+   {
+    "hypothesis": "Ежедневный приём умеренных доз эффективнее редких крупных болюсных доз",
+    "metric": "Отношения шансов инфекции по дозам (МЕ в сутки) и частоте приёма с 95% доверительными интервалами"
+   },
+   {
+    "hypothesis": "Витамин D сокращает тяжесть или длительность респираторных инфекций",
+    "metric": "Разница в длительности симптомов (дни), относительный риск госпитализации"
+   },
+   {
+    "hypothesis": "Наблюдаемый эффект завышен из-за публикационного смещения и малых исследований",
+    "metric": "Асимметрия воронкообразного графика, тест Эггера (p), отношение шансов только в крупных исследованиях с низким риском смещения"
+   }
+  ],
+  "potential_biases": [
+   "Производители и продавцы добавок заинтересованы в преувеличении пользы витамина D",
+   "Малые исследования с положительным результатом публикуются чаще, чем с нулевым",
+   "Связь низкого уровня витамина D с инфекциями в наблюдательных исследованиях может объясняться возрастом, болезнями, ожирением и малым пребыванием на солнце",
+   "Инфекции часто определяют по самоотчётам без лабораторного подтверждения, а критерии исходов различаются между исследованиями",
+   "Участники групп плацебо могут самостоятельно принимать витамин D, а в выборках часто мало людей с выраженным дефицитом",
+   "Пороговые значения дефицита и методы измерения 25(OH)D различаются"
+  ]
+ },
+ "sources": [
+  {
+   "id": "S1",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/23815596",
+   "site": "pubmed.ncbi.nlm.nih.gov",
+   "title": "Vitamin D supplementation and risk of respiratory tract infections: a meta-analysis of randomized controlled trials.",
+   "text": "",
+   "accessed_at": "2026-12-24T09:48:27.142630Z",
+   "truncated": false,
+   "published_date": "2013-07-02",
+   "quality": {
+    "source_type": "academic",
+    "is_primary": true,
+    "publisher": "Scandinavian journal of infectious diseases",
+    "publisher_reputation": "recognized",
+    "author": "Song Mao, Songming Huang",
+    "evidence_quote": "RCTs regarding the association between vitamin D supplementation and the risk of RTIs were identified by searching PubMed, Embase, and Cochrane databases through January 2013.",
+    "commercial_interest": false,
+    "relevance": "high"
+   },
+   "reliability": "high",
+   "reliability_reason": "за: первичный источник, известный издатель, указан автор, видно, чем подтверждены данные; против: старше 3 лет",
+   "methodology_quote": "RCTs regarding the association between vitamin D supplementation and the risk of RTIs were identified by searching PubMed, Embase, and Cochrane databases through January 2013.",
+   "limitation_quotes": []
+  },
+  {
+   "id": "S2",
+   "url": "https://bmjopen.bmj.com/content/9/5/e027666",
+   "site": "bmjopen.bmj.com",
+   "title": "Importance of vitamin D in acute and critically ill children with subgroup analyses of sepsis and respiratory tract infections: a systematic review and meta-analysis | BMJ Open",
+   "text": "",
+   "accessed_at": "2026-12-24T09:48:27.142630Z",
+   "truncated": false,
+   "published_date": "2019-05-01",
+   "quality": {
+    "source_type": "academic",
+    "is_primary": true,
+    "publisher": "BMJ Open",
+    "publisher_reputation": "recognized",
+    "author": null,
+    "evidence_quote": "PubMed, OVID, Google Scholar and the Cochrane Library searched until 21 December 2018",
+    "commercial_interest": false,
+    "relevance": "partial"
+   },
+   "reliability": "medium",
+   "reliability_reason": "за: первичный источник, известный издатель, видно, чем подтверждены данные; против: автор не указан, старше 3 лет, отвечает на вопросы лишь частично",
+   "methodology_quote": null,
+   "limitation_quotes": []
+  },
+  {
+   "id": "S3",
+   "url": "https://www.mdpi.com/2072-6643/14/6/1144",
+   "site": "mdpi.com",
+   "title": "Efficacy of Vitamin D Supplements in Treatment of Acute Respiratory Infection: A Meta-Analysis for Randomized Controlled Trials",
+   "text": "",
+   "accessed_at": "2026-12-24T09:48:27.142630Z",
+   "truncated": false,
+   "published_date": null,
+   "quality": {
+    "source_type": "academic",
+    "is_primary": true,
+    "publisher": "MDPI",
+    "publisher_reputation": "recognized",
+    "author": null,
+    "evidence_quote": "PubMed, EMBASE, and the Cochrane Library were searched for relevant articles in June 2021.",
+    "commercial_interest": false,
+    "relevance": "partial"
+   },
+   "reliability": "medium",
+   "reliability_reason": "за: первичный источник, известный издатель, видно, чем подтверждены данные; против: автор не указан, дата неизвестна, отвечает на вопросы лишь частично",
+   "methodology_quote": "PubMed, EMBASE, and the Cochrane Library were searched for relevant articles in June 2021.",
+   "limitation_quotes": []
+  },
+  {
+   "id": "S4",
+   "url": "https://holisticnutrition.us/blogs/research-studies/vitamin-d-and-respiratory-infection-what-meta-analyses-reveal-about-immune-defense",
+   "site": "holisticnutrition.us",
+   "title": "Vitamin D and Respiratory Infection: What Meta-Analyses Reveal About I – Holistic Nutrition",
+   "text": "",
+   "accessed_at": "2026-12-24T09:48:27.142630Z",
+   "truncated": false,
+   "published_date": "2026-07-24",
+   "quality": {
+    "source_type": "blog",
+    "is_primary": false,
+    "publisher": "Holistic Nutrition",
+    "publisher_reputation": "unknown",
+    "author": null,
+    "evidence_quote": "The landmark 2017 BMJ meta-analysis by Martineau and colleagues aggregated individual participant data from 25 trials encompassing 10,933 participants across 14 countries.",
+    "commercial_interest": true,
+    "relevance": "high"
+   },
+   "reliability": "low",
+   "reliability_reason": "за: свежая публикация, видно, чем подтверждены данные; против: пересказывает чужие данные, издатель малоизвестен, автор не указан, коммерческая заинтересованность",
+   "methodology_quote": null,
+   "limitation_quotes": []
+  },
+  {
+   "id": "S5",
+   "url": "https://www.who.int/tools/elena/commentary/vitamind-pneumonia-children",
+   "site": "who.int",
+   "title": "Vitamin D for prevention of respiratory tract infections",
+   "text": "",
+   "accessed_at": "2026-12-24T09:48:27.142630Z",
+   "truncated": false,
+   "published_date": null,
+   "quality": {
+    "source_type": "official",
+    "is_primary": false,
+    "publisher": null,
+    "publisher_reputation": "unknown",
+    "author": null,
+    "evidence_quote": "Bergman et al. (10) included 11 randomized placebo-controlled trials with 5660 individuals (average age was 16 years, ranging from 6 months to 75 years).",
+    "commercial_interest": false,
+    "relevance": "high"
+   },
+   "reliability": "low",
+   "reliability_reason": "за: видно, чем подтверждены данные; против: пересказывает чужие данные, издатель малоизвестен, автор не указан, дата неизвестна",
+   "methodology_quote": null,
+   "limitation_quotes": []
+  },
+  {
+   "id": "S6",
+   "url": "https://sciencebasedmedicine.org/vitamin-d-for-the-prevention-of-covid-19-a-randomized-controlled-trial",
+   "site": "sciencebasedmedicine.org",
+   "title": "Vitamin D for the prevention of COVID-19: A randomized controlled trial | Science-Based Medicine",
+   "text": "",
+   "accessed_at": "2026-12-24T09:48:27.142630Z",
+   "truncated": false,
+   "published_date": "2022-03-31",
+   "quality": {
+    "source_type": "blog",
+    "is_primary": false,
+    "publisher": "Science-Based Medicine",
+    "publisher_reputation": "unknown",
+    "author": null,
+    "evidence_quote": "6,200 patients were assessed as eligible, and randomized (1:1:2) as follows:",
+    "commercial_interest": false,
+    "relevance": "high"
+   },
+   "reliability": "low",
+   "reliability_reason": "за: видно, чем подтверждены данные; против: пересказывает чужие данные, издатель малоизвестен, автор не указан, старше 3 лет",
+   "methodology_quote": "This was a three-arm, parallel, open label study.",
+   "limitation_quotes": []
+  },
+  {
+   "id": "S7",
+   "url": "https://hospitalpharmacyeurope.com/clinical-zones/respiratory/vitamin-d-for-covid-19-nice-evidence-review-summary",
+   "site": "hospitalpharmacyeurope.com",
+   "title": "Vitamin D for COVID-19: NICE evidence review summary - Hospital Pharmacy EuropeHospital Pharmacy Europe",
+   "text": "",
+   "accessed_at": "2026-12-24T09:48:27.142630Z",
+   "truncated": false,
+   "published_date": "2020-07-01",
+   "quality": {
+    "source_type": "media",
+    "is_primary": false,
+    "publisher": "Hospital Pharmacy Europe",
+    "publisher_reputation": "unknown",
+    "author": null,
+    "evidence_quote": "The study by D’Avolio et al4 examined differences in vitamin D levels among those testing positive vs negative for COVID-19.",
+    "commercial_interest": false,
+    "relevance": "high"
+   },
+   "reliability": "low",
+   "reliability_reason": "за: видно, чем подтверждены данные; против: пересказывает чужие данные, издатель малоизвестен, автор не указан, старше 3 лет",
+   "methodology_quote": null,
+   "limitation_quotes": []
+  },
+  {
+   "id": "S8",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/35215468",
+   "site": "pubmed.ncbi.nlm.nih.gov",
+   "title": "Efficacy of Vitamin D Supplements in Prevention of Acute Respiratory Infection: A Meta-Analysis for Randomized Controlled Trials.",
+   "text": "",
+   "accessed_at": "2026-12-24T09:48:27.142630Z",
+   "truncated": false,
+   "published_date": "2022-02-15",
+   "quality": {
+    "source_type": "academic",
+    "is_primary": true,
+    "publisher": "Nutrients",
+    "publisher_reputation": "recognized",
+    "author": "Hae-Eun Cho, Seung-Kwon Myung, Herim Cho",
+    "evidence_quote": "We searched PubMed, EMBASE, and the Cochrane Library in June 2021.",
+    "commercial_interest": false,
+    "relevance": "high"
+   },
+   "reliability": "high",
+   "reliability_reason": "за: первичный источник, известный издатель, указан автор, видно, чем подтверждены данные; против: старше 3 лет",
+   "methodology_quote": "We investigated these efficacy results by using a meta-analysis of RCTs. We searched PubMed, EMBASE, and the Cochrane Library in June 2021.",
+   "limitation_quotes": []
+  }
+ ],
+ "claims": [
+  {
+   "id": "C1",
+   "source_id": "S1",
+   "question_id": "Q1",
+   "statement": "Объединённый относительный риск респираторных инфекций при приёме витамина D по сравнению с контрольными группами составил 0.98 (95% доверительный интервал 0.93-1.03, p = 0.45).",
+   "quote": "The pooled relative risk (RR) for subjects administered with vitamin D compared with control groups was 0.98 (95% confidence interval 0.93-1.03, p = 0.45).",
+   "type": "fact",
+   "data_period": null,
+   "original_source": null,
+   "figures": [
+    "0.98",
+    "0.93-1.03",
+    "p = 0.45"
+   ],
+   "dates": [],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "study"
+  },
+  {
+   "id": "C2",
+   "source_id": "S1",
+   "question_id": "Q1",
+   "statement": "Авторы заключили, что их результаты не поддерживают рутинное применение добавок витамина D для профилактики респираторных инфекций у здоровых людей.",
+   "quote": "Our findings do not support the routine use of vitamin D supplementation for RTI prevention in healthy populations.",
+   "type": "opinion",
+   "data_period": null,
+   "original_source": null,
+   "figures": [],
+   "dates": [],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "study"
+  },
+  {
+   "id": "C3",
+   "source_id": "S1",
+   "question_id": "Q2",
+   "statement": "Метарегрессия показала почти никакого влияния возраста, схемы дозирования витамина D и длительности наблюдения на относительный риск инфекций.",
+   "quote": "Meta-regression analyses showed almost no impact on the RR of age, vitamin D dosing regimen, and length of follow-up.",
+   "type": "fact",
+   "data_period": null,
+   "original_source": null,
+   "figures": [],
+   "dates": [],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "study"
+  },
+  {
+   "id": "C4",
+   "source_id": "S1",
+   "question_id": "Q4",
+   "statement": "Признаков публикационного смещения в метаанализе не обнаружено.",
+   "quote": "No evidence of publication bias was observed.",
+   "type": "fact",
+   "data_period": null,
+   "original_source": null,
+   "figures": [],
+   "dates": [],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "study"
+  },
+  {
+   "id": "C5",
+   "source_id": "S3",
+   "question_id": "Q1",
+   "statement": "В подгруппе высококачественных рандомизированных исследований значимого эффекта добавок витамина D не выявлено (RR = 1,02; 95% ДИ 0,98–1,06).",
+   "quote": "In the subgroup meta-analysis of high-quality RCTs, no significant efficacy of vitamin D supplements was found (RR = 1.02; 95% CI, 0.98–1.06; I2= 24.0%).",
+   "type": "fact",
+   "data_period": null,
+   "original_source": null,
+   "figures": [
+    "RR = 1.02",
+    "95% CI, 0.98–1.06"
+   ],
+   "dates": [],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "study"
+  },
+  {
+   "id": "C6",
+   "source_id": "S3",
+   "question_id": "Q4",
+   "statement": "В воронкообразном графике метаанализа наблюдалось смещение публикаций.",
+   "quote": "Publication bias was observed in the funnel plot.",
+   "type": "fact",
+   "data_period": null,
+   "original_source": null,
+   "figures": [],
+   "dates": [],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "study"
+  },
+  {
+   "id": "C7",
+   "source_id": "S3",
+   "question_id": "Q4",
+   "statement": "Воронкообразный график Бегга показал асимметрию во всех 18 исследованиях, а тест Эггера дал P для смещения 0,027.",
+   "quote": "The Begg’s funnel plot showed asymmetry in all the 18 trials, and the Egger’s test showed that P for bias was 0.027 (Figure 3).",
+   "type": "fact",
+   "data_period": null,
+   "original_source": null,
+   "figures": [
+    "0.027"
+   ],
+   "dates": [],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "study"
+  },
+  {
+   "id": "C8",
+   "source_id": "S4",
+   "question_id": "Q1",
+   "statement": "Приём витамина D в целом защищал от острых респираторных инфекций и был безопасным.",
+   "quote": "Vitamin D supplementation was safe and it protected against acute respiratory tract infection overall.",
+   "type": "fact",
+   "data_period": null,
+   "original_source": "Martineau et al., BMJ",
+   "figures": [],
+   "dates": [],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "retelling"
+  },
+  {
+   "id": "C9",
+   "source_id": "S4",
+   "question_id": "Q1",
+   "statement": "Общее снижение доли участников с хотя бы одной острой респираторной инфекцией составило 12% (скорректированное OR 0.88, 95% ДИ 0.81–0.96).",
+   "quote": "reported an overall 12% reduction in the proportion of participants experiencing at least one ARTI (adjusted OR 0.88, 95% CI 0.81–0.96",
+   "type": "fact",
+   "data_period": null,
+   "original_source": "Martineau et al., BMJ",
+   "figures": [
+    "12%",
+    "0.88",
+    "0.81–0.96"
+   ],
+   "dates": [],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "retelling"
+  },
+  {
+   "id": "C10",
+   "source_id": "S4",
+   "question_id": "Q1",
+   "statement": "Кохрейновский обзор сообщил о числе пациентов, которых нужно лечить (NNT), равном 33, чтобы предотвратить одну острую респираторную инфекцию в общей популяции.",
+   "quote": "A 2020 Cochrane review corroborated the protective effect, reporting a number needed to treat (NNT) of 33 to prevent one ARTI in the general population",
+   "type": "fact",
+   "data_period": null,
+   "original_source": "Cochrane review",
+   "figures": [
+    "33"
+   ],
+   "dates": [
+    "2020"
+   ],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "retelling"
+  },
+  {
+   "id": "C11",
+   "source_id": "S4",
+   "question_id": "Q2",
+   "statement": "У участников с исходной концентрацией 25(OH)D 25–49,9 нмоль/л снижение риска составило 25% (скорректированное OR 0.75, 95% ДИ 0.60–0.95).",
+   "quote": "those with baseline concentrations of 25–49.9 nmol/L (10–19.9 ng/mL) saw a 25% reduction (adjusted OR 0.75, 95% CI 0.60–0.95)",
+   "type": "fact",
+   "data_period": null,
+   "original_source": "Martineau et al., BMJ",
+   "figures": [
+    "25–49.9 nmol/L",
+    "25%",
+    "0.75",
+    "0.60–0.95"
+   ],
+   "dates": [],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "retelling"
+  },
+  {
+   "id": "C12",
+   "source_id": "S4",
+   "question_id": "Q2",
+   "statement": "У участников с исходной концентрацией 25(OH)D ≥50 нмоль/л статистически значимой пользы не выявлено.",
+   "quote": "No statistically significant benefit emerged in participants with baseline 25(OH)D ≥50 nmol/L (≥20 ng/mL)",
+   "type": "fact",
+   "data_period": null,
+   "original_source": "Martineau et al., BMJ",
+   "figures": [
+    "50 nmol/L",
+    "20 ng/mL"
+   ],
+   "dates": [],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "retelling"
+  },
+  {
+   "id": "C13",
+   "source_id": "S4",
+   "question_id": "Q3",
+   "statement": "Ежедневный или еженедельный приём давал статистически значимую защиту (скорректированное OR 0.81, 95% ДИ 0.72–0.91).",
+   "quote": "Daily or weekly supplementation yielded significant protection (adjusted OR 0.81, 95% CI 0.72–0.91)",
+   "type": "fact",
+   "data_period": null,
+   "original_source": "Martineau et al., BMJ",
+   "figures": [
+    "0.81",
+    "0.72–0.91"
+   ],
+   "dates": [],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "retelling"
+  },
+  {
+   "id": "C14",
+   "source_id": "S4",
+   "question_id": "Q3",
+   "statement": "Болюсные режимы (высокие дозы раз в месяц или реже) не показали статистически значимой пользы (скорректированное OR 1.00, 95% ДИ 0.86–1.16).",
+   "quote": "bolus regimens (monthly or less frequent high doses) showed no statistically significant benefit (adjusted OR 1.00, 95% CI 0.86–1.16)",
+   "type": "fact",
+   "data_period": null,
+   "original_source": "Martineau et al., BMJ",
+   "figures": [
+    "1.00",
+    "0.86–1.16"
+   ],
+   "dates": [],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "retelling"
+  },
+  {
+   "id": "C15",
+   "source_id": "S4",
+   "question_id": "Q4",
+   "statement": "При изученных дозах признаков вреда не выявлено, частота нежелательных явлений статистически не отличалась от плацебо.",
+   "quote": "No evidence of harm emerged at the supplementation doses studied (typically 400–4000 IU daily), and adverse event rates were statistically indistinguishable from placebo.",
+   "type": "fact",
+   "data_period": null,
+   "original_source": null,
+   "figures": [
+    "400–4000 IU"
+   ],
+   "dates": [],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "retelling"
+  },
+  {
+   "id": "C16",
+   "source_id": "S5",
+   "question_id": "Q1",
+   "statement": "Приём витамина D значимо снижал риск хотя бы одной острой респираторной инфекции (OR 0.88).",
+   "quote": "Overall, there was a significant beneficial effect of vitamin D supplementation in decreasing the risk of experiencing at least one acute respiratory tract infection (OR 0.88; 95% CI: 0.81, 0.96; P=0.003).",
+   "type": "fact",
+   "data_period": null,
+   "original_source": "Martineau et al., 2017",
+   "figures": [
+    "OR 0.88",
+    "95% CI: 0.81, 0.96",
+    "P=0.003"
+   ],
+   "dates": [],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "retelling"
+  },
+  {
+   "id": "C17",
+   "source_id": "S5",
+   "question_id": "Q1",
+   "statement": "Эпизодов респираторных инфекций при приёме витамина D было значимо меньше, чем в контрольной группе (OR=0.58).",
+   "quote": "The reduction of episodes of respiratory tract infections was significantly lower in vitamin D supplementation group compared to the control group (OR=0.58; 95% CI: 0.42, 0.81; p=0.001).",
+   "type": "fact",
+   "data_period": null,
+   "original_source": "Charan et al., 2012",
+   "figures": [
+    "OR=0.58",
+    "95% CI: 0.42, 0.81",
+    "p=0.001"
+   ],
+   "dates": [],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "retelling"
+  },
+  {
+   "id": "C18",
+   "source_id": "S5",
+   "question_id": "Q2",
+   "statement": "Защитный эффект витамина D наблюдался у детей 1–16 лет (OR 0.60).",
+   "quote": "this protective effect was seen in children 1–16 years (OR 0.60; 95% CI: 0.46, 0.77",
+   "type": "fact",
+   "data_period": null,
+   "original_source": "Martineau et al., 2017",
+   "figures": [
+    "OR 0.60",
+    "95% CI: 0.46, 0.77"
+   ],
+   "dates": [],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "retelling"
+  },
+  {
+   "id": "C19",
+   "source_id": "S5",
+   "question_id": "Q3",
+   "statement": "Защитный эффект витамина D был сильнее в исследованиях с ежедневными однократными дозами 300-2000 IU/day (OR 0.51).",
+   "quote": "the protective effect of vitamin D was greater in studies using daily single doses (300-2000 IU/day) (OR 0.51; 95% CI: 0.39, 0.67)",
+   "type": "fact",
+   "data_period": null,
+   "original_source": "Bergman et al., 2013",
+   "figures": [
+    "300-2000 IU/day",
+    "OR 0.51",
+    "95% CI: 0.39, 0.67"
+   ],
+   "dates": [],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": "при больших дозах OR 0.86 незначим; выявлены гетерогенность и публикационный сдвиг",
+   "basis": "retelling"
+  },
+  {
+   "id": "C20",
+   "source_id": "S5",
+   "question_id": "Q3",
+   "statement": "Защитный эффект витамина D наблюдался у тех, кто не получал болюсных доз (OR 0.81).",
+   "quote": "This protective effect was seen in those not receiving bolus doses (OR 0.81; 95% CI: 0.72, 0.91)",
+   "type": "fact",
+   "data_period": null,
+   "original_source": "Martineau et al., 2017",
+   "figures": [
+    "OR 0.81",
+    "95% CI: 0.72, 0.91"
+   ],
+   "dates": [],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "retelling"
+  },
+  {
+   "id": "C21",
+   "source_id": "S5",
+   "question_id": "Q4",
+   "statement": "Частота эпизодов пневмонии при приёме витамина D была сопоставима с контрольной группой по данным двух исследований.",
+   "quote": "Pneumonia episodes (two trials reported this) were similar between those supplemented with vitamin D compared to controls",
+   "type": "fact",
+   "data_period": null,
+   "original_source": "Yakoob et al., 2016",
+   "figures": [],
+   "dates": [],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": "в афганском исследовании повторные эпизоды пневмонии выше (RR 1.69)",
+   "basis": "retelling"
+  },
+  {
+   "id": "C22",
+   "source_id": "S5",
+   "question_id": "Q4",
+   "statement": "В некоторых исследованиях большие болюсные дозы витамина D повышали риск нежелательных исходов, например пневмонии.",
+   "quote": "In fact, studies have shown that large boluses may in some cases increase the risk of adverse outcomes, such as increased risk of pneumonia",
+   "type": "fact",
+   "data_period": null,
+   "original_source": null,
+   "figures": [],
+   "dates": [],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": "страница пишет «может в некоторых случаях» повышать риск, а не «повышает»",
+   "basis": "retelling"
+  },
+  {
+   "id": "C23",
+   "source_id": "S6",
+   "question_id": "Q1",
+   "statement": "В исследовании CORONAVIT между группами не было статистически значимых различий в доле участников с хотя бы одной подтверждённой острой респираторной инфекцией.",
+   "quote": "There were no statistically significant differences between the group in terms of the proportion who experienced at least one confirmed acute respiratory infection.",
+   "type": "fact",
+   "data_period": "декабрь 2020 — июнь 2021",
+   "original_source": "Jolliffe et al. (CORONAVIT)",
+   "figures": [],
+   "dates": [],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "retelling"
+  },
+  {
+   "id": "C24",
+   "source_id": "S6",
+   "question_id": "Q1",
+   "statement": "В этом рандомизированном контролируемом исследовании витамин D не влиял на частоту и последствия COVID-19 и других острых респираторных инфекций.",
+   "quote": "In this randomized controlled trial, vitamin D had no effects on the incidence or consequences of COVID-19 or other acute respiratory infections.",
+   "type": "fact",
+   "data_period": "декабрь 2020 — июнь 2021",
+   "original_source": "Jolliffe et al. (CORONAVIT)",
+   "figures": [],
+   "dates": [],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "retelling"
+  },
+  {
+   "id": "C25",
+   "source_id": "S6",
+   "question_id": "Q3",
+   "statement": "В группе высокой дозы участникам с уровнем 25(OH)D ниже 75 нмоль/л предлагали 3200 МЕ витамина D в сутки.",
+   "quote": "High Dose Group – Offered supply of 3,200 IU vitamin D per day if their blood 25(OH)D levels were less than 75 nmol/L",
+   "type": "fact",
+   "data_period": "декабрь 2020 — июнь 2021",
+   "original_source": "Jolliffe et al. (CORONAVIT)",
+   "figures": [
+    "3,200 IU",
+    "75 nmol/L"
+   ],
+   "dates": [],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "retelling"
+  },
+  {
+   "id": "C26",
+   "source_id": "S6",
+   "question_id": "Q3",
+   "statement": "В группе низкой дозы участникам с уровнем 25(OH)D ниже 75 нмоль/л предлагали 800 МЕ витамина D в сутки.",
+   "quote": "Low Dose Group – Offered supply of 800 IU vitamin D per day if their blood 25(OH)D levels were less than 75 nmol/L",
+   "type": "fact",
+   "data_period": "декабрь 2020 — июнь 2021",
+   "original_source": "Jolliffe et al. (CORONAVIT)",
+   "figures": [
+    "800 IU",
+    "75 nmol/L"
+   ],
+   "dates": [],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "retelling"
+  },
+  {
+   "id": "C27",
+   "source_id": "S6",
+   "question_id": "Q3",
+   "statement": "90,9% участников, рандомизированных в группы приёма, сообщили, что принимали добавку витамина D не менее 6 дней в неделю.",
+   "quote": "90.9% of participants randomized to treatment reported they took their vitamin D supplement at least 6 days per week.",
+   "type": "fact",
+   "data_period": "декабрь 2020 — июнь 2021",
+   "original_source": "Jolliffe et al. (CORONAVIT)",
+   "figures": [
+    "90.9%",
+    "6 days per week"
+   ],
+   "dates": [],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "retelling"
+  },
+  {
+   "id": "C28",
+   "source_id": "S6",
+   "question_id": "Q2",
+   "statement": "Анализ подгрупп не показал, что вакцинация изменяла эффект распределения по группам.",
+   "quote": "A subgroup analysis showed no evidence that vaccination modified the effects of the allocation.",
+   "type": "fact",
+   "data_period": "декабрь 2020 — июнь 2021",
+   "original_source": "Jolliffe et al. (CORONAVIT)",
+   "figures": [],
+   "dates": [],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "retelling"
+  },
+  {
+   "id": "C29",
+   "source_id": "S6",
+   "question_id": "Q4",
+   "statement": "Несколько участников группы высокой дозы развили гиперкальциемию, симптомы прошли после отмены витамина D.",
+   "quote": "A few patients in the high-dose group developed hypercalcemia and symptoms resolved with the discontinuation of vitamin D.",
+   "type": "fact",
+   "data_period": "декабрь 2020 — июнь 2021",
+   "original_source": "Jolliffe et al. (CORONAVIT)",
+   "figures": [],
+   "dates": [],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "retelling"
+  },
+  {
+   "id": "C30",
+   "source_id": "S6",
+   "question_id": "Q4",
+   "statement": "Не было различий в частоте или тяжести инфекций COVID-19 и в длительности связанных с ними симптомов.",
+   "quote": "There were also no differences in the incidence or severity of COVID-19 infections, the duration of related symptoms, or in any other measure",
+   "type": "fact",
+   "data_period": "декабрь 2020 — июнь 2021",
+   "original_source": "Jolliffe et al. (CORONAVIT)",
+   "figures": [],
+   "dates": [],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": "Симптомы персистенции незначимо хуже в группах витамина D; P-значения не приведены",
+   "basis": "retelling"
+  },
+  {
+   "id": "C31",
+   "source_id": "S7",
+   "question_id": "Q5",
+   "statement": "SACN пересмотрел данные после 2016 года и вновь заключил, что они не подтверждают рекомендацию приёма витамина D для профилактики острых респираторных инфекций в общей популяции Великобритании.",
+   "quote": "More recently, SACN has reviewed the evidence since 2016 and once again concluded that the evidence does not support recommending vitamin D supplementation3 to prevent acute respiratory infections in the general UK population.",
+   "type": "opinion",
+   "data_period": "после 2016 года",
+   "original_source": "SACN",
+   "figures": [],
+   "dates": [
+    "2016"
+   ],
+   "organizations": [
+    "SACN"
+   ],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "retelling"
+  },
+  {
+   "id": "C32",
+   "source_id": "S7",
+   "question_id": "Q1",
+   "statement": "Ни одно из рассмотренных исследований не дало достаточных доказательств для ответа на первый и второй исследовательские вопросы.",
+   "quote": "None of these studies were able to provide sufficient evidence to answer the first and second research questions.",
+   "type": "fact",
+   "data_period": null,
+   "original_source": null,
+   "figures": [],
+   "dates": [],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "retelling"
+  },
+  {
+   "id": "C33",
+   "source_id": "S7",
+   "question_id": "Q1",
+   "statement": "Обзор NICE заключил, что на сегодня нет хороших доказательств ни профилактической, ни защитной роли витамина D в отношении COVID-19.",
+   "quote": "The NICE evidence review has concluded that to date, there is no good evidence for either a preventative or protective role of vitamin D in relation to COVID-19.",
+   "type": "fact",
+   "data_period": null,
+   "original_source": "NICE",
+   "figures": [],
+   "dates": [],
+   "organizations": [
+    "NICE"
+   ],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "retelling"
+  },
+  {
+   "id": "C34",
+   "source_id": "S8",
+   "question_id": "Q1",
+   "statement": "В метаанализе всех испытаний приём витамина D не давал значимого эффекта в профилактике острых респираторных инфекций: ОР 0,96 (95% ДИ 0,91–1,01), I² = 59,0%, n = 30.",
+   "quote": "In the meta-analysis of all the trials, vitamin D supplementation showed no significant effect in the prevention of ARIs (relative risk (RR) 0.96, 95% confidence interval (CI) 0.91-1.01, I2 = 59.0%, n = 30).",
+   "type": "fact",
+   "data_period": null,
+   "original_source": null,
+   "figures": [
+    "I2 = 59.0%",
+    "n = 30"
+   ],
+   "dates": [],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "study"
+  },
+  {
+   "id": "C35",
+   "source_id": "S8",
+   "question_id": "Q1",
+   "statement": "В итоговый анализ включено 30 рандомизированных исследований с 30 263 участниками.",
+   "quote": "Out of 390 trials searched from the database, a total of 30 RCTs involving 30,263 participants were included in the final analysis.",
+   "type": "fact",
+   "data_period": null,
+   "original_source": null,
+   "figures": [
+    "30 RCTs",
+    "30,263 participants"
+   ],
+   "dates": [],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "study"
+  },
+  {
+   "id": "C36",
+   "source_id": "S8",
+   "question_id": "Q1",
+   "statement": "По выводу метаанализа, приём витамина D не имеет клинического эффекта в профилактике острых респираторных инфекций.",
+   "quote": "The current meta-analysis found that vitamin D supplementation has no clinical effect in the prevention of ARIs.",
+   "type": "fact",
+   "data_period": null,
+   "original_source": null,
+   "figures": [],
+   "dates": [],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": "в подгруппах ежедневный и краткосрочный приём снижал риск, ОР 0,83",
+   "basis": "study"
+  },
+  {
+   "id": "C37",
+   "source_id": "S8",
+   "question_id": "Q3",
+   "statement": "В подгруппах витамин D снижал риск инфекций при ежедневном приёме (ОР 0,83, 95% ДИ 0,73–0,95, n = 15) и при краткосрочном приёме (ОР 0,83, 95% ДИ 0,71–0,97, n = 13).",
+   "quote": "In the subgroup meta-analysis, vitamin D supplementation was effective in daily supplementation (RR 0.83, 95% CI, 0.73-0.95, I2 = 69.1%, n = 15) and short-term supplementation (RR 0.83, 95% CI, 0.71-0.97, I2 = 66.8%, n = 13).",
+   "type": "fact",
+   "data_period": null,
+   "original_source": null,
+   "figures": [
+    "RR 0.83",
+    "n = 15",
+    "RR 0.83",
+    "n = 13"
+   ],
+   "dates": [],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "study"
+  },
+  {
+   "id": "C38",
+   "source_id": "S8",
+   "question_id": "Q4",
+   "statement": "В подгруппе высококачественных исследований положительный эффект исчез: ОР 0,89 (95% ДИ 0,78–1,02, n = 10 по шкале Jadad) и ОР 0,87 (95% ДИ 0,66–1,15, n = 4 по инструменту Cochrane).",
+   "quote": "However, such beneficial effects disappeared in the subgroup meta-analysis of high-quality studies (RR 0.89, 95% CI, 0.78-1.02, I2 = 67.0%, n = 10 assessed by the Jadad scale; RR 0.87, 95% CI, 0.66-1.15, I2 = 51.0%, n = 4 assessed by the Cochrane's risk of bias tool).",
+   "type": "fact",
+   "data_period": null,
+   "original_source": null,
+   "figures": [
+    "RR 0.89",
+    "n = 10",
+    "RR 0.87",
+    "n = 4"
+   ],
+   "dates": [],
+   "organizations": [
+    "Cochrane"
+   ],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "study"
+  },
+  {
+   "id": "C39",
+   "source_id": "S8",
+   "question_id": "Q4",
+   "statement": "В анализе было выявлено публикационное смещение.",
+   "quote": "Additionally, publication bias was observed.",
+   "type": "fact",
+   "data_period": null,
+   "original_source": null,
+   "figures": [],
+   "dates": [],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "study"
+  }
+ ],
+ "answers": {
+  "evidence": {
+   "groups": [
+    {
+     "main_claim_id": "C9",
+     "supporting_claim_ids": [
+      "C16",
+      "C8",
+      "C10"
+     ],
+     "contradicting": [
+      {
+       "claim_id": "C5",
+       "reason": "method"
+      },
+      {
+       "claim_id": "C36",
+       "reason": "genuine"
+      }
+     ]
+    },
+    {
+     "main_claim_id": "C34",
+     "supporting_claim_ids": [
+      "C1",
+      "C36"
+     ],
+     "contradicting": [
+      {
+       "claim_id": "C8",
+       "reason": "genuine"
+      }
+     ]
+    },
+    {
+     "main_claim_id": "C11",
+     "supporting_claim_ids": [],
+     "contradicting": []
+    },
+    {
+     "main_claim_id": "C12",
+     "supporting_claim_ids": [],
+     "contradicting": []
+    },
+    {
+     "main_claim_id": "C18",
+     "supporting_claim_ids": [],
+     "contradicting": [
+      {
+       "claim_id": "C3",
+       "reason": "method"
+      }
+     ]
+    },
+    {
+     "main_claim_id": "C13",
+     "supporting_claim_ids": [
+      "C20",
+      "C37"
+     ],
+     "contradicting": [
+      {
+       "claim_id": "C3",
+       "reason": "method"
+      }
+     ]
+    },
+    {
+     "main_claim_id": "C14",
+     "supporting_claim_ids": [],
+     "contradicting": [
+      {
+       "claim_id": "C3",
+       "reason": "method"
+      }
+     ]
+    },
+    {
+     "main_claim_id": "C19",
+     "supporting_claim_ids": [],
+     "contradicting": []
+    },
+    {
+     "main_claim_id": "C24",
+     "supporting_claim_ids": [
+      "C23",
+      "C30"
+     ],
+     "contradicting": []
+    },
+    {
+     "main_claim_id": "C38",
+     "supporting_claim_ids": [
+      "C5"
+     ],
+     "contradicting": []
+    },
+    {
+     "main_claim_id": "C39",
+     "supporting_claim_ids": [
+      "C6",
+      "C7"
+     ],
+     "contradicting": [
+      {
+       "claim_id": "C4",
+       "reason": "period"
+      }
+     ]
+    },
+    {
+     "main_claim_id": "C15",
+     "supporting_claim_ids": [],
+     "contradicting": [
+      {
+       "claim_id": "C22",
+       "reason": "definition"
+      },
+      {
+       "claim_id": "C29",
+       "reason": "definition"
+      }
+     ]
+    },
+    {
+     "main_claim_id": "C31",
+     "supporting_claim_ids": [],
+     "contradicting": []
+    },
+    {
+     "main_claim_id": "C33",
+     "supporting_claim_ids": [],
+     "contradicting": []
+    }
+   ],
+   "hypotheses": [
+    {
+     "hypothesis_id": "H1",
+     "claim_type": "fact",
+     "supporting_claim_ids": [
+      "C9",
+      "C16",
+      "C8",
+      "C10"
+     ],
+     "contradicting": [
+      {
+       "claim_id": "C1",
+       "reason": "genuine"
+      },
+      {
+       "claim_id": "C34",
+       "reason": "genuine"
+      },
+      {
+       "claim_id": "C36",
+       "reason": "genuine"
+      },
+      {
+       "claim_id": "C5",
+       "reason": "method"
+      },
+      {
+       "claim_id": "C23",
+       "reason": "method"
+      },
+      {
+       "claim_id": "C24",
+       "reason": "method"
+      }
+     ],
+     "together_claim_ids": [],
+     "partial_claim_ids": [
+      "C17",
+      "C37"
+     ]
+    },
+    {
+     "hypothesis_id": "H2",
+     "claim_type": "fact",
+     "supporting_claim_ids": [],
+     "contradicting": [],
+     "together_claim_ids": [
+      "C11",
+      "C12"
+     ],
+     "partial_claim_ids": []
+    },
+    {
+     "hypothesis_id": "H3",
+     "claim_type": "fact",
+     "supporting_claim_ids": [],
+     "contradicting": [
+      {
+       "claim_id": "C3",
+       "reason": "method"
+      }
+     ],
+     "together_claim_ids": [
+      "C13",
+      "C14"
+     ],
+     "partial_claim_ids": [
+      "C19",
+      "C20",
+      "C37"
+     ]
+    },
+    {
+     "hypothesis_id": "H4",
+     "claim_type": "fact",
+     "supporting_claim_ids": [],
+     "contradicting": [
+      {
+       "claim_id": "C30",
+       "reason": "genuine"
+      },
+      {
+       "claim_id": "C24",
+       "reason": "genuine"
+      }
+     ],
+     "together_claim_ids": [],
+     "partial_claim_ids": []
+    },
+    {
+     "hypothesis_id": "H5",
+     "claim_type": "fact",
+     "supporting_claim_ids": [],
+     "contradicting": [
+      {
+       "claim_id": "C4",
+       "reason": "period"
+      }
+     ],
+     "together_claim_ids": [],
+     "partial_claim_ids": [
+      "C39",
+      "C6",
+      "C7",
+      "C38",
+      "C5"
+     ]
+    }
+   ],
+   "same_origin": [
+    [
+     "C8",
+     "C9",
+     "C11",
+     "C12",
+     "C13",
+     "C14",
+     "C16",
+     "C18",
+     "C20"
+    ]
+   ]
+  },
+  "recheck": {
+   "answers": [
+    {
+     "item_id": "H4",
+     "status": "refuted",
+     "supporting_claim_ids": [],
+     "together_claim_ids": [],
+     "partial_claim_ids": [],
+     "contradicting_claim_ids": [
+      "C24",
+      "C30"
+     ]
+    },
+    {
+     "item_id": "H5",
+     "status": "partly",
+     "supporting_claim_ids": [],
+     "together_claim_ids": [],
+     "partial_claim_ids": [
+      "C6",
+      "C7",
+      "C39",
+      "C38",
+      "C5",
+      "C19"
+     ],
+     "contradicting_claim_ids": [
+      "C4"
+     ]
+    }
+   ]
+  }
+ }
+}

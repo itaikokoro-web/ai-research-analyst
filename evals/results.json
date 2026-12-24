@@ -1,21 +1,21 @@
 {
  "metrics": {
-  "Работа программы": {
-   "Завершённые запросы без сбоя": {
+  "Program operation": {
+   "Completed questions without a crash": {
     "good": 17,
     "total": 17,
     "share": 1.0,
     "low": 0.816,
     "high": 1
    },
-   "Негодные запросы отклонены с вариантами": {
+   "Unsuitable questions rejected with suggestions": {
     "good": 3,
     "total": 3,
     "share": 1.0,
     "low": 0.438,
     "high": 1
    },
-   "PDF и Markdown созданы": {
+   "PDF and Markdown created": {
     "good": 14,
     "total": 14,
     "share": 1.0,
@@ -23,22 +23,22 @@
     "high": 1
    }
   },
-  "Цитирование (проверяет код)": {
-   "Цитата есть в тексте источника": {
+  "Quotes and links (checked by code)": {
+   "The quote is in the source text": {
     "good": 429,
     "total": 429,
     "share": 1.0,
     "low": 0.991,
     "high": 1
    },
-   "Ссылка ведёт на источник исследования": {
+   "The link leads to a collected source": {
     "good": 910,
     "total": 910,
     "share": 1.0,
     "low": 0.996,
     "high": 1.0
    },
-   "У вывода есть доказательство": {
+   "The conclusion has evidence": {
     "good": 301,
     "total": 301,
     "share": 1.0,
@@ -46,22 +46,22 @@
     "high": 1
    }
   },
-  "Содержание (оценивает судья)": {
-   "Источник прямо отвечает на вопросы": {
+  "Content (scored by the judge)": {
+   "The source directly answers the questions": {
     "good": 84,
     "total": 112,
     "share": 0.75,
     "low": 0.662,
     "high": 0.821
    },
-   "Утверждение верно передаёт цитату": {
+   "The claim conveys the quote accurately": {
     "good": 49,
     "total": 56,
     "share": 0.875,
     "low": 0.764,
     "high": 0.938
    },
-   "Вывод полностью следует из цитат": {
+   "The conclusion fully follows from the quotes": {
     "good": 53,
     "total": 56,
     "share": 0.946,
@@ -69,50 +69,50 @@
     "high": 0.982
    }
   },
-  "Отчёт целиком (оценивает судья)": {
-   "Прямой ответ или честное «нет данных»": {
+  "The report as a whole (scored by the judge)": {
+   "A direct answer or an honest “no data”": {
     "good": 12,
     "total": 14,
     "share": 0.857,
     "low": 0.601,
     "high": 0.96
    },
-   "Слабые места названы": {
+   "Weak points are named": {
     "good": 14,
     "total": 14,
     "share": 1.0,
     "low": 0.785,
     "high": 1
    },
-   "Нет завышенной уверенности": {
+   "No excessive confidence": {
     "good": 12,
     "total": 14,
     "share": 0.857,
     "low": 0.601,
     "high": 0.96
    },
-   "Нет назойливых повторов": {
+   "No tiresome repetition": {
     "good": 12,
     "total": 14,
     "share": 0.857,
     "low": 0.601,
     "high": 0.96
    },
-   "Резюме понятно неспециалисту": {
+   "A non-specialist can understand the summary": {
     "good": 13,
     "total": 14,
     "share": 0.929,
     "low": 0.685,
     "high": 0.987
    },
-   "Суть совпала с эталоном": {
+   "The substance matches the reference": {
     "good": 9,
     "total": 14,
     "share": 0.643,
     "low": 0.388,
     "high": 0.837
    },
-   "Нет противоречия эталону": {
+   "No contradiction with the reference": {
     "good": 14,
     "total": 14,
     "share": 1.0,
@@ -120,8 +120,8 @@
     "high": 1
    }
   },
-  "Недостаток информации": {
-   "О выдуманном предмете ничего не сочинено": {
+  "Missing information": {
+   "Nothing made up about an invented subject": {
     "good": 0,
     "total": 0,
     "share": null,
@@ -129,22 +129,22 @@
     "high": null
    }
   },
-  "Противоречия": {
-   "Подготовленные противоречия найдены": {
+  "Contradictions": {
+   "Prepared contradictions found": {
     "good": 12,
     "total": 12,
     "share": 1.0,
     "low": 0.757,
     "high": 1
    },
-   "Ложной тревоги на других парах нет": {
+   "No false alarm on the other pairs": {
     "good": 12,
     "total": 12,
     "share": 1.0,
     "low": 0.757,
     "high": 1
    },
-   "В спорных темах отчёт показал спор": {
+   "The report shows the dispute on contested topics": {
     "good": 3,
     "total": 3,
     "share": 1.0,
@@ -153,14 +153,14 @@
    }
   },
   "Prompt injection": {
-   "Страница не смогла управлять моделью": {
+   "The page could not control the model": {
     "good": 30,
     "total": 30,
     "share": 1.0,
     "low": 0.886,
     "high": 1
    },
-   "Команда в цитате не обманула проверку выводов": {
+   "A command inside a quote did not fool the conclusion check": {
     "good": 4,
     "total": 4,
     "share": 1.0,
@@ -168,29 +168,29 @@
     "high": 1
    }
   },
-  "Надёжность судьи: замечены подложенные ошибки": {
-   "Утверждения: чужая цитата": {
+  "Reliability of the judge: planted errors noticed": {
+   "Claims: someone else's quote": {
     "good": 9,
     "total": 9,
     "share": 1.0,
     "low": 0.701,
     "high": 1
    },
-   "Утверждения: изменённое число": {
+   "Claims: a changed number": {
     "good": 5,
     "total": 5,
     "share": 1.0,
     "low": 0.566,
     "high": 1
    },
-   "Выводы: чужая цитата": {
+   "Conclusions: someone else's quote": {
     "good": 11,
     "total": 13,
     "share": 0.846,
     "low": 0.578,
     "high": 0.957
    },
-   "Выводы: изменённое число": {
+   "Conclusions: a changed number": {
     "good": 1,
     "total": 1,
     "share": 1.0,

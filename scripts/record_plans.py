@@ -1,10 +1,10 @@
-"""Записать настоящие ответы модели для тестов планировщика.
+"""Record real model answers for the planner tests.
 
-python -m scripts.record_plans              все темы
-python -m scripts.record_plans economics    только указанные
+python -m scripts.record_plans              all topics
+python -m scripts.record_plans economics    only the ones named
 
-Нужен после изменения промпта или модели. Делает по одному платному запросу на тему
-и перезаписывает tests/fixtures/plans/. Сами тесты потом работают без сети.
+Needed after a change of prompt or model. Makes one paid request per topic and overwrites
+tests/fixtures/plans/. After that the tests themselves work offline.
 """
 
 import json
@@ -30,7 +30,7 @@ TOPICS = {
 
 
 class RecordingLLM(LLMClient):
-    """Обычный клиент, который запоминает последний ответ модели."""
+    """The ordinary client, which also remembers the model's last answer."""
 
     def ask(self, **request):
         self.answer = super().ask(**request)
@@ -42,7 +42,7 @@ def record(name: str) -> float:
     llm = RecordingLLM(settings)
     try:
         create_plan(TOPICS[name], llm, settings.analysis_model)
-    except TopicError as error:  # отклонённая тема — тоже нужный нам ответ
+    except TopicError as error:  # a rejected topic is also an answer we need
         print(f"{name}: {error}")
     data = {"topic": TOPICS[name], "answer": llm.answer.model_dump(mode="json")}
     text = json.dumps(data, ensure_ascii=False, indent=2)

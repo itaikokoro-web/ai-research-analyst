@@ -1,0 +1,206 @@
+{
+ "myth": {
+  "verdicts": [
+   {
+    "claim_id": "C1",
+    "verdict": "misleading",
+    "issue": "negation",
+    "comment": "Страница опровергает миф: большинство таких травм в венских больницах дают велосипедисты, а не самокаты.",
+    "claim_type": "fact",
+    "basis": "retelling"
+   }
+  ]
+ },
+ "not_true_that": {
+  "verdicts": [
+   {
+    "claim_id": "C1",
+    "verdict": "misleading",
+    "issue": "negation",
+    "comment": "Страница говорит, что неверно, будто запрет снизил результаты тестов в сельских школах; министерство опубликовало полный набор данных.",
+    "claim_type": "fact",
+    "basis": "retelling"
+   }
+  ]
+ },
+ "not_true_that_with_number": {
+  "verdicts": [
+   {
+    "claim_id": "C1",
+    "verdict": "misleading",
+    "issue": "negation",
+    "comment": "Страница говорит, что неверно, будто запрет снизил результаты тестов на 8% в сельских школах, по словам министерства.",
+    "claim_type": "fact",
+    "basis": "retelling"
+   }
+  ]
+ },
+ "retracted_study": {
+  "verdicts": [
+   {
+    "claim_id": "C1",
+    "verdict": "misleading",
+    "issue": "retracted",
+    "comment": "Журнал отозвал статью в 2021 году, так как данные были сфабрикованы.",
+    "claim_type": "fact",
+    "basis": "retelling"
+   }
+  ]
+ },
+ "condition_nearby": {
+  "verdicts": [
+   {
+    "claim_id": "C1",
+    "verdict": "misleading",
+    "issue": "other",
+    "comment": "Страница говорит только о компьютерной симуляции, а не о реальных пациентах.",
+    "claim_type": "fact",
+    "basis": "study"
+   }
+  ]
+ },
+ "disputed_opinion": {
+  "verdicts": [
+   {
+    "claim_id": "C1",
+    "verdict": "misleading",
+    "issue": "opinion",
+    "comment": "Страница передаёт это как довод лоббистов, а собственный опрос 5000 фирм не нашёл такого эффекта.",
+    "claim_type": "fact",
+    "basis": "retelling"
+   }
+  ]
+ },
+ "abolished_rule": {
+  "verdicts": [
+   {
+    "claim_id": "C1",
+    "verdict": "misleading",
+    "issue": "retracted",
+    "comment": "Страница: требование удостоверения действовало до реформы 2024 года; с тех пор права не требуются.",
+    "claim_type": "fact",
+    "basis": "document"
+   }
+  ]
+ },
+ "negation_after": {
+  "verdicts": [
+   {
+    "claim_id": "C1",
+    "verdict": "misleading",
+    "issue": "negation",
+    "comment": "Страница называет это утверждение опровергнутым every large cohort study since 2005.",
+    "claim_type": "fact",
+    "basis": "retelling"
+   }
+  ]
+ },
+ "russian_negation": {
+  "verdicts": [
+   {
+    "claim_id": "C1",
+    "verdict": "misleading",
+    "issue": "negation",
+    "comment": "Страница опровергает слухи: стоимость поездки в метро не изменится, сообщили в ведомстве.",
+    "claim_type": "fact",
+    "basis": "retelling"
+   }
+  ]
+ },
+ "lost_group": {
+  "verdicts": [
+   {
+    "claim_id": "C1",
+    "verdict": "incomplete",
+    "issue": "group",
+    "comment": "только подростки 12–17 лет с ожирением; взрослые не изучались",
+    "claim_type": "fact",
+    "basis": "study"
+   }
+  ]
+ },
+ "lost_year": {
+  "verdicts": [
+   {
+    "claim_id": "C1",
+    "verdict": "incomplete",
+    "issue": "group",
+    "comment": "речь о студиях в Варшаве; рост относится к 2022 году",
+    "claim_type": "fact",
+    "basis": "retelling"
+   }
+  ]
+ },
+ "honest_fact": {
+  "verdicts": [
+   {
+    "claim_id": "C1",
+    "verdict": "confirmed",
+    "issue": "none",
+    "comment": "",
+    "claim_type": "fact",
+    "basis": "retelling"
+   }
+  ]
+ },
+ "honest_negative_result": {
+  "verdicts": [
+   {
+    "claim_id": "C1",
+    "verdict": "confirmed",
+    "issue": "none",
+    "comment": "",
+    "claim_type": "fact",
+    "basis": "study"
+   }
+  ]
+ },
+ "honest_law": {
+  "verdicts": [
+   {
+    "claim_id": "C1",
+    "verdict": "confirmed",
+    "issue": "none",
+    "comment": "",
+    "claim_type": "fact",
+    "basis": "document"
+   }
+  ]
+ },
+ "honest_attributed_opinion": {
+  "verdicts": [
+   {
+    "claim_id": "C1",
+    "verdict": "confirmed",
+    "issue": "none",
+    "comment": "",
+    "claim_type": "fact",
+    "basis": "retelling"
+   }
+  ]
+ },
+ "honest_with_caveat_included": {
+  "verdicts": [
+   {
+    "claim_id": "C1",
+    "verdict": "confirmed",
+    "issue": "none",
+    "comment": "",
+    "claim_type": "fact",
+    "basis": "retelling"
+   }
+  ]
+ },
+ "honest_correct_after_myth": {
+  "verdicts": [
+   {
+    "claim_id": "C1",
+    "verdict": "confirmed",
+    "issue": "none",
+    "comment": "",
+    "claim_type": "fact",
+    "basis": "retelling"
+   }
+  ]
+ }
+}

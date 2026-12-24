@@ -1,4 +1,4 @@
-"""Оценка источников: правила и защита от выдуманных признаков."""
+"""Source rating: rules and protection against invented signs."""
 
 from datetime import date, timedelta
 
@@ -14,7 +14,7 @@ TEXT = "By Jane Roe. The survey covered 1,200 firms in 2026. Published by Eurost
 
 
 def draft(**changes):
-    """Безупречный источник; тест портит отдельные признаки."""
+    """A flawless source; tests spoil individual signs."""
     values = dict(source_type="official", is_primary=True, publisher="Eurostat",
                   publisher_reputation="recognized", author="Jane Roe",
                   evidence_quote="The survey covered 1,200 firms in 2026.",
@@ -38,7 +38,7 @@ def test_perfect_source_is_high_with_a_reason():
     "changes, date_, level",
     [
         ({"author": None}, FRESH, "high"),
-        ({}, None, "high"),  # дата неизвестна, но остальное есть
+        ({}, None, "high"),  # the date is unknown, but the rest is there
         ({"author": None}, None, "medium"),
         ({"author": None}, OLD, "medium"),
         ({"is_primary": False}, FRESH, "medium"),
@@ -48,15 +48,15 @@ def test_perfect_source_is_high_with_a_reason():
         ({"evidence_quote": None}, FRESH, "low"),
         ({"relevance": "none"}, FRESH, "low"),
         ({"publisher_reputation": "questionable"}, FRESH, "low"),
-        # Научная работа без найденного автора и даты лучше такого же отчёта компании.
+        # A scholarly work without a known author and date beats the same report by a company.
         ({"source_type": "academic", "publisher_reputation": "unknown", "author": None},
          None, "medium"),
         ({"source_type": "analyst", "publisher_reputation": "unknown", "author": None},
          None, "low"),
-        # Блог продавца, который пересказывает чужой отчёт.
+        # A seller's blog that retells someone else's report.
         ({"is_primary": False, "publisher_reputation": "unknown", "commercial_interest": True},
          FRESH, "low"),
-        # Известного издателя с доказательствами, но без остального, мало.
+        # A well-known publisher with evidence but nothing else is not enough.
         ({"is_primary": False, "author": None}, None, "low"),
     ],
 )

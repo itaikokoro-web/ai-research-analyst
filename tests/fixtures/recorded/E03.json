@@ -1,0 +1,1272 @@
+{
+ "case": "E03",
+ "model": "claude-sonnet-5-6",
+ "plan": {
+  "research_topic": "Динамика цен на аренду квартир в Варшаве",
+  "scope": {
+   "geography": "Варшава, Польша",
+   "time_period": "2021–2026 (предположение)",
+   "industry": "Рынок аренды жилых квартир (предположение: долгосрочная аренда)"
+  },
+  "research_questions": [
+   {
+    "id": "Q1",
+    "direction": "Динамика ставок",
+    "text": "Как менялись средние предлагаемые и фактические ставки аренды квартир в Варшаве по годам в 2021–2026 годах, в номинальном и реальном выражении?"
+   },
+   {
+    "id": "Q2",
+    "direction": "Районы и типы",
+    "text": "Как различаются уровень и изменение арендных ставок по районам Варшавы и размерам квартир?"
+   },
+   {
+    "id": "Q3",
+    "direction": "Спрос",
+    "text": "Как изменения миграции, числа студентов, доходов и доступности ипотеки сказывались на спросе на аренду в Варшаве в 2021–2026 годах?"
+   },
+   {
+    "id": "Q4",
+    "direction": "Предложение",
+    "text": "Как менялись предложение квартир в аренду, ввод нового жилья и объём институциональной аренды в Варшаве?"
+   },
+   {
+    "id": "Q5",
+    "direction": "Сдерживающие факторы",
+    "text": "Какие данные указывают на стагнацию или снижение арендных ставок в Варшаве и на риски неверной оценки их роста по объявлениям?"
+   }
+  ],
+  "search_queries": [
+   {
+    "question_id": "Q1",
+    "query": "czynsze najmu mieszkań Warszawa",
+    "domains": [
+     "nbp.pl",
+     "stat.gov.pl",
+     "amron.pl"
+    ]
+   },
+   {
+    "question_id": "Q3",
+    "query": "ludność migracje wynagrodzenia studenci Warszawa",
+    "domains": [
+     "warszawa.stat.gov.pl",
+     "stat.gov.pl",
+     "um.warszawa.pl",
+     "nbp.pl"
+    ]
+   },
+   {
+    "question_id": "Q1",
+    "query": "ceny najmu mieszkań Warszawa 2021-2026 stawki ofertowe transakcyjne",
+    "domains": []
+   },
+   {
+    "question_id": "Q2",
+    "query": "ceny najmu Warszawa dzielnice kawalerki dwupokojowe 2026",
+    "domains": []
+   },
+   {
+    "question_id": "Q3",
+    "query": "popyt na najem Warszawa migracja Ukraińcy studenci kredyty hipoteczne 2021-2026",
+    "domains": []
+   },
+   {
+    "question_id": "Q4",
+    "query": "podaż mieszkań na wynajem Warszawa liczba ofert 2026",
+    "domains": []
+   },
+   {
+    "question_id": "Q5",
+    "query": "spadek cen najmu Warszawa 2026 nadpodaż ofert",
+    "domains": []
+   }
+  ],
+  "preferred_source_types": [
+   "квартальные обзоры рынка жилья Народного банка Польши (NBP), включая предлагаемые и трансакционные ставки",
+   "статистика GUS и Статистического управления в Варшаве по ценам аренды, доходам, населению и вводу жилья",
+   "отчёты центра AMRON-SARFiN о рынке жилья и аренды",
+   "аналитика порталов объявлений Otodom и Morizon о предлагаемых ставках и числе предложений",
+   "отчёты консалтинговых компаний о секторе институциональной аренды (PRS)",
+   "публикации деловых СМИ Польши со ссылками на исходные данные"
+  ],
+  "key_metrics": [
+   {
+    "hypothesis": "Ставки аренды в Варшаве в 2026 году номинально заметно выше, чем в 2021 году",
+    "metric": "Средняя ставка аренды по годам, злотых за м² в месяц, и изменение в %"
+   },
+   {
+    "hypothesis": "Основной рост пришёлся на 2022 год, после чего динамика существенно замедлилась",
+    "metric": "Годовое изменение ставок аренды в каждом году 2021–2026, %"
+   },
+   {
+    "hypothesis": "С поправкой на инфляцию и доходы аренда стала доступнее по сравнению с пиком",
+    "metric": "Реальное изменение ставок, % ; отношение аренды типовой квартиры к средней зарплате в Варшаве, %"
+   },
+   {
+    "hypothesis": "Рост числа предложений сдерживает повышение ставок",
+    "metric": "Число активных объявлений об аренде, шт., в сопоставлении с изменением ставок, %"
+   },
+   {
+    "hypothesis": "Малые квартиры дорожают иначе, чем большие",
+    "metric": "Изменение ставок по категориям площади, % и злотых за м²"
+   }
+  ],
+  "potential_biases": [
+   "Ставки в объявлениях могут отличаться от фактически согласованных в договорах",
+   "Часть источников включает в аренду административные платежи и коммунальные услуги, а часть указывает только плату владельцу",
+   "Порталы объявлений, застройщики и инвесторы в аренду могут быть заинтересованы в акценте на высоком спросе и росте ставок",
+   "Изменения состава предложения по районам, площади и качеству искажают динамику средних значений",
+   "Неофициальная аренда плохо отражается в статистике",
+   "Сезонный спрос, особенно перед учебным годом, затрудняет сравнение разных месяцев"
+  ]
+ },
+ "sources": [
+  {
+   "id": "S1",
+   "url": "https://amron.pl/wp-content/uploads/2026/11/Raport-AMRON-SARFiN-3-2026.pdf",
+   "site": "amron.pl",
+   "title": "Raport-AMRON-SARFiN-3-2026.pdf",
+   "text": "",
+   "accessed_at": "2026-12-24T09:50:45.259321Z",
+   "truncated": true,
+   "published_date": "2026-11-24",
+   "quality": {
+    "source_type": "analyst",
+    "is_primary": true,
+    "publisher": "Centrum AMRON",
+    "publisher_reputation": "recognized",
+    "author": "dr Jacek Furga",
+    "evidence_quote": "ŹRÓDŁO: SARFIN",
+    "commercial_interest": false,
+    "relevance": "high"
+   },
+   "reliability": "high",
+   "reliability_reason": "за: первичный источник, известный издатель, указан автор, свежая публикация, видно, чем подтверждены данные",
+   "methodology_quote": null,
+   "limitation_quotes": []
+  },
+  {
+   "id": "S2",
+   "url": "https://ws.stat.gov.pl/WS/2022/4/gus_ws_2022_04.pdf",
+   "site": "ws.stat.gov.pl",
+   "title": "https://ws.stat.gov.pl/WS/2022/4/gus_ws_2022_04.pdf",
+   "text": "",
+   "accessed_at": "2026-12-24T09:50:45.259321Z",
+   "truncated": true,
+   "published_date": null,
+   "quality": {
+    "source_type": "official",
+    "is_primary": false,
+    "publisher": "Główny Urząd Statystyczny",
+    "publisher_reputation": "recognized",
+    "author": null,
+    "evidence_quote": null,
+    "commercial_interest": false,
+    "relevance": "none"
+   },
+   "reliability": "low",
+   "reliability_reason": "за: известный издатель; против: пересказывает чужие данные, автор не указан, дата неизвестна, не видно, чем подтверждены данные, не относится к теме",
+   "methodology_quote": null,
+   "limitation_quotes": []
+  },
+  {
+   "id": "S3",
+   "url": "https://jcpartners.pl/jak-zmienialy-sie-ceny-mieszkan-w-warszawie-w-ostatnich-latach-sprawdz-analize-rynku-nieruchomosci-obejmujaca-lata-2021-2026-porownanie-rynku-pierwotnego-i-wtornego-oraz-roznice-miedzy-warsz",
+   "site": "jcpartners.pl",
+   "title": "Jak Zmieniały Się Ceny Mieszkań w Warszawie? 2021-2026",
+   "text": "",
+   "accessed_at": "2026-12-24T09:50:45.259321Z",
+   "truncated": false,
+   "published_date": "2026-06-23",
+   "quality": {
+    "source_type": "company",
+    "is_primary": false,
+    "publisher": "JC Partners Nieruchomości",
+    "publisher_reputation": "unknown",
+    "author": null,
+    "evidence_quote": "Opracowanie własne na podstawie danych Narodowego Banku Polskiego, „Informacja kwartalna o rynku nieruchomości mieszkaniowych”, lata 2021–I kwartał 2026 r.",
+    "commercial_interest": true,
+    "relevance": "partial"
+   },
+   "reliability": "low",
+   "reliability_reason": "за: свежая публикация, видно, чем подтверждены данные; против: пересказывает чужие данные, издатель малоизвестен, автор не указан, коммерческая заинтересованность, отвечает на вопросы лишь частично",
+   "methodology_quote": null,
+   "limitation_quotes": []
+  },
+  {
+   "id": "S4",
+   "url": "https://znajdznajem.pl/poradnik/wynajem-mieszkan-warszawa-przewodnik",
+   "site": "znajdznajem.pl",
+   "title": "Wynajem mieszkania w Warszawie: przewodnik po dzielnicach, cenach i",
+   "text": "",
+   "accessed_at": "2026-12-24T09:50:38.101743Z",
+   "truncated": false,
+   "published_date": null,
+   "quality": {
+    "source_type": "company",
+    "is_primary": false,
+    "publisher": "znajdźnajem.",
+    "publisher_reputation": "unknown",
+    "author": null,
+    "evidence_quote": null,
+    "commercial_interest": true,
+    "relevance": "partial"
+   },
+   "reliability": "low",
+   "reliability_reason": "против: пересказывает чужие данные, издатель малоизвестен, автор не указан, дата неизвестна, не видно, чем подтверждены данные, коммерческая заинтересованность, отвечает на вопросы лишь частично",
+   "methodology_quote": null,
+   "limitation_quotes": []
+  },
+  {
+   "id": "S5",
+   "url": "https://kluczo.pl/blog/rynek-najmu-w-liczbach",
+   "site": "kluczo.pl",
+   "title": "Rynek najmu w Polsce w liczbach [2026] — ceny, trendy, dane GUS i NBP — Kluczo",
+   "text": "",
+   "accessed_at": "2026-12-24T09:50:45.259321Z",
+   "truncated": false,
+   "published_date": "2026-03-02",
+   "quality": {
+    "source_type": "company",
+    "is_primary": false,
+    "publisher": "Kluczo",
+    "publisher_reputation": "unknown",
+    "author": null,
+    "evidence_quote": "Dane oparte na ogłoszeniach z Otodom.pl i platformach wynajmu.",
+    "commercial_interest": true,
+    "relevance": "partial"
+   },
+   "reliability": "low",
+   "reliability_reason": "за: свежая публикация, видно, чем подтверждены данные; против: пересказывает чужие данные, издатель малоизвестен, автор не указан, коммерческая заинтересованность, отвечает на вопросы лишь частично",
+   "methodology_quote": "Dane oparte na ogłoszeniach z Otodom.pl i platformach wynajmu.",
+   "limitation_quotes": []
+  },
+  {
+   "id": "S6",
+   "url": "https://www.otodom.pl/pl/oferty/wynajem/mieszkanie/powiat-warszawa?description=zwierz%C4%99ta&page=7",
+   "site": "otodom.pl",
+   "title": "Mieszkania na wynajem: Warszawa | Otodom.pl",
+   "text": "",
+   "accessed_at": "2026-12-24T09:50:45.259321Z",
+   "truncated": false,
+   "published_date": null,
+   "quality": {
+    "source_type": "company",
+    "is_primary": false,
+    "publisher": "Otodom.pl",
+    "publisher_reputation": "recognized",
+    "author": null,
+    "evidence_quote": null,
+    "commercial_interest": true,
+    "relevance": "partial"
+   },
+   "reliability": "low",
+   "reliability_reason": "за: известный издатель; против: пересказывает чужие данные, автор не указан, дата неизвестна, не видно, чем подтверждены данные, коммерческая заинтересованность, отвечает на вопросы лишь частично",
+   "methodology_quote": null,
+   "limitation_quotes": []
+  },
+  {
+   "id": "S7",
+   "url": "https://stayx.estate/pl/blog/ceny-wynajmu-warszawa-2026",
+   "site": "stayx.estate",
+   "title": "Ceny Wynajmu w Warszawie 2026: Aktualne Dane i Analiza | STAYX",
+   "text": "",
+   "accessed_at": "2026-12-24T09:50:45.259321Z",
+   "truncated": false,
+   "published_date": null,
+   "quality": {
+    "source_type": "company",
+    "is_primary": false,
+    "publisher": "STAYX",
+    "publisher_reputation": "unknown",
+    "author": null,
+    "evidence_quote": "📊 **Źródła danych:** Narodowy Bank Polski (NBP) — raporty kwartalne; Otodom Analytics; CBRE Poland Q3 2025 Warsaw Living Figures. Dane aktualne na początek 2026 roku.",
+    "commercial_interest": true,
+    "relevance": "high"
+   },
+   "reliability": "low",
+   "reliability_reason": "за: видно, чем подтверждены данные; против: пересказывает чужие данные, издатель малоизвестен, автор не указан, дата неизвестна, коммерческая заинтересованность",
+   "methodology_quote": null,
+   "limitation_quotes": []
+  },
+  {
+   "id": "S8",
+   "url": "https://nbp.pl/wp-content/uploads/2022/09/ceny_mieszkan_03_2021.pdf",
+   "site": "nbp.pl",
+   "title": "https://nbp.pl/wp-content/uploads/2022/09/ceny_mieszkan_03_2021.pdf",
+   "text": "",
+   "accessed_at": "2026-12-24T09:50:45.259321Z",
+   "truncated": true,
+   "published_date": null,
+   "quality": {
+    "source_type": "official",
+    "is_primary": true,
+    "publisher": "Narodowy Bank Polski",
+    "publisher_reputation": "recognized",
+    "author": null,
+    "evidence_quote": "Dane zgromadzone w bazie NBP podczas notowania obejmują oferty aktualne w dniu 1 marca 2021 r. oraz transakcje zawarte w okresie grudzień 2020 r. - luty 2021 r.",
+    "commercial_interest": false,
+    "relevance": "high"
+   },
+   "reliability": "medium",
+   "reliability_reason": "за: первичный источник, известный издатель, видно, чем подтверждены данные; против: автор не указан, дата неизвестна",
+   "methodology_quote": null,
+   "limitation_quotes": []
+  }
+ ],
+ "claims": [
+  {
+   "id": "C1",
+   "source_id": "S1",
+   "question_id": "Q5",
+   "statement": "Номинальные ставки аренды квартир в Варшаве снизились на 0,87%.",
+   "quote": "oraz Warszawie (-0,87%)",
+   "type": "fact",
+   "data_period": "III квартал 2026",
+   "original_source": null,
+   "figures": [
+    "-0,87%"
+   ],
+   "dates": [],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": "квартальное снижение: III кв. 2026 к II кв. 2026 (k/k)",
+   "basis": "measurement"
+  },
+  {
+   "id": "C2",
+   "source_id": "S1",
+   "question_id": "Q1",
+   "statement": "Ставки аренды квартир в Варшаве выросли на 2,68%.",
+   "quote": "oraz Warszawa (+2,68%)",
+   "type": "fact",
+   "data_period": "III квартал 2026",
+   "original_source": null,
+   "figures": [
+    "+2,68%"
+   ],
+   "dates": [],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "measurement"
+  },
+  {
+   "id": "C3",
+   "source_id": "S1",
+   "question_id": "Q1",
+   "statement": "Средняя ежемесячная ставка аренды квартиры в Варшаве составила 2 468 зł.",
+   "quote": "2 468 zł średnia miesięczna stawka czynszu najmu mieszkania w Warszawie",
+   "type": "fact",
+   "data_period": "III квартал 2026",
+   "original_source": null,
+   "figures": [
+    "2 468 zł"
+   ],
+   "dates": [],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "measurement"
+  },
+  {
+   "id": "C5",
+   "source_id": "S4",
+   "question_id": "Q1",
+   "statement": "Средняя аренда двухкомнатной квартиры в Варшаве в 2026 году составляет около 3800–4500 злотых в месяц.",
+   "quote": "Średnia cena najmu mieszkania w Warszawie w 2026 roku to około 3800–4500 zł za dwupokojowe lokale.",
+   "type": "estimate",
+   "data_period": "2026",
+   "original_source": null,
+   "figures": [
+    "3800–4500 zł"
+   ],
+   "dates": [
+    "2026 roku"
+   ],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "retelling"
+  },
+  {
+   "id": "C6",
+   "source_id": "S4",
+   "question_id": "Q2",
+   "statement": "Цена аренды за квадратный метр в Варшаве колеблется примерно от 60 злотых на Targówek до более 80 злотых в Śródmieście.",
+   "quote": "Cena za metr kwadratowy waha się od 60 zł na Targówku do ponad 80 zł w Śródmieściu.",
+   "type": "estimate",
+   "data_period": "2026",
+   "original_source": null,
+   "figures": [
+    "60 zł",
+    "80 zł"
+   ],
+   "dates": [],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "retelling"
+  },
+  {
+   "id": "C7",
+   "source_id": "S4",
+   "question_id": "Q2",
+   "statement": "Разница в цене аренды между самым дешёвым и самым дорогим районом Варшавы для одинакового типа жилья может превышать 60%.",
+   "quote": "Różnica między najtańszą a najdroższą dzielnicą może wynosić ponad 60% za ten sam typ lokalu.",
+   "type": "estimate",
+   "data_period": "2026",
+   "original_source": null,
+   "figures": [
+    "ponad 60%"
+   ],
+   "dates": [],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "retelling"
+  },
+  {
+   "id": "C8",
+   "source_id": "S4",
+   "question_id": "Q2",
+   "statement": "Targówek, Bemowo и Bielany имеют самые низкие медианные цены аренды, часто на 25–35% ниже, чем в Śródmieście.",
+   "quote": "Targówek, Bemowo i Bielany mają najniższe mediany — często 25–35% poniżej Śródmieścia.",
+   "type": "estimate",
+   "data_period": "2026",
+   "original_source": null,
+   "figures": [
+    "25–35%"
+   ],
+   "dates": [],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "retelling"
+  },
+  {
+   "id": "C9",
+   "source_id": "S4",
+   "question_id": "Q3",
+   "statement": "Спрос на аренду в Варшаве поддерживают студенты местных вузов и постоянный приток людей, переезжающих в столицу на работу.",
+   "quote": "Silny jest też segment studencki — działają tu między innymi Uniwersytet Warszawski, Politechnika Warszawska i SGH — oraz nieustanny napływ osób przeprowadzających się do stolicy za pracą.",
+   "type": "opinion",
+   "data_period": null,
+   "original_source": null,
+   "figures": [],
+   "dates": [],
+   "organizations": [
+    "Uniwersytet Warszawski",
+    "Politechnika Warszawska",
+    "SGH"
+   ],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "retelling"
+  },
+  {
+   "id": "C10",
+   "source_id": "S5",
+   "question_id": "Q1",
+   "statement": "По оценке, средний чинш составил около 1 900 злотых в месяц, изменение к предыдущему году −5%.",
+   "quote": "| 2021 | ~1 900 zł | −5% | Lockdowny, praca zdalna poza miastem |",
+   "type": "estimate",
+   "data_period": "2021",
+   "original_source": "Otodom Analytics, NBP, Kluczo",
+   "figures": [
+    "~1 900 zł",
+    "−5%"
+   ],
+   "dates": [
+    "2021"
+   ],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": "Только kawalerka w Warszawie; dane szacunkowe, nie dla całej Polski",
+   "basis": "retelling"
+  },
+  {
+   "id": "C11",
+   "source_id": "S5",
+   "question_id": "Q1",
+   "statement": "По оценке, средний чинш составил около 2 400 злотых в месяц, изменение к предыдущему году +26%.",
+   "quote": "| 2022 | ~2 400 zł | +26% | Napływ uchodźców z Ukrainy, inflacja |",
+   "type": "estimate",
+   "data_period": "2022",
+   "original_source": "Otodom Analytics, NBP, Kluczo",
+   "figures": [
+    "~2 400 zł",
+    "+26%"
+   ],
+   "dates": [
+    "2022"
+   ],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": "Только kawalerka w Warszawie; dane szacunkowe Otodom Analytics i NBP",
+   "basis": "retelling"
+  },
+  {
+   "id": "C12",
+   "source_id": "S5",
+   "question_id": "Q1",
+   "statement": "По оценке, средний чинш составил около 2 700 злотых в месяц, изменение к предыдущему году +13%.",
+   "quote": "| 2023 | ~2 700 zł | +13% | Wysokie stopy — mniej kupujących; BK2% od Q3 nakręca zakupy |",
+   "type": "estimate",
+   "data_period": "2023",
+   "original_source": "Otodom Analytics, NBP, Kluczo",
+   "figures": [
+    "~2 700 zł",
+    "+13%"
+   ],
+   "dates": [
+    "2023"
+   ],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": "Только kawalerka w Warszawie; dane szacunkowe, nie dla całej Polski",
+   "basis": "retelling"
+  },
+  {
+   "id": "C13",
+   "source_id": "S5",
+   "question_id": "Q1",
+   "statement": "По оценке, средний чинш составил около 2 900 злотых в месяц, изменение к предыдущему году +7%.",
+   "quote": "| 2024 | ~2 900 zł | +7% | Normalizacja po BK2%, wzrost nowej podaży deweloperskiej |",
+   "type": "estimate",
+   "data_period": "2024",
+   "original_source": "Otodom Analytics, NBP, Kluczo",
+   "figures": [
+    "~2 900 zł",
+    "+7%"
+   ],
+   "dates": [
+    "2024"
+   ],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": "Только kawalerka w Warszawie; dane szacunkowe, nie dla całej Polski",
+   "basis": "retelling"
+  },
+  {
+   "id": "C14",
+   "source_id": "S5",
+   "question_id": "Q1",
+   "statement": "По оценке, средний чинш составил около 3 000 злотых в месяц, изменение к предыдущему году +4%.",
+   "quote": "| 2025 | ~3 000 zł | +4% | Rynek się stabilizuje |",
+   "type": "estimate",
+   "data_period": "2025",
+   "original_source": "Otodom Analytics, NBP, Kluczo",
+   "figures": [
+    "~3 000 zł",
+    "+4%"
+   ],
+   "dates": [
+    "2025"
+   ],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": "Только kawalerka w Warszawie; dane szacunkowe, nie dla całej Polski",
+   "basis": "retelling"
+  },
+  {
+   "id": "C15",
+   "source_id": "S5",
+   "question_id": "Q1",
+   "statement": "По оценке, средний чинш составил около 3 100 злотых в месяц, изменение к предыдущему году +3%.",
+   "quote": "| 2026 | ~3 100 zł | +3% | Powolny wzrost, nowa podaż |",
+   "type": "estimate",
+   "data_period": "2026",
+   "original_source": "Otodom Analytics, NBP, Kluczo",
+   "figures": [
+    "~3 100 zł",
+    "+3%"
+   ],
+   "dates": [
+    "2026"
+   ],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": "Warszawa, kawalerka; 2026 год — dane szacunkowe, ещё не итоговые",
+   "basis": "retelling"
+  },
+  {
+   "id": "C16",
+   "source_id": "S5",
+   "question_id": "Q1",
+   "statement": "Совокупный рост ставок аренды в Варшаве с 2020 по 2026 год составил около 55%.",
+   "quote": "łączny wzrost cen najmu w Warszawie od 2020 do 2026 wyniósł ok. 55%",
+   "type": "estimate",
+   "data_period": "2020–2026",
+   "original_source": null,
+   "figures": [
+    "55%"
+   ],
+   "dates": [
+    "2020",
+    "2026"
+   ],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "retelling"
+  },
+  {
+   "id": "C17",
+   "source_id": "S5",
+   "question_id": "Q3",
+   "statement": "По оценке, в пиковый момент (2022–2023) в Польше находилось 1,5–2 млн украинцев, и подавляющее большинство из них снимало жильё.",
+   "quote": "Szacuje się, że w szczytowym momencie (2022–2023) w Polsce przebywało 1,5–2 mln Ukraińców, z czego zdecydowana większość wynajmowała mieszkanie.",
+   "type": "estimate",
+   "data_period": "2022–2023",
+   "original_source": null,
+   "figures": [
+    "1,5–2 mln"
+   ],
+   "dates": [
+    "2022–2023"
+   ],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "retelling"
+  },
+  {
+   "id": "C18",
+   "source_id": "S6",
+   "question_id": "Q1",
+   "statement": "Средняя цена аренды квартир в Варшаве по объявлениям составляет 5 420 злотых, рассчитано по 7 026 предложениям.",
+   "quote": "Średnia cena mieszkań na wynajem w mieście Warszawa wynosi 5 420 zł, na podstawie 7 026 ofert z dnia 23.12.2026.",
+   "type": "fact",
+   "data_period": "23.12.2026",
+   "original_source": null,
+   "figures": [
+    "5 420 zł",
+    "7 026"
+   ],
+   "dates": [
+    "23.12.2026"
+   ],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "measurement"
+  },
+  {
+   "id": "C19",
+   "source_id": "S6",
+   "question_id": "Q1",
+   "statement": "Средняя цена аренды за 1 м² квартир в Варшаве по объявлениям составляет 89 злотых, рассчитано по 7 026 предложениям.",
+   "quote": "Średnia cena za m² mieszkań na wynajem w mieście Warszawa wynosi 89 zł, na podstawie 7 026 ofert z dnia 23.12.2026.",
+   "type": "fact",
+   "data_period": "23.12.2026",
+   "original_source": null,
+   "figures": [
+    "89 zł",
+    "7 026"
+   ],
+   "dates": [
+    "23.12.2026"
+   ],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": false,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "measurement"
+  },
+  {
+   "id": "C20",
+   "source_id": "S6",
+   "question_id": "Q2",
+   "statement": "Цены аренды квартир в Варшаве по объявлениям варьируются от 1 650 до 35 001 злотых, рассчитано по 7 026 предложениям.",
+   "quote": "Ceny mieszkań na wynajem w mieście Warszawa wahają się od 1 650 zł do 35 001 zł na podstawie 7 026 ofert z dnia 23.12.2026.",
+   "type": "fact",
+   "data_period": "23.12.2026",
+   "original_source": null,
+   "figures": [
+    "1 650 zł",
+    "35 001 zł",
+    "7 026"
+   ],
+   "dates": [
+    "23.12.2026"
+   ],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "measurement"
+  },
+  {
+   "id": "C21",
+   "source_id": "S6",
+   "question_id": "Q4",
+   "statement": "Средняя площадь квартир, предлагаемых в аренду в Варшаве, составляет 59 м², рассчитано по 7 026 предложениям.",
+   "quote": "Średnia powierzchnia mieszkań na wynajem w mieście Warszawa wynosi 59 m², na podstawie 7 026 ofert z dnia 23.12.2026.",
+   "type": "fact",
+   "data_period": "23.12.2026",
+   "original_source": null,
+   "figures": [
+    "59 m²",
+    "7 026"
+   ],
+   "dates": [
+    "23.12.2026"
+   ],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "measurement"
+  },
+  {
+   "id": "C22",
+   "source_id": "S7",
+   "question_id": "Q1",
+   "statement": "Средняя ставка аренды квартир в Варшаве составляет 85 злотых за м² в месяц.",
+   "quote": "Średnia stawka wynosi 85 PLN/m²/miesiąc.",
+   "type": "estimate",
+   "data_period": "2026",
+   "original_source": null,
+   "figures": [
+    "85 PLN/m²/miesiąc"
+   ],
+   "dates": [],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "retelling"
+  },
+  {
+   "id": "C23",
+   "source_id": "S7",
+   "question_id": "Q1",
+   "statement": "За 5 лет средние цены аренды в Варшаве выросли примерно на 47%.",
+   "quote": "W ciągu 5 lat średnie ceny wynajmu w Warszawie wzrosły o około 47%.",
+   "type": "fact",
+   "data_period": null,
+   "original_source": null,
+   "figures": [
+    "47%"
+   ],
+   "dates": [],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "retelling"
+  },
+  {
+   "id": "C24",
+   "source_id": "S7",
+   "question_id": "Q1",
+   "statement": "Самый резкий рост цен аренды пришёлся на конец 2022 и начало 2023 года: приток более 100 000 беженцев из Украины поднял рынок на 25–30% за несколько месяцев.",
+   "quote": "Najgwałtowniejszy skok miał miejsce na przełomie 2022 i 2023 r.: napływ ponad 100 000 uchodźców z Ukrainy podniósł rynek o 25–30% w zaledwie kilka miesięcy.",
+   "type": "fact",
+   "data_period": "2022–2023",
+   "original_source": "Investropa, NBP",
+   "figures": [
+    "100 000",
+    "25–30%"
+   ],
+   "dates": [
+    "2022",
+    "2023"
+   ],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "retelling"
+  },
+  {
+   "id": "C25",
+   "source_id": "S7",
+   "question_id": "Q2",
+   "statement": "В Śródmieście ставки аренды доходят до 100–150 злотых за м² в месяц, а на окраинах опускаются до 65–75 злотых за м².",
+   "quote": "W Śródmieściu dochodzi do 100–150 PLN/m², a na obrzeżach spada do 65–75 PLN/m².",
+   "type": "fact",
+   "data_period": null,
+   "original_source": null,
+   "figures": [
+    "100–150 PLN/m²",
+    "65–75 PLN/m²"
+   ],
+   "dates": [],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "retelling"
+  },
+  {
+   "id": "C26",
+   "source_id": "S7",
+   "question_id": "Q2",
+   "statement": "Цена за м² в меньших квартирах (студиях) выше, чем в больших.",
+   "quote": "Cena za m² w mniejszych mieszkaniach (kawalerkach) jest wyższa niż w dużych.",
+   "type": "fact",
+   "data_period": null,
+   "original_source": null,
+   "figures": [],
+   "dates": [],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "retelling"
+  },
+  {
+   "id": "C27",
+   "source_id": "S7",
+   "question_id": "Q4",
+   "statement": "Приток новых инвестиционных проектов в 2025–2026 годах увеличил предложение квартир в аренду.",
+   "quote": "Napływ nowych inwestycji w latach 2025-2026 zwiększył podaż.",
+   "type": "fact",
+   "data_period": "2025–2026",
+   "original_source": null,
+   "figures": [],
+   "dates": [
+    "2025-2026"
+   ],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "retelling"
+  },
+  {
+   "id": "C28",
+   "source_id": "S7",
+   "question_id": "Q5",
+   "statement": "Цены в таблице указывают только арендную плату без административного взноса, который нужно добавлять отдельно.",
+   "quote": "Ceny w tabeli: to sam czynsz najmu (tzw. odstępne), bez czynszu administracyjnego.",
+   "type": "fact",
+   "data_period": null,
+   "original_source": null,
+   "figures": [],
+   "dates": [],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "retelling"
+  },
+  {
+   "id": "C29",
+   "source_id": "S8",
+   "question_id": "Q5",
+   "statement": "Динамика средних транзакционных ставок аренды за м² квартир (без эксплуатационных и коммунальных платежей) снизилась во всех группах городов как кв/кв, так и г/г.",
+   "quote": "Dynamika średnich, transakcyjnych stawek najmu mkw. mieszkań (nie uwzględniając opłat eksploatacyjnych i opłat za media) spadła we wszystkich grupach miast zarówno kw./kw., jak i r/r (por. wykres 15).",
+   "type": "fact",
+   "data_period": "I kw. 2021",
+   "original_source": null,
+   "figures": [],
+   "dates": [],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "measurement"
+  },
+  {
+   "id": "C30",
+   "source_id": "S8",
+   "question_id": "Q5",
+   "statement": "Высокое предложение квартир на долгосрочной аренде в крупных городах может способствовать снижению ставок аренды в будущем.",
+   "quote": "Może to sprzyjać spadkom stawek najmu w przyszłości.",
+   "type": "forecast",
+   "data_period": "I kw. 2021",
+   "original_source": null,
+   "figures": [],
+   "dates": [],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "opinion"
+  },
+  {
+   "id": "C31",
+   "source_id": "S8",
+   "question_id": "Q5",
+   "statement": "Несмотря на значительное снижение доходов от аренды, квартиры массово не выставлялись на продажу.",
+   "quote": "Pomimo znacznego spadku przychodów z wynajmu nie wystawiono masowo lokali na sprzedaż2.",
+   "type": "fact",
+   "data_period": "I kw. 2021",
+   "original_source": null,
+   "figures": [],
+   "dates": [],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "measurement"
+  },
+  {
+   "id": "C32",
+   "source_id": "S8",
+   "question_id": "Q5",
+   "statement": "Текущий уровень ставок аренды на долгосрочную аренду в среднем по 7 крупнейшим городам, включая Варшаву, указывает на более низкий показатель доходности аренды квартир.",
+   "quote": "Aktualny poziom stawek czynszów w najmie długoterminowym (średni w 7 największych miastach (Warszawa oraz 6 miast) wskazał niższy poziom wskaźnika opłacalności najmu mieszkań (por. wykres 23).",
+   "type": "fact",
+   "data_period": "I kw. 2021",
+   "original_source": null,
+   "figures": [],
+   "dates": [],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": "инвестиция по-прежнему конкурентна с вкладами и облигациями без учёта транзакционных издержек",
+   "basis": "measurement"
+  },
+  {
+   "id": "C33",
+   "source_id": "S8",
+   "question_id": "Q3",
+   "statement": "Основным фактором роста последних двух индексов доступности жилья были растущие доходы домохозяйств и низкие процентные ставки.",
+   "quote": "Głównym czynnikiem powodującym bieżące wzrosty ostatnich dwóch wskaźników dostępności były rosnące wynagrodzenia gospodarstw domowych oraz niskie stopy procentowe.",
+   "type": "fact",
+   "data_period": "I kw. 2021",
+   "original_source": null,
+   "figures": [],
+   "dates": [],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "measurement"
+  },
+  {
+   "id": "C34",
+   "source_id": "S8",
+   "question_id": "Q3",
+   "statement": "Индекс оценочной доступности квартир в крупных городах, основанный на средней месячной зарплате в секторе предприятий, незначительно вырос в отчетном квартале до уровня 0,79 м².",
+   "quote": "Wskaźnik szacowanej dostępności mieszkań w dużych miastach (bazujący na przeciętnym miesięcznym wynagrodzeniu w sektorze przedsiębiorstw) wzrósł nieznacznie w omawianym kwartale do poziomu 0,79 mkw.",
+   "type": "fact",
+   "data_period": "I kw. 2021",
+   "original_source": null,
+   "figures": [
+    "0,79 mkw."
+   ],
+   "dates": [],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "measurement"
+  },
+  {
+   "id": "C35",
+   "source_id": "S8",
+   "question_id": "Q4",
+   "statement": "Доля Варшавы в числе начатых строительством квартир снизилась до 4% против 8% в I кв. 2020 г.",
+   "quote": "Należy dodać, że rozpoczęta budowa mieszkań przesunęła się z Warszawy (udział w liczbie rozpoczynanych 4% wobec 8% w I 2020 r.)",
+   "type": "fact",
+   "data_period": "I kw. 2021",
+   "original_source": null,
+   "figures": [
+    "4%",
+    "8%"
+   ],
+   "dates": [
+    "I 2020 r."
+   ],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "measurement"
+  },
+  {
+   "id": "C36",
+   "source_id": "S8",
+   "question_id": "Q4",
+   "statement": "В I кв. 2021 г. в Польше сдали в эксплуатацию исторически высокое число квартир, на 7,4% больше г/г.",
+   "quote": "W I kw. 2021 r. oddano do użytkowania11 w Polsce historycznie wysoką liczbę mieszkań, tj. 7,4% więcej r/r (por. wykres 51).",
+   "type": "fact",
+   "data_period": "I kw. 2021",
+   "original_source": null,
+   "figures": [
+    "7,4%"
+   ],
+   "dates": [
+    "I kw. 2021 r."
+   ],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "measurement"
+  }
+ ],
+ "answers": {
+  "evidence": {
+   "groups": [
+    {
+     "main_claim_id": "C18",
+     "supporting_claim_ids": [],
+     "contradicting": [
+      {
+       "claim_id": "C3",
+       "reason": "method"
+      }
+     ]
+    },
+    {
+     "main_claim_id": "C19",
+     "supporting_claim_ids": [],
+     "contradicting": [
+      {
+       "claim_id": "C22",
+       "reason": "method"
+      }
+     ]
+    },
+    {
+     "main_claim_id": "C23",
+     "supporting_claim_ids": [],
+     "contradicting": [
+      {
+       "claim_id": "C16",
+       "reason": "period"
+      }
+     ]
+    },
+    {
+     "main_claim_id": "C11",
+     "supporting_claim_ids": [],
+     "contradicting": []
+    },
+    {
+     "main_claim_id": "C15",
+     "supporting_claim_ids": [],
+     "contradicting": []
+    },
+    {
+     "main_claim_id": "C25",
+     "supporting_claim_ids": [],
+     "contradicting": [
+      {
+       "claim_id": "C6",
+       "reason": "method"
+      }
+     ]
+    },
+    {
+     "main_claim_id": "C8",
+     "supporting_claim_ids": [],
+     "contradicting": []
+    },
+    {
+     "main_claim_id": "C26",
+     "supporting_claim_ids": [],
+     "contradicting": []
+    },
+    {
+     "main_claim_id": "C17",
+     "supporting_claim_ids": [],
+     "contradicting": []
+    },
+    {
+     "main_claim_id": "C9",
+     "supporting_claim_ids": [],
+     "contradicting": []
+    },
+    {
+     "main_claim_id": "C27",
+     "supporting_claim_ids": [],
+     "contradicting": []
+    },
+    {
+     "main_claim_id": "C35",
+     "supporting_claim_ids": [],
+     "contradicting": []
+    },
+    {
+     "main_claim_id": "C1",
+     "supporting_claim_ids": [],
+     "contradicting": [
+      {
+       "claim_id": "C2",
+       "reason": "period"
+      }
+     ]
+    },
+    {
+     "main_claim_id": "C29",
+     "supporting_claim_ids": [],
+     "contradicting": []
+    },
+    {
+     "main_claim_id": "C28",
+     "supporting_claim_ids": [],
+     "contradicting": []
+    }
+   ],
+   "hypotheses": [
+    {
+     "hypothesis_id": "H1",
+     "claim_type": "fact",
+     "supporting_claim_ids": [
+      "C23"
+     ],
+     "contradicting": [],
+     "together_claim_ids": [],
+     "partial_claim_ids": [
+      "C16",
+      "C10",
+      "C15"
+     ]
+    },
+    {
+     "hypothesis_id": "H2",
+     "claim_type": "fact",
+     "supporting_claim_ids": [],
+     "contradicting": [],
+     "together_claim_ids": [],
+     "partial_claim_ids": [
+      "C11",
+      "C12",
+      "C13",
+      "C14",
+      "C15",
+      "C24"
+     ]
+    },
+    {
+     "hypothesis_id": "H3",
+     "claim_type": "fact",
+     "supporting_claim_ids": [],
+     "contradicting": [],
+     "together_claim_ids": [],
+     "partial_claim_ids": []
+    },
+    {
+     "hypothesis_id": "H4",
+     "claim_type": "fact",
+     "supporting_claim_ids": [],
+     "contradicting": [],
+     "together_claim_ids": [],
+     "partial_claim_ids": [
+      "C15",
+      "C30"
+     ]
+    },
+    {
+     "hypothesis_id": "H5",
+     "claim_type": "fact",
+     "supporting_claim_ids": [],
+     "contradicting": [],
+     "together_claim_ids": [],
+     "partial_claim_ids": [
+      "C26"
+     ]
+    }
+   ],
+   "same_origin": []
+  },
+  "recheck": {
+   "answers": [
+    {
+     "item_id": "H2",
+     "status": "confirmed",
+     "supporting_claim_ids": [],
+     "together_claim_ids": [
+      "C11",
+      "C12",
+      "C13",
+      "C14",
+      "C15"
+     ],
+     "partial_claim_ids": [
+      "C24"
+     ],
+     "contradicting_claim_ids": []
+    },
+    {
+     "item_id": "H3",
+     "status": "absent",
+     "supporting_claim_ids": [],
+     "together_claim_ids": [],
+     "partial_claim_ids": [],
+     "contradicting_claim_ids": []
+    },
+    {
+     "item_id": "H4",
+     "status": "partly",
+     "supporting_claim_ids": [],
+     "together_claim_ids": [],
+     "partial_claim_ids": [
+      "C30",
+      "C15",
+      "C13",
+      "C27"
+     ],
+     "contradicting_claim_ids": []
+    },
+    {
+     "item_id": "H5",
+     "status": "absent",
+     "supporting_claim_ids": [],
+     "together_claim_ids": [],
+     "partial_claim_ids": [],
+     "contradicting_claim_ids": []
+    }
+   ]
+  }
+ }
+}

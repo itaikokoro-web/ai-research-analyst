@@ -1,7 +1,7 @@
-"""Исследование в фоне: интерфейс остаётся живым, пока идёт работа.
+"""Research in the background: the interface stays responsive while work goes on.
 
-Задания живут в памяти приложения. Обновление страницы их не прерывает, а остановка
-сервера прерывает.
+Jobs live in the application's memory. Refreshing the page does not interrupt them, stopping
+the server does.
 """
 
 import logging
@@ -49,15 +49,15 @@ class Job:
         return self.status == "running"
 
     def stop(self) -> None:
-        """Попросить остановиться. Уже отправленные запросы доработают и будут оплачены."""
+        """Ask the job to stop. Requests already sent will finish and will be charged."""
         self.progress.stop.set()
 
 
 def start_job(options: ResearchOptions, settings: Settings) -> Job:
-    """Проверить ввод и запустить исследование. Одновременно идёт только одно."""
+    """Check the input and start the research. Only one runs at a time."""
     options = check_options(options)
     progress = Progress()
-    # Клиенты создаём до запуска: если нет ключа, ошибка появится сразу и бесплатно.
+    # Clients are created before the start: a missing key shows up at once and for free.
     llm = LLMClient(settings, stop=progress.stop)
     engine = SearchEngine.from_settings(settings)
     with _lock:
@@ -102,10 +102,10 @@ def _work(job: Job, settings: Settings) -> None:
     except ResearchError as error:
         job.error = str(error)
     except Exception:
-        # Без этого поток умер бы молча, а страница вечно показывала бы «выполняется».
+        # Without this the thread would die silently and the page would show "running" forever.
         logger.exception("Непредвиденная ошибка исследования")
         job.error = "Непредвиденная ошибка. Подробности записаны в logs/app.log."
     finally:
         job.finished = time.monotonic()
-        job.status = status  # последним: интерфейс увидит уже полный результат
+        job.status = status  # last: by now the interface sees the complete result
         logger.info("Исследование %s: %s, $%.4f", job.id, status, job.llm.total_cost_usd)

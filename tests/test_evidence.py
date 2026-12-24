@@ -1,7 +1,7 @@
-"""Evidence Analysis на заранее подготовленных данных (fixtures/evidence_scenarios.json).
+"""Evidence analysis on prepared data (fixtures/evidence_scenarios.json).
 
-В каждом сценарии заданы страницы, утверждения и ответ модели. Проверяем не модель, а то,
-какой уровень доказательности и какое объяснение выводит из этого программа.
+Every scenario defines pages, claims and the model's answer. This tests not the model but
+the evidence level and explanation the program derives from it.
 """
 
 import json
@@ -16,7 +16,7 @@ from research.steps.evidence import MappingDraft, analyze_evidence
 from research.steps.verify import verify_quotes
 from tests.helpers import FakeLLM, make_plan, make_source
 
-TODAY = date(2026, 12, 24)  # постоянная дата: через год тесты дадут тот же результат
+TODAY = date(2026, 12, 24)  # a fixed date: the tests will give the same result a year from now
 SCENARIOS = json.loads(
     (Path(__file__).parent / "fixtures" / "evidence_scenarios.json").read_text(encoding="utf-8")
 )
@@ -61,7 +61,7 @@ def test_scenario(name):
     for words in expected["words"]:
         assert words in item.explanation
 
-    # Всё показанное взято из базы: адреса и цитаты совпадают с исходными данными.
+    # Everything shown comes from the data: addresses and quotes match the originals.
     urls = {data["id"]: f"https://{data['site']}/{data['id']}" for data in scenario["sources"]}
     quotes = {data["id"]: data["quote"] for data in scenario["claims"]}
     for ref in [*item.supporting_sources, *item.contradicting_sources]:
@@ -84,7 +84,7 @@ def test_outdated_differences_and_gaps_are_listed():
     analysis = analyze(SCENARIOS["different_period_is_not_a_contradiction"])
     assert [(o.claim_id, o.year) for o in analysis.outdated] == [("C2", 2019)]
     assert [(d.source_ids, d.kind) for d in analysis.differences] == [(("S1", "S2"), "period")]
-    # Гипотезу плана модель не упомянула: она не пропадает, а попадает в пробелы.
+    # The model did not mention the plan's hypothesis: it goes to the gaps, it is not lost.
     assert any(gap.startswith("H1: недостаточно данных") for gap in analysis.gaps)
 
 
@@ -99,8 +99,8 @@ def with_methods(*methods):
 def test_difference_of_methods_needs_known_methods():
     analysis = with_methods("Survey of 500 firms", None, "Tax records")
     assert [d.kind for d in analysis.differences] == ["method"]
-    assert analysis.evidence_map[0].contradicting_sources  # результаты всё равно расходятся
-    # Методика одной стороны неизвестна: объяснять ею расхождение нельзя.
+    assert analysis.evidence_map[0].contradicting_sources  # the results still differ
+    # One side's method is unknown: it cannot explain the difference.
     assert with_methods("Survey of 500 firms", None, None).differences == []
 
 
@@ -141,7 +141,7 @@ def test_source_that_contradicts_itself_is_named():
         ("fact", ["high", "low"], [], False, "medium"),
         ("fact", ["medium", "medium"], [], False, "medium"),
         ("fact", ["medium"], [], False, "low"),
-        ("fact", ["low"] * 5, [], False, "low"),  # количество слабых не заменяет качество
+        ("fact", ["low"] * 5, [], False, "low"),  # many weak sources do not replace quality
         ("fact", ["high", "high"], ["low"], False, "medium"),
         ("fact", ["high", "high"], ["medium"], False, "low"),
         ("fact", ["high", "high"], [], True, "medium"),
@@ -170,7 +170,7 @@ def test_independence_of_sources():
     assert groups(raw("S1", "a.com"), raw("S2", "b.com")) == 2
     assert groups(raw("S1", "idc.com"), raw("S2", "my.idc.com")) == 1
     assert groups(raw("S1", "arxiv.org", "academic"), raw("S2", "arxiv.org", "academic")) == 2
-    # Блог пересказывает данные ведомства, которое тоже есть среди источников.
+    # The blog retells data from an agency that is also among the sources.
     assert groups(raw("S1", "a.com", publisher="Eurostat"), raw("S2", "b.com"),
                   b={"original_source": "eurostat"}) == 1
     assert groups(raw("S1", "a.com"), raw("S2", "b.com"),
@@ -181,12 +181,12 @@ def test_independence_of_sources():
     "type_, period, published, outdated",
     [
         ("fact", "2015–2023", None, False),
-        ("fact", "2022", "2026-01-01", True),  # свежая статья со старыми данными
+        ("fact", "2022", "2026-01-01", True),  # a recent article with old data
         ("fact", None, "2020-01-01", True),
-        ("fact", None, None, False),  # возраст неизвестен: не угадываем
+        ("fact", None, None, False),  # the age is unknown: do not guess
         ("forecast", "2030", "2026-01-01", False),
         ("forecast", "2030", "2020-01-01", True),
-        ("forecast", "2025", "2024-01-01", True),  # срок прогноза прошёл
+        ("forecast", "2025", "2024-01-01", True),  # the forecast date has passed
     ],
 )
 def test_outdated_rules(type_, period, published, outdated):

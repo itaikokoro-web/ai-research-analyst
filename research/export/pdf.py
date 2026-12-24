@@ -1,4 +1,4 @@
-"""Документ → PDF."""
+"""Document → PDF."""
 
 import logging
 from pathlib import Path
@@ -21,9 +21,9 @@ from research.export.document import (
     Table,
     statement_notes,
 )
+from research.i18n import Texts
 
-# Встроенные шрифты PDF не знают кириллицы, поэтому берём шрифт системы.
-# В каждом наборе: обычный, жирный, курсив.
+# Built-in PDF fonts have no Cyrillic, so a system font is used. Each set: regular, bold, italic.
 _FONT_SETS = [
     [Path("C:/Windows/Fonts") / name for name in ("segoeui.ttf", "segoeuib.ttf", "segoeuii.ttf")],
     [Path("C:/Windows/Fonts") / name for name in ("arial.ttf", "arialbd.ttf", "ariali.ttf")],
@@ -40,10 +40,9 @@ _LINE, _PANEL, _WARNING = (214, 220, 228), (242, 245, 249), (166, 60, 28)
 _STRENGTH_COLORS = {
     "high": (22, 110, 70), "medium": (23, 78, 122), "low": (160, 88, 10), "insufficient": _MUTED,
 }
-_STRENGTH_BY_NAME = {name: _STRENGTH_COLORS[key] for key, name in STRENGTH_NAMES.items()}
 
 
-# Строка таблицы не может быть выше страницы. Полный текст есть в Markdown.
+# A table row cannot be taller than a page. The full text is in the Markdown file.
 _MAX_CELL_CHARS = 700
 
 
@@ -53,7 +52,7 @@ def save_pdf(document: Document, path: Path) -> None:
         pdf.build()
         pdf.output(str(path))
     except (ValueError, FPDFException) as error:
-        # Отчёт к этому моменту оплачен: сбой вёрстки не должен его отменить.
+        # The report is already paid for: a layout failure must not cancel it.
         raise ExportError(f"Не удалось сверстать PDF: {error}") from error
 
 
@@ -61,6 +60,10 @@ class _ReportPDF(FPDF):
     def __init__(self, document: Document):
         super().__init__(format="A4")
         self.document = document
+        self.t = Texts(document.language)
+        self._strength_colors = {
+            self.t(name): _STRENGTH_COLORS[key] for key, name in STRENGTH_NAMES.items()
+        }
         fonts = next((s for s in _FONT_SETS if all(path.exists() for path in s)), None)
         if fonts is None:
             raise ExportError(
@@ -69,13 +72,13 @@ class _ReportPDF(FPDF):
             )
         for style, font in zip(("", "B", "I"), fonts):
             self.add_font("Report", style, font)
-        # Предупреждения о редких символах не должны засорять вывод.
+        # Warnings about rare characters must not clutter the output.
         logging.getLogger("fontTools").setLevel(logging.ERROR)
         self.set_margins(20, 20, 20)
         self.set_auto_page_break(True, margin=20)
         self.set_title(document.title)
         self.set_creator("AI Research Analyst")
-        self.set_lang("ru")
+        self.set_lang(document.language)
 
     def header(self) -> None:
         if self.page_no() == 1:
@@ -108,7 +111,7 @@ class _ReportPDF(FPDF):
         self.rect(0, 0, self.w, 6, style="F")
         self.set_y(32)
         self._font(10, "B", _ACCENT)
-        self.cell(0, 6, "АНАЛИТИЧЕСКИЙ ОТЧЁТ", new_x="LMARGIN", new_y="NEXT")
+        self.cell(0, 6, self.t("АНАЛИТИЧЕСКИЙ ОТЧЁТ"), new_x="LMARGIN", new_y="NEXT")
         self.ln(3)
         self._font(23, "B")
         self.multi_cell(0, 10.5, self.document.title, align="L", new_x="LMARGIN", new_y="NEXT")
@@ -129,11 +132,11 @@ class _ReportPDF(FPDF):
             self.multi_cell(0, 6, value, align="L", new_x="LMARGIN", new_y="NEXT")
         self.ln(8)
         self._font(12, "B", _ACCENT)
-        self.cell(0, 7, "Содержание", new_x="LMARGIN", new_y="NEXT")
+        self.cell(0, 7, self.t("Содержание"), new_x="LMARGIN", new_y="NEXT")
         self.ln(1)
         self.insert_toc_placeholder(_draw_contents, pages=1)
 
-    # --- Блоки ---
+    # --- Blocks ---
 
     def _draw(self, block) -> None:
         match block:
@@ -160,7 +163,7 @@ class _ReportPDF(FPDF):
                 raise TypeError(f"Неизвестный блок: {type(block).__name__}")
 
     def _heading(self, block: Heading) -> None:
-        # Заголовок не должен остаться один внизу страницы.
+        # A heading must not be left alone at the bottom of a page.
         self._keep_together(72 if block.level == 1 else 50)
         text = _clean(block.text)
         if block.level == 1:
@@ -197,12 +200,12 @@ class _ReportPDF(FPDF):
         self._citations(block.sources)
         if block.contradicting:
             self._font(9, color=_WARNING)
-            self.write(5.6, "  против:")
+            self.write(5.6, f"  {self.t('против')}:")
             self._citations(block.contradicting, _WARNING)
         self.ln(5.8)
         self._font(8.5, color=color)
-        self.multi_cell(0, 4.6, statement_notes(block), align="L", new_x="LMARGIN", new_y="NEXT")
-        # Полоса слева показывает уровень. Вывод, перешедший на новую страницу, остаётся без неё.
+        self.multi_cell(0, 4.6, statement_notes(block, self.t.language), align="L", new_x="LMARGIN", new_y="NEXT")
+        # The bar on the left shows the level. A conclusion that moved to a new page has none.
         if self.page == page:
             self.set_fill_color(*color)
             self.rect(margin, top + 0.6, 1.1, self.get_y() - top - 1, style="F")
@@ -212,7 +215,7 @@ class _ReportPDF(FPDF):
 
     def _citations(self, numbers: list[int], color=_ACCENT) -> None:
         self._font(9, "B", color)
-        # Ссылка ведёт к записи с этим номером в списке источников.
+        # The link leads to the record with this number in the list of sources.
         for number in numbers:
             self.write(5.6, f" [{number}]", link=f"#source-{number}")
 
@@ -223,9 +226,9 @@ class _ReportPDF(FPDF):
         self.set_x(margin + 5)
         if block.label:
             self._font(9.5, "B", _WARNING if block.label == "Против" else _INK)
-            self.write(5.2, f"{block.label}: ")
+            self.write(5.2, f"{self.t(block.label)}: ")
         self._font(9.5, "I")
-        self.write(5.2, f"«{_clean(block.text)}»")
+        self.write(5.2, self.t.quote(_clean(block.text)))
         self._citations([block.source])
         self.set_left_margin(margin)
         self.set_x(margin)
@@ -234,7 +237,7 @@ class _ReportPDF(FPDF):
     def _table(self, block: Table) -> None:
         self._font(8.5)
         self.set_draw_color(*_LINE)
-        # Иначе ячейки зальёт цвет, оставшийся от предыдущего блока.
+        # Otherwise the cells would take the colour left over from the previous block.
         self.set_fill_color(255, 255, 255)
         head = FontFace(emphasis="BOLD", color=_ACCENT, fill_color=_PANEL)
         with self.table(
@@ -247,7 +250,7 @@ class _ReportPDF(FPDF):
                 for index, cell in enumerate(cells):
                     style = None
                     if index == block.strength_column:
-                        style = FontFace(emphasis="BOLD", color=_STRENGTH_BY_NAME[cell])
+                        style = FontFace(emphasis="BOLD", color=self._strength_colors[cell])
                     if len(cell) > _MAX_CELL_CHARS:
                         cell = f"{cell[:_MAX_CELL_CHARS]}…"
                     row.cell(_clean(cell, keep_lines=True), style=style)
@@ -272,7 +275,7 @@ class _ReportPDF(FPDF):
         self.set_x(margin)
         self.ln(3)
 
-    # --- Мелочи ---
+    # --- Small helpers ---
 
     def _font(self, size: float, style: str = "", color=_INK) -> None:
         self.set_font("Report", style, size)

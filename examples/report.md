@@ -1,275 +1,275 @@
-# Использование AI-агентов предприятиями ЕС: распространение, эффект и препятствия
+# AI agents in EU enterprises: adoption, results and obstacles
 
-Аналитический отчёт · 24.12.2026
+Research report · 24 Dec 2026
 
-> **Пример на учебных данных. Источники, организации и числа вымышлены: используйте отчёт только как образец оформления.**
+> **Sample with made-up data. The sources, organisations and numbers are fictional: use this report only to see the format.**
 
-- **География:** Европейский союз
-- **Период:** 2021–2026, прогнозы до 2030
-- **Отрасль:** Все отрасли, предприятия от 10 сотрудников
-- **Источников:** 7
+- **Region:** European Union
+- **Period:** 2021–2026, forecasts to 2030
+- **Industry:** All industries, enterprises with 10 or more employees
+- **Sources:** 7
 
-**Содержание**
+**Contents**
 
-- 1. Executive Summary — Краткое резюме
-- 2. Research Objective — Цель исследования
-- 3. Research Methodology — Методология
-- 4. Key Findings — Ключевые результаты
-- 5. Market / Topic Overview — Обзор темы
-- 6. Evidence Analysis — Анализ доказательств
-- 7. Contradictions and Conflicting Data — Противоречия
-- 8. Risks and Limitations — Риски и ограничения
-- 9. Future Outlook — Прогнозы
-- 10. Final Conclusions — Итоговые выводы
-- 11. Sources and References — Источники
+- 1. Executive summary
+- 2. Research objective
+- 3. Methodology
+- 4. Key findings
+- 5. Topic overview
+- 6. Evidence analysis
+- 7. Contradictions and conflicting data
+- 8. Risks and limitations
+- 9. Outlook
+- 10. Conclusions
+- 11. Sources
 
-## 1. Executive Summary — Краткое резюме
+## 1. Executive summary
 
-- По данным статистического ведомства и университетского опроса, в 2026 году AI-агентов использовали 32% предприятий ЕС, но консалтинговая компания называет 15%. [\[1\]](https://statistics.example/report) [\[2\]](https://university.example/report) [\[7\]](https://news.example/report) (против: [\[3\]](https://consulting.example/report))<br>
-  <sub>Факт · доказательность низкая · E1 · есть противоречащие данные</sub>
+- The statistics office and a university survey both put adoption at 32% of EU enterprises in 2026, while a consulting firm reports 15%. [\[1\]](https://statistics.example/report) [\[2\]](https://university.example/report) [\[7\]](https://news.example/report) (against: [\[3\]](https://consulting.example/report))<br>
+  <sub>Fact · evidence: low · E1 · conflicting data exists</sub>
 
-- Крупные предприятия используют AI-агентов чаще малых: 71% против 27%. [\[1\]](https://statistics.example/report)<br>
-  <sub>Факт · доказательность средняя · E2</sub>
+- Large enterprises use AI agents more often than small ones: 71% against 27%. [\[1\]](https://statistics.example/report)<br>
+  <sub>Fact · evidence: medium · E2</sub>
 
-- Нехватка специалистов — самое частое препятствие для предприятий ЕС. [\[1\]](https://statistics.example/report) [\[2\]](https://university.example/report)<br>
-  <sub>Факт · доказательность высокая · E3</sub>
+- A shortage of skilled staff is the most common obstacle for EU enterprises. [\[1\]](https://statistics.example/report) [\[2\]](https://university.example/report)<br>
+  <sub>Fact · evidence: high · E3</sub>
 
-- Собранные источники не подтверждают, что внедрение AI-агентов сокращает число рабочих мест.<br>
-  <sub>Аналитический вывод · данных недостаточно · H2</sub>
+- The collected sources do not confirm that adopting AI agents reduces the number of jobs.<br>
+  <sub>Analysis · insufficient data · H2</sub>
 
-### Доказательная база
+### Evidence base
 
-| Показатель | Значение |
+| Measure | Value |
 | --- | --- |
-| Изучено источников | 7 |
-| Утверждений с проверенной цитатой | 12 |
-| Сопоставлено утверждений и гипотез | 10 |
-| Доказательность: высокая / средняя / низкая / данных недостаточно | 1 / 3 / 5 / 1 |
-| Из них с противоречивыми данными | 3 |
+| Sources studied | 7 |
+| Claims with a verified quote | 12 |
+| Claims and hypotheses mapped | 10 |
+| Evidence strength: high / medium / low / insufficient data | 1 / 3 / 5 / 1 |
+| Of these, with conflicting data | 3 |
 
-## 2. Research Objective — Цель исследования
+## 2. Research objective
 
-Исследовать тему «Использование AI-агентов предприятиями ЕС: распространение, эффект и препятствия» и ответить на вопросы ниже.
+Study the topic “AI agents in EU enterprises: adoption, results and obstacles” and answer the questions below.
 
-| № | Направление | Вопрос |
+| № | Area | Question |
 | --- | --- | --- |
-| Q1 | Распространение | Какая доля предприятий ЕС использует AI-агентов? |
-| Q2 | Эффект | Какой измеримый результат получают предприятия? |
-| Q3 | Препятствия | Что мешает внедрению? |
-| Q4 | Прогнозы | Как изменится использование к 2030 году? |
-| Q5 | Регулирование | Как регулирование влияет на внедрение? |
+| Q1 | Adoption | What share of EU enterprises uses AI agents? |
+| Q2 | Results | What measurable results do enterprises get? |
+| Q3 | Obstacles | What gets in the way of adoption? |
+| Q4 | Forecasts | How will usage change by 2030? |
+| Q5 | Regulation | How does regulation affect adoption? |
 
-### Проверяемые гипотезы
+### Hypotheses to test
 
-| № | Гипотеза | Какие данные нужны |
+| № | Hypothesis | Data needed |
 | --- | --- | --- |
-| H1 | Крупные предприятия используют AI-агентов чаще малых | доля по размеру предприятия, % |
-| H2 | Внедрение AI-агентов сокращает число рабочих мест | изменение занятости, % |
-| H3 | К 2030 году AI-агентов будет использовать большинство предприятий ЕС | прогноз доли, % |
+| H1 | Large enterprises use AI agents more often than small ones | share by enterprise size, % |
+| H2 | Adopting AI agents reduces the number of jobs | change in employment, % |
+| H3 | By 2030 most EU enterprises will use AI agents | forecast share, % |
 
-## 3. Research Methodology — Методология
+## 3. Methodology
 
-- Поиск. По каждому вопросу выполнены поисковые запросы, для части вопросов отдельно проверены официальные и научные сайты. Отобрано источников: 7.
-- Оценка источников. Учтены первичность данных, издатель, автор, дата и коммерческая заинтересованность. Надёжность источников: высокая — 4, средняя — 2, низкая — 1.
-- Извлечение. Из страниц взяты утверждения с дословными цитатами. Программа сверила каждую цитату с текстом страницы. Осталось утверждений: 12.
-- Сопоставление. Утверждения разных источников сгруппированы: что подтверждает друг друга, а что противоречит. Пересказы одних данных считаются одним источником.
-- Проверка отчёта. Каждый вывод сверен с цитатами, на которые он опирается. Снято выводов: 0.
+- Search. Every question was searched, and official and academic sites were searched separately for some of them. Sources selected: 7.
+- Source rating. It considers whether the data is first-hand, the publisher, the author, the date and commercial interest. Source reliability: high — 4, medium — 2, low — 1.
+- Extraction. Claims were taken from the pages together with verbatim quotes. The program matched every quote against the page text, and an AI model checked the quote together with the text around it. Claims kept: 12.
+- Mapping. Claims from different sources were grouped by what agrees and what conflicts. Retellings of the same data count as one source.
+- Report check. An AI model compared every conclusion with its quotes, and every “not confirmed” with all the collected data. Conclusions removed: 0.
 
-### Как читать пометки
+### How to read the labels
 
-| Пометка | Что означает |
+| Label | Meaning |
 | --- | --- |
-| Факт | Прямо сказано в источниках о прошлом или настоящем |
-| Прогноз | Ожидание источника о будущем, а не свершившееся событие |
-| Аналитический вывод | Сделан при подготовке отчёта из сопоставления данных |
-| Доказательность высокая | Не меньше двух независимых надёжных источников, хотя бы один с высокой надёжностью, серьёзных возражений нет |
-| Доказательность средняя | Один источник с высокой надёжностью или два независимых со средней |
-| Доказательность низкая | Источник один или слабый, данные устарели либо другой источник возражает |
-| Данных недостаточно | Ни одна проверенная цитата этого не подтверждает |
+| Fact | Stated directly in the sources about the past or present |
+| Forecast | What a source expects to happen, not something that has happened |
+| Analysis | Drawn while writing the report by comparing the data |
+| Evidence: high | At least two independent reliable sources, one of them highly reliable, or the official text of the document itself; no serious objections |
+| Evidence: medium | One highly reliable source, or two independent sources of medium reliability |
+| Evidence: low | A single or weak source, outdated data, or another source disagrees |
+| Insufficient data | No verified quote confirms it |
 
-*Числа в квадратных скобках — номера источников из раздела 11, обозначения E и H — строки таблиц в разделе 6.*
+*Numbers in square brackets refer to the sources in section 11; E and H refer to table rows in section 6.*
 
-## 4. Key Findings — Ключевые результаты
+## 4. Key findings
 
-- Нехватку специалистов назвали препятствием 64% предприятий в официальном обследовании и 61% в университетском опросе. [\[1\]](https://statistics.example/report) [\[2\]](https://university.example/report)<br>
-  <sub>Факт · доказательность высокая · E3</sub>
+- 64% of enterprises in the official survey and 61% in the university survey named the shortage of skilled staff as an obstacle. [\[1\]](https://statistics.example/report) [\[2\]](https://university.example/report)<br>
+  <sub>Fact · evidence: high · E3</sub>
 
-- В 2026 году AI-агентов использовали 71% крупных и 27% малых предприятий ЕС. [\[1\]](https://statistics.example/report)<br>
-  <sub>Факт · доказательность средняя · E2</sub>
+- In 2026, 71% of large and 27% of small EU enterprises used AI agents. [\[1\]](https://statistics.example/report)<br>
+  <sub>Fact · evidence: medium · E2</sub>
 
-- Два независимых источника оценивают долю предприятий ЕС с AI-агентами в 32%, третий — в 15%. [\[1\]](https://statistics.example/report) [\[2\]](https://university.example/report) [\[7\]](https://news.example/report) (против: [\[3\]](https://consulting.example/report))<br>
-  <sub>Факт · доказательность низкая · E1 · есть противоречащие данные</sub>
+- Two independent sources put the share of EU enterprises using AI agents at 32%, a third at 15%. [\[1\]](https://statistics.example/report) [\[2\]](https://university.example/report) [\[7\]](https://news.example/report) (against: [\[3\]](https://consulting.example/report))<br>
+  <sub>Fact · evidence: low · E1 · conflicting data exists</sub>
 
-- Среди предприятий, внедривших AI-агентов, 58% сообщили о сокращении времени обработки заявок. [\[2\]](https://university.example/report)<br>
-  <sub>Факт · доказательность средняя · E4</sub>
+- Among enterprises that adopted AI agents, 58% reported shorter request processing times. [\[2\]](https://university.example/report)<br>
+  <sub>Fact · evidence: medium · E4</sub>
 
-## 5. Market / Topic Overview — Обзор темы
+## 5. Topic overview
 
-### Распространение
+### Adoption
 
-- В 2021 году AI-агентов использовали 4% предприятий ЕС. [\[6\]](https://archive.example/report)<br>
-  <sub>Факт · доказательность низкая · E7</sub>
+- In 2021, 4% of EU enterprises used AI agents. [\[6\]](https://archive.example/report)<br>
+  <sub>Fact · evidence: low · E7</sub>
 
-- За 2021–2026 годы доля предприятий с AI-агентами выросла, хотя оценки текущего уровня расходятся: 32% или 15%. [\[1\]](https://statistics.example/report) [\[2\]](https://university.example/report) [\[6\]](https://archive.example/report) [\[7\]](https://news.example/report) (против: [\[3\]](https://consulting.example/report))<br>
-  <sub>Аналитический вывод · доказательность низкая · E7, E1 · есть противоречащие данные</sub>
+- The share of enterprises using AI agents grew between 2021 and 2026, although estimates of the current level differ: 32% or 15%. [\[1\]](https://statistics.example/report) [\[2\]](https://university.example/report) [\[6\]](https://archive.example/report) [\[7\]](https://news.example/report) (against: [\[3\]](https://consulting.example/report))<br>
+  <sub>Analysis · evidence: low · E7, E1 · conflicting data exists</sub>
 
-### Эффект
+### Results
 
-- О сокращении времени обработки заявок сообщили сами внедрившие предприятия. [\[2\]](https://university.example/report)<br>
-  <sub>Факт · доказательность средняя · E4</sub>
+- The shorter processing times were reported by the adopting enterprises themselves. [\[2\]](https://university.example/report)<br>
+  <sub>Fact · evidence: medium · E4</sub>
 
-- Один поставщик сообщает, что его клиенты окупают AI-агентов за 3 месяца. [\[5\]](https://vendor.example/blog)<br>
-  <sub>Факт · доказательность низкая · E5</sub>
+- One vendor says its customers see payback on AI agents in 3 months. [\[5\]](https://vendor.example/blog)<br>
+  <sub>Fact · evidence: low · E5</sub>
 
-### Препятствия
+### Obstacles
 
-- О нехватке специалистов говорят и официальное обследование, и университетский опрос. [\[1\]](https://statistics.example/report) [\[2\]](https://university.example/report)<br>
-  <sub>Факт · доказательность высокая · E3</sub>
+- Both the official survey and the university survey point to a shortage of skilled staff. [\[1\]](https://statistics.example/report) [\[2\]](https://university.example/report)<br>
+  <sub>Fact · evidence: high · E3</sub>
 
-## 6. Evidence Analysis — Анализ доказательств
+## 6. Evidence analysis
 
-### Утверждения из источников
+### Claims from the sources
 
-| № | Утверждение и обоснование уровня | Тип | Доказательность | Источники |
+| № | Claim and reason for the level | Type | Evidence strength | Sources |
 | --- | --- | --- | --- | --- |
-| E1 | В 2026 году 32% предприятий ЕС с 10 и более сотрудниками использовали хотя бы одного AI-агента.<br>За: независимых источников 2, надёжность: \[1\] и \[7\] — высокая; \[2\] — высокая. Против: независимых источников 1, надёжность: \[3\] — средняя. \[6\] даёт другие данные, различается период. | факт | низкая | за: \[1\] \[2\] \[7\]<br>против: \[3\] |
-| E2 | В 2026 году AI-агентов использовали 71% крупных и 27% малых предприятий ЕС.<br>За: независимых источников 1, надёжность: \[1\] — высокая. Независимого подтверждения нет. | факт | средняя | за: \[1\] |
-| E3 | Главным препятствием предприятия назвали нехватку специалистов: 64%.<br>За: независимых источников 2, надёжность: \[1\] — высокая; \[2\] — высокая. | факт | высокая | за: \[1\] \[2\] |
-| E4 | 58% предприятий, внедривших AI-агентов, сообщили о сокращении времени обработки заявок.<br>За: независимых источников 1, надёжность: \[2\] — высокая. Независимого подтверждения нет. | факт | средняя | за: \[2\] |
-| E5 | Клиенты поставщика окупают AI-агентов за 3 месяца.<br>За: независимых источников 1, надёжность: \[5\] — низкая. Независимого подтверждения нет. Период данных неизвестен. | факт | низкая | за: \[5\] |
-| E6 | К 2030 году AI-агентов будут использовать 60% предприятий ЕС.<br>За: независимых источников 1, надёжность: \[4\] — высокая. Независимого подтверждения нет. Против: независимых источников 1, надёжность: \[3\] — средняя. Прочитано не полностью: \[4\]. Это прогноз, поэтому уровень не выше среднего. | прогноз | низкая | за: \[4\]<br>против: \[3\] |
-| E7 | В 2021 году AI-агентов использовали 4% предприятий ЕС.<br>За: независимых источников 1, надёжность: \[6\] — высокая. Независимого подтверждения нет. Все данные старше 3 лет или срок прогноза прошёл. | факт | низкая | за: \[6\] |
+| E1 | In 2026, 32% of EU enterprises with 10 or more employees used at least one AI agent.<br>For: independent sources 2, reliability: \[1\] and \[7\] — high; \[2\] — high. Against: independent sources 1, reliability: \[3\] — medium. \[6\] gives different data because of a different period. | fact | low | for: \[1\] \[2\] \[7\]<br>against: \[3\] |
+| E2 | In 2026, 71% of large and 27% of small EU enterprises used AI agents.<br>For: independent sources 1, reliability: \[1\] — high. There is no independent confirmation. | fact | medium | for: \[1\] |
+| E3 | Enterprises named the lack of skilled staff as the main obstacle: 64%.<br>For: independent sources 2, reliability: \[1\] — high; \[2\] — high. | fact | high | for: \[1\] \[2\] |
+| E4 | 58% of enterprises that adopted AI agents reported shorter request processing times.<br>For: independent sources 1, reliability: \[2\] — high. There is no independent confirmation. | fact | medium | for: \[2\] |
+| E5 | Customers of one vendor see payback on AI agents in 3 months.<br>For: independent sources 1, reliability: \[5\] — low. There is no independent confirmation. The period of the data is unknown. | fact | low | for: \[5\] |
+| E6 | By 2030, 60% of EU enterprises will use AI agents.<br>For: independent sources 1, reliability: \[4\] — high. There is no independent confirmation. Against: independent sources 1, reliability: \[3\] — medium. Not read in full: \[4\]. This is a forecast, so the level cannot exceed medium. | forecast | low | for: \[4\]<br>against: \[3\] |
+| E7 | In 2021, 4% of EU enterprises used AI agents.<br>For: independent sources 1, reliability: \[6\] — high. There is no independent confirmation. All the data is older than 3 years, or the forecast date has passed. | fact | low | for: \[6\] |
 
-### Гипотезы исследования
+### Research hypotheses
 
-| № | Утверждение и обоснование уровня | Тип | Доказательность | Источники |
+| № | Claim and reason for the level | Type | Evidence strength | Sources |
 | --- | --- | --- | --- | --- |
-| H1 | Крупные предприятия используют AI-агентов чаще малых<br>За: независимых источников 1, надёжность: \[1\] — высокая. Независимого подтверждения нет. | факт | средняя | за: \[1\] |
-| H2 | Внедрение AI-агентов сокращает число рабочих мест<br>Ни один источник это не подтверждает. | факт | данных недостаточно | за: нет |
-| H3 | К 2030 году AI-агентов будет использовать большинство предприятий ЕС<br>За: независимых источников 1, надёжность: \[4\] — высокая. Независимого подтверждения нет. Против: независимых источников 1, надёжность: \[3\] — средняя. Прочитано не полностью: \[4\]. Это прогноз, поэтому уровень не выше среднего. | прогноз | низкая | за: \[4\]<br>против: \[3\] |
+| H1 | Large enterprises use AI agents more often than small ones<br>For: independent sources 1, reliability: \[1\] — high. There is no independent confirmation. | fact | medium | for: \[1\] |
+| H2 | Adopting AI agents reduces the number of jobs<br>No source confirms this. | fact | insufficient data | for: none |
+| H3 | By 2030 most EU enterprises will use AI agents<br>For: independent sources 1, reliability: \[4\] — high. There is no independent confirmation. Against: independent sources 1, reliability: \[3\] — medium. Not read in full: \[4\]. This is a forecast, so the level cannot exceed medium. | forecast | low | for: \[4\]<br>against: \[3\] |
 
-## 7. Contradictions and Conflicting Data — Противоречия
+## 7. Contradictions and conflicting data
 
-### E1. В 2026 году 32% предприятий ЕС с 10 и более сотрудниками использовали хотя бы одного AI-агента.
+### E1. In 2026, 32% of EU enterprises with 10 or more employees used at least one AI agent.
 
-> **За:** «In 2026, 32% of EU enterprises with 10 or more employees used at least one AI agent.» [\[1\]](https://statistics.example/report)
+> **For:** “In 2026, 32% of EU enterprises with 10 or more employees used at least one AI agent.” [\[1\]](https://statistics.example/report)
 
-> **За:** «Our survey of 1,200 EU enterprises shows that 32% used AI agents in 2026.» [\[2\]](https://university.example/report)
+> **For:** “Our survey of 1,200 EU enterprises shows that 32% used AI agents in 2026.” [\[2\]](https://university.example/report)
 
-> **За:** «The statistics office says 32% of EU enterprises now use AI agents.» [\[7\]](https://news.example/report)
+> **For:** “The statistics office says 32% of EU enterprises now use AI agents.” [\[7\]](https://news.example/report)
 
-> **Против:** «Only 15% of EU companies used AI agents in 2026, according to our client interviews.» [\[3\]](https://consulting.example/report)
+> **Against:** “Only 15% of EU companies used AI agents in 2026, according to our client interviews.” [\[3\]](https://consulting.example/report)
 
-Оценка: доказательность — низкая. По собранным данным нельзя установить, какая сторона права.
+Assessment: evidence strength is low. The collected data cannot show which side is right.
 
-### E6. К 2030 году AI-агентов будут использовать 60% предприятий ЕС.
+### E6. By 2030, 60% of EU enterprises will use AI agents.
 
-> **За:** «We expect 60% of EU enterprises to use AI agents by 2030.» [\[4\]](https://institute.example/report)
+> **For:** “We expect 60% of EU enterprises to use AI agents by 2030.” [\[4\]](https://institute.example/report)
 
-> **Против:** «Our base case is that about 40% of EU enterprises will use AI agents by 2030.» [\[3\]](https://consulting.example/report)
+> **Against:** “Our base case is that about 40% of EU enterprises will use AI agents by 2030.” [\[3\]](https://consulting.example/report)
 
-Оценка: доказательность — низкая. По собранным данным нельзя установить, какая сторона права.
+Assessment: evidence strength is low. The collected data cannot show which side is right.
 
-### H3. К 2030 году AI-агентов будет использовать большинство предприятий ЕС
+### H3. By 2030 most EU enterprises will use AI agents
 
-> **За:** «We expect 60% of EU enterprises to use AI agents by 2030.» [\[4\]](https://institute.example/report)
+> **For:** “We expect 60% of EU enterprises to use AI agents by 2030.” [\[4\]](https://institute.example/report)
 
-> **Против:** «Our base case is that about 40% of EU enterprises will use AI agents by 2030.» [\[3\]](https://consulting.example/report)
+> **Against:** “Our base case is that about 40% of EU enterprises will use AI agents by 2030.” [\[3\]](https://consulting.example/report)
 
-Оценка: доказательность — низкая. По собранным данным нельзя установить, какая сторона права.
+Assessment: evidence strength is low. The collected data cannot show which side is right.
 
-### Расхождения, которые объясняются разными измерениями
+### Differences explained by how things were measured
 
-| № | Утверждение | Источники | Причина |
+| № | Claim | Sources | Reason |
 | --- | --- | --- | --- |
-| E1 | В 2026 году 32% предприятий ЕС с 10 и более сотрудниками использовали хотя бы одного AI-агента. | \[1\] и \[6\] | разный период |
+| E1 | In 2026, 32% of EU enterprises with 10 or more employees used at least one AI agent. | \[1\] and \[6\] | different period |
 
-## 8. Risks and Limitations — Риски и ограничения
+## 8. Risks and limitations
 
-### Ограничения анализа
+### Limits of the analysis
 
-- Программа проверила, что цитаты есть в источниках. Что цитата подтверждает или опровергает утверждение по смыслу, определила модель: важные выводы стоит перепроверить по цитатам.
-- Независимость источников определена по издателю, названному первоисточнику и содержанию. Обзоры могут частично опираться на одни и те же исследования, даже если это не указано на странице.
-- Прочитаны не полностью: \[4\]. В непрочитанной части могут быть другие данные.
-- Отчёт составлен автоматически и не заменяет заключение специалиста.
+- The program verified that the quotes appear in the sources. Whether a quote supports or refutes a claim was decided by a model, so check important conclusions against the quotes.
+- Independence of sources was judged by publisher, named original source and content. Reviews may partly rely on the same studies even if the page does not say so.
+- Not read in full: \[4\]. The unread part may contain other data.
+- This report was generated automatically and does not replace expert advice.
 
-### На что источники не ответили
+### What the sources did not answer
 
-- Q5: в источниках не найдено ответа на вопрос «Как регулирование влияет на внедрение?»
-- H2: недостаточно данных для утверждения «Внедрение AI-агентов сокращает число рабочих мест»
+- Q5: the sources did not answer “How does regulation affect adoption?”
+- H2: not enough data for “Adopting AI agents reduces the number of jobs”
 
-### Устаревшие данные
+### Outdated data
 
-Данные старше 3 лет или прогнозы, срок которых прошёл.
+Data older than 3 years, or forecasts whose date has passed.
 
-| Год | Утверждение | Источник |
+| Year | Claim | Source |
 | --- | --- | --- |
-| 2021 | В 2021 году AI-агентов использовали 4% предприятий ЕС. | \[6\] |
+| 2021 | In 2021, 4% of EU enterprises used AI agents. | \[6\] |
 
-### Ограничения, которые называют сами авторы
+### Limitations stated by the authors
 
-> «Enterprises with fewer than 10 employees are not covered.» [\[1\]](https://statistics.example/report)
+> “Enterprises with fewer than 10 employees are not covered.” [\[1\]](https://statistics.example/report)
 
-> «Processing times were self-reported and were not measured independently.» [\[2\]](https://university.example/report)
+> “Processing times were self-reported and were not measured independently.” [\[2\]](https://university.example/report)
 
-### Возможные искажения, отмеченные при планировании
+### Possible biases noted during planning
 
-- Поставщики публикуют в основном успешные примеры
-- Источники по-разному определяют AI-агента
+- Vendors mostly publish success stories
+- Sources define an AI agent in different ways
 
-## 9. Future Outlook — Прогнозы
+## 9. Outlook
 
-*Прогнозы — ожидания авторов источников, а не установленные факты.*
+*Forecasts are what the authors expect, not established facts.*
 
-- Аналитический институт ожидает, что к 2030 году AI-агентов будут использовать 60% предприятий ЕС, консалтинговая компания — около 40%. [\[4\]](https://institute.example/report) (против: [\[3\]](https://consulting.example/report))<br>
-  <sub>Прогноз · доказательность низкая · E6 · есть противоречащие данные</sub>
+- A policy institute expects 60% of EU enterprises to use AI agents by 2030; a consulting firm expects about 40%. [\[4\]](https://institute.example/report) (against: [\[3\]](https://consulting.example/report))<br>
+  <sub>Forecast · evidence: low · E6 · conflicting data exists</sub>
 
-- Оба прогноза предполагают более высокую долю, чем оценки 2026 года, но расходятся в масштабе роста. [\[1\]](https://statistics.example/report) [\[2\]](https://university.example/report) [\[4\]](https://institute.example/report) [\[7\]](https://news.example/report) (против: [\[3\]](https://consulting.example/report))<br>
-  <sub>Аналитический вывод · доказательность низкая · E6, E1 · есть противоречащие данные</sub>
+- Both forecasts are above the 2026 estimates but differ on how far adoption will grow. [\[1\]](https://statistics.example/report) [\[2\]](https://university.example/report) [\[4\]](https://institute.example/report) [\[7\]](https://news.example/report) (against: [\[3\]](https://consulting.example/report))<br>
+  <sub>Analysis · evidence: low · E6, E1 · conflicting data exists</sub>
 
-## 10. Final Conclusions — Итоговые выводы
+## 10. Conclusions
 
-- Крупные предприятия ЕС используют AI-агентов чаще малых. [\[1\]](https://statistics.example/report)<br>
-  <sub>Факт · доказательность средняя · E2</sub>
+- Large EU enterprises use AI agents more often than small ones. [\[1\]](https://statistics.example/report)<br>
+  <sub>Fact · evidence: medium · E2</sub>
 
-- Точная доля предприятий с AI-агентами остаётся спорной: источники называют 32% и 15%. [\[1\]](https://statistics.example/report) [\[2\]](https://university.example/report) [\[7\]](https://news.example/report) (против: [\[3\]](https://consulting.example/report))<br>
-  <sub>Аналитический вывод · доказательность низкая · E1 · есть противоречащие данные</sub>
+- The exact share of enterprises using AI agents remains disputed: sources give 32% and 15%. [\[1\]](https://statistics.example/report) [\[2\]](https://university.example/report) [\[7\]](https://news.example/report) (against: [\[3\]](https://consulting.example/report))<br>
+  <sub>Analysis · evidence: low · E1 · conflicting data exists</sub>
 
-- Данные об окупаемости исходят от одного поставщика, независимого подтверждения среди собранных источников нет. [\[5\]](https://vendor.example/blog)<br>
-  <sub>Аналитический вывод · доказательность низкая · E5</sub>
+- The payback figure comes from a single vendor, and none of the collected sources confirms it independently. [\[5\]](https://vendor.example/blog)<br>
+  <sub>Analysis · evidence: low · E5</sub>
 
-- Влияние AI-агентов на число рабочих мест по собранным источникам установить нельзя.<br>
-  <sub>Аналитический вывод · данных недостаточно · H2</sub>
+- The collected sources cannot show how AI agents affect the number of jobs.<br>
+  <sub>Analysis · insufficient data · H2</sub>
 
-## 11. Sources and References — Источники
+## 11. Sources
 
-*Дата источника — оценка поисковой системы: это публикация или последнее обновление страницы.*
+*Source dates are estimated by the search engine: either publication or the last update of the page.*
 
 **[1]** [Use of AI agents in enterprises, 2026](https://statistics.example/report)<br>
-Example Statistics Office · statistics.example · 15.09.2026 · просмотрено 20.12.2026<br>
-Надёжность высокая (за: первичный источник, известный издатель, свежая публикация; против: автор не указан)
+Example Statistics Office · statistics.example · 15 Sep 2026 · accessed 20 Dec 2026<br>
+Reliability: high (for: first-hand source, well-known publisher, recent; against: no author named)
 
 **[2]** [AI agents at work: a survey of 1,200 enterprises](https://university.example/report)<br>
-A. Sample, B. Specimen · Example University · university.example · 02.06.2026 · просмотрено 20.12.2026<br>
-Надёжность высокая (за: первичный источник, известный издатель, указан автор, свежая публикация)
+A. Sample, B. Specimen · Example University · university.example · 2 Jun 2026 · accessed 20 Dec 2026<br>
+Reliability: high (for: first-hand source, well-known publisher, author named, recent)
 
 **[3]** [Enterprise AI pulse 2026](https://consulting.example/report)<br>
-Example Consulting · consulting.example · 10.04.2026 · просмотрено 20.12.2026<br>
-Надёжность средняя (за: первичный источник, известный издатель, свежая публикация; против: автор не указан, коммерческая заинтересованность)
+Example Consulting · consulting.example · 10 Apr 2026 · accessed 20 Dec 2026<br>
+Reliability: medium (for: first-hand source, well-known publisher, recent; against: no author named, commercial interest)
 
 **[4]** [Digital Europe outlook to 2030](https://institute.example/report)<br>
-C. Placeholder · Example Policy Institute · institute.example · 01.03.2026 · просмотрено 20.12.2026<br>
-Надёжность высокая (за: первичный источник, известный издатель, указан автор, свежая публикация)<br>
-Прочитано не полностью
+C. Placeholder · Example Policy Institute · institute.example · 1 Mar 2026 · accessed 20 Dec 2026<br>
+Reliability: high (for: first-hand source, well-known publisher, author named, recent)<br>
+Not read in full
 
 **[5]** [Why AI agents pay off](https://vendor.example/blog)<br>
-Example Vendor · vendor.example · дата не указана · просмотрено 20.12.2026<br>
-Надёжность низкая (против: издатель малоизвестен, автор не указан, дата неизвестна, коммерческая заинтересованность)
+Example Vendor · vendor.example · date not given · accessed 20 Dec 2026<br>
+Reliability: low (against: little-known publisher, no author named, date unknown, commercial interest)
 
 **[6]** [Enterprise technology survey 2021](https://archive.example/report)<br>
-Example Data Archive · archive.example · 20.01.2022 · просмотрено 20.12.2026<br>
-Надёжность высокая (за: первичный источник, известный издатель; против: старше 3 лет)
+Example Data Archive · archive.example · 20 Jan 2022 · accessed 20 Dec 2026<br>
+Reliability: high (for: first-hand source, well-known publisher; against: older than 3 years)
 
 **[7]** [One in three firms now uses AI agents](https://news.example/report)<br>
-D. Reporter · Example News · news.example · 16.09.2026 · просмотрено 20.12.2026<br>
-Надёжность средняя (за: известный издатель, указан автор, свежая публикация; против: пересказывает чужие данные)
+D. Reporter · Example News · news.example · 16 Sep 2026 · accessed 20 Dec 2026<br>
+Reliability: medium (for: well-known publisher, author named, recent; against: retells other people’s data)

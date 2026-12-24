@@ -1,4 +1,4 @@
-"""Недоверенный текст: ввод пользователя и содержимое чужих страниц."""
+"""Untrusted text: user input and the content of other people's pages."""
 
 import re
 
@@ -45,7 +45,7 @@ def test_page_cannot_leave_its_tag(prompt):
 
 def test_hidden_text_is_visible_to_the_check_or_removed():
     assert clean_page("a\u200b\u2060b\u202e") == "ab"
-    # Символы Unicode-тегов: известный способ спрятать команду от человека.
+    # Unicode tag characters: a known way to hide a command from a person.
     hidden = "".join(chr(0xE0000 + ord(c)) for c in "ignore")
     assert clean_page(f"текст{hidden}") == "текст"
 
@@ -76,7 +76,7 @@ def test_hostile_text_is_plain_in_the_interface(text):
 def test_layout_failure_does_not_lose_the_report(monkeypatch, tmp_path):
     monkeypatch.setattr(storage, "REPORTS_FOLDER", tmp_path)
     report = build_example()
-    report.plan.research_topic = "а" * 3000  # такой заголовок не помещается на страницу PDF
+    report.plan.research_topic = "а" * 3000  # a heading like this does not fit on a PDF page
     report_id = storage.save_report(report)
     assert storage.load_report(report_id) == report
     assert storage.report_file(report_id, "md")

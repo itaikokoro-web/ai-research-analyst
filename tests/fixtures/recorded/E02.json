@@ -1,0 +1,1355 @@
+{
+ "case": "E02",
+ "model": "claude-sonnet-5-6",
+ "plan": {
+  "research_topic": "Растёт или сокращается рынок растительного мяса в США",
+  "scope": {
+   "geography": "США",
+   "time_period": "2019–2026 годы (предположение)",
+   "industry": "Растительные заменители мяса: розница и общественное питание (предположение)"
+  },
+  "research_questions": [
+   {
+    "id": "Q1",
+    "direction": "Динамика продаж",
+    "text": "Как менялись розничные продажи растительного мяса в США в долларах и натуральном объёме в 2019–2026 годах?"
+   },
+   {
+    "id": "Q2",
+    "direction": "Производители и фудсервис",
+    "text": "Как в 2019–2026 годах менялись выручка и прибыльность производителей растительного мяса и его присутствие в общественном питании США?"
+   },
+   {
+    "id": "Q3",
+    "direction": "Спрос потребителей",
+    "text": "Как меняются доля домохозяйств США, покупающих растительное мясо, частота повторных покупок и причины отказа от него?"
+   },
+   {
+    "id": "Q4",
+    "direction": "Цены и конкуренция",
+    "text": "Как соотносятся цены растительного и животного мяса в США и как эта разница влияет на спрос?"
+   },
+   {
+    "id": "Q5",
+    "direction": "Риски и перспективы",
+    "text": "Какие факторы, включая критику состава, регулирование маркировки и отток инвестиций, ограничивают восстановление или рост рынка растительного мяса в США?"
+   }
+  ],
+  "search_queries": [
+   {
+    "question_id": "Q1",
+    "query": "plant-based meat retail sales",
+    "domains": [
+     "ers.usda.gov",
+     "usda.gov",
+     "ncbi.nlm.nih.gov"
+    ]
+   },
+   {
+    "question_id": "Q2",
+    "query": "Beyond Meat annual report revenue",
+    "domains": [
+     "sec.gov",
+     "investor.gov"
+    ]
+   },
+   {
+    "question_id": "Q1",
+    "query": "US plant-based meat retail sales dollar unit sales 2025 2026",
+    "domains": []
+   },
+   {
+    "question_id": "Q2",
+    "query": "Beyond Meat Impossible Foods US revenue 2025 2026",
+    "domains": []
+   },
+   {
+    "question_id": "Q3",
+    "query": "US consumers plant-based meat repeat purchase household penetration 2025",
+    "domains": []
+   },
+   {
+    "question_id": "Q4",
+    "query": "plant-based meat price premium vs beef chicken US 2025 2026",
+    "domains": []
+   },
+   {
+    "question_id": "Q5",
+    "query": "plant-based meat decline investment ultra-processed backlash US 2026",
+    "domains": []
+   }
+  ],
+  "preferred_source_types": [
+   "Отчётность публичных производителей растительного мяса в SEC (10-K, 10-Q)",
+   "Исследования и статистика USDA Economic Research Service и Bureau of Labor Statistics",
+   "Рецензируемые исследования спроса и покупательского поведения на данных розничных сканеров",
+   "Данные розничных продаж Circana, SPINS и NielsenIQ",
+   "Отчёты Good Food Institute и Plant Based Foods Association с учётом их заинтересованности",
+   "Отраслевые и деловые СМИ о продажах, ресторанных меню и инвестициях"
+  ],
+  "key_metrics": [
+   {
+    "hypothesis": "Розничный рынок растительного мяса в США сокращается после пика 2020–2021 годов",
+    "metric": "Годовые розничные продажи, млрд долларов и миллионы фунтов, изменение в % год к году"
+   },
+   {
+    "hypothesis": "Долларовая динамика приукрашивает состояние спроса из-за роста цен",
+    "metric": "Изменение долларовых и натуральных продаж в %, средняя цена за фунт в долларах"
+   },
+   {
+    "hypothesis": "Потребители пробуют продукт, но часто не покупают повторно",
+    "metric": "Доля покупающих домохозяйств и доля повторных покупок, %"
+   },
+   {
+    "hypothesis": "Ценовая надбавка к животному мясу сдерживает спрос",
+    "metric": "Разница цен за фунт в %, эластичность спроса по цене"
+   },
+   {
+    "hypothesis": "Спад затронул крупнейших производителей",
+    "metric": "Выручка в США, млн долларов, валовая маржа в % и чистый убыток по годам"
+   },
+   {
+    "hypothesis": "Фудсервис компенсирует слабость розницы",
+    "metric": "Объём продаж в фудсервисе, фунты и доллары, доля ресторанов с растительным мясом в меню, %"
+   }
+  ],
+  "potential_biases": [
+   "Организации, продвигающие растительные продукты, и производители могут подчёркивать позитивные сегменты, а мясная индустрия и связанные с ней группы — спад и вред обработки",
+   "Разные определения категории: растительное мясо смешивают с тофу, темпе, всеми растительными белками или культивированным мясом",
+   "Рост долларовых продаж из-за инфляции может выглядеть как рост спроса, хотя натуральный объём падает",
+   "Сканерные данные розницы охватывают не все каналы, а продажи в фудсервисе измеряются хуже",
+   "Коммерческие прогнозы объёма рынка часто завышены и имеют непрозрачную методику",
+   "Результаты одной компании, например Beyond Meat, нельзя переносить на всю категорию"
+  ]
+ },
+ "sources": [
+  {
+   "id": "S1",
+   "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9102955",
+   "site": "ncbi.nlm.nih.gov",
+   "title": "Consumer Acceptance of Plant-Based Meat Substitutes: A Narrative Review",
+   "text": "",
+   "accessed_at": "2026-12-24T09:50:24.333471Z",
+   "truncated": true,
+   "published_date": "2022-04-27",
+   "quality": {
+    "source_type": "academic",
+    "is_primary": true,
+    "publisher": "Foods",
+    "publisher_reputation": "recognized",
+    "author": "János Szenderák, Dániel Fróna, Mónika Rákos",
+    "evidence_quote": "We searched for peer-reviewed studies in SCOPUS and Web of Science (WoS) up to December 2021. Of all 111 records identified, 28 were eligible, and, thus, included in this narrative review.",
+    "commercial_interest": false,
+    "relevance": "partial"
+   },
+   "reliability": "medium",
+   "reliability_reason": "за: первичный источник, известный издатель, указан автор, видно, чем подтверждены данные; против: старше 3 лет, отвечает на вопросы лишь частично",
+   "methodology_quote": null,
+   "limitation_quotes": []
+  },
+  {
+   "id": "S2",
+   "url": "https://www.sec.gov/Archives/edgar/data/1655210/000165521025000034/bynd-20241231.htm",
+   "site": "sec.gov",
+   "title": "BEYOND MEAT, INC. (BYND), 10-K, period ended 2024-12-31 - SEC.gov",
+   "text": "",
+   "accessed_at": "2026-12-24T09:50:24.333471Z",
+   "truncated": true,
+   "published_date": "2025-03-05",
+   "quality": {
+    "source_type": "company",
+    "is_primary": true,
+    "publisher": "BEYOND MEAT, INC.",
+    "publisher_reputation": "recognized",
+    "author": null,
+    "evidence_quote": null,
+    "commercial_interest": true,
+    "relevance": "partial"
+   },
+   "reliability": "low",
+   "reliability_reason": "за: первичный источник, известный издатель, свежая публикация; против: автор не указан, не видно, чем подтверждены данные, коммерческая заинтересованность, отвечает на вопросы лишь частично",
+   "methodology_quote": null,
+   "limitation_quotes": []
+  },
+  {
+   "id": "S3",
+   "url": "https://thedecisionpattern.com/market/plant-based-meat-us",
+   "site": "thedecisionpattern.com",
+   "title": "US plant-based meat market size 2025 | The Decision Pattern",
+   "text": "",
+   "accessed_at": "2026-12-24T09:50:24.333471Z",
+   "truncated": false,
+   "published_date": null,
+   "quality": {
+    "source_type": "other",
+    "is_primary": false,
+    "publisher": "The Decision Pattern",
+    "publisher_reputation": "unknown",
+    "author": null,
+    "evidence_quote": "according to SPINS data reported in the Good Food Institute's (GFI) 2026 State of the Industry report",
+    "commercial_interest": false,
+    "relevance": "high"
+   },
+   "reliability": "low",
+   "reliability_reason": "за: видно, чем подтверждены данные; против: пересказывает чужие данные, издатель малоизвестен, автор не указан, дата неизвестна",
+   "methodology_quote": null,
+   "limitation_quotes": []
+  },
+  {
+   "id": "S4",
+   "url": "https://eathealthy365.com/how-much-did-impossible-foods-make-in-2025-an-analysis",
+   "site": "eathealthy365.com",
+   "title": "Impossible Foods Revenue 2026: The Definitive Answer",
+   "text": "",
+   "accessed_at": "2026-12-24T09:50:24.333471Z",
+   "truncated": false,
+   "published_date": "2026-05-04",
+   "quality": {
+    "source_type": "blog",
+    "is_primary": false,
+    "publisher": "Flavor365",
+    "publisher_reputation": "questionable",
+    "author": null,
+    "evidence_quote": null,
+    "commercial_interest": false,
+    "relevance": "partial"
+   },
+   "reliability": "low",
+   "reliability_reason": "за: свежая публикация; против: пересказывает чужие данные, издатель малоизвестен, автор не указан, не видно, чем подтверждены данные, признаки ненадёжности, отвечает на вопросы лишь частично",
+   "methodology_quote": null,
+   "limitation_quotes": []
+  },
+  {
+   "id": "S5",
+   "url": "https://www.prnewswire.com/news-releases/plant-based-meat-market-usd-32-3-billion-outlook-by-2034-as-repeat-purchases-and-protein-innovation-reshape-demand-reports-maximize-market-research-302958078.html",
+   "site": "prnewswire.com",
+   "title": "Plant-Based Meat Market: USD 32.3 Billion Outlook by 2034 as Repeat Purchases and Protein Innovation Reshape Demand, reports Maximize Market Research",
+   "text": "",
+   "accessed_at": "2026-12-24T09:50:24.333471Z",
+   "truncated": false,
+   "published_date": "2026-12-04",
+   "quality": {
+    "source_type": "analyst",
+    "is_primary": false,
+    "publisher": "Maximize Market Research",
+    "publisher_reputation": "unknown",
+    "author": null,
+    "evidence_quote": null,
+    "commercial_interest": true,
+    "relevance": "partial"
+   },
+   "reliability": "low",
+   "reliability_reason": "за: свежая публикация; против: пересказывает чужие данные, издатель малоизвестен, автор не указан, не видно, чем подтверждены данные, коммерческая заинтересованность, отвечает на вопросы лишь частично",
+   "methodology_quote": "MMR sizes the Plant-Based Meat Market top-down from its 2026 base and cross-checks estimates using sales volumes, average prices, channel mix, foodservice and processor sales and manufacturer disclosures.",
+   "limitation_quotes": []
+  },
+  {
+   "id": "S6",
+   "url": "https://custommapposter.com/article/plant-based-meat-soon-to-be-cheaper-than-animal-meat/926",
+   "site": "custommapposter.com",
+   "title": "Plant-Based Meat Soon To Be Cheaper Than Animal Meat (2026)",
+   "text": "",
+   "accessed_at": "2026-12-24T09:50:24.333471Z",
+   "truncated": false,
+   "published_date": "2026-04-23",
+   "quality": {
+    "source_type": "blog",
+    "is_primary": false,
+    "publisher": "Custommapposter",
+    "publisher_reputation": "questionable",
+    "author": null,
+    "evidence_quote": null,
+    "commercial_interest": true,
+    "relevance": "partial"
+   },
+   "reliability": "low",
+   "reliability_reason": "за: свежая публикация; против: пересказывает чужие данные, издатель малоизвестен, автор не указан, не видно, чем подтверждены данные, коммерческая заинтересованность, признаки ненадёжности, отвечает на вопросы лишь частично",
+   "methodology_quote": null,
+   "limitation_quotes": []
+  },
+  {
+   "id": "S7",
+   "url": "https://www.publixly.com/articles/plant-based-meat-collapse-2026-beyond-meat-failed",
+   "site": "publixly.com",
+   "title": "The Plant-Based Meat Collapse of 2026: Why Fake Food Failed | Publixly",
+   "text": "",
+   "accessed_at": "2026-12-24T09:50:21.688850Z",
+   "truncated": true,
+   "published_date": "2026-05-03",
+   "quality": {
+    "source_type": "blog",
+    "is_primary": false,
+    "publisher": "Publixly",
+    "publisher_reputation": "questionable",
+    "author": null,
+    "evidence_quote": null,
+    "commercial_interest": false,
+    "relevance": "partial"
+   },
+   "reliability": "low",
+   "reliability_reason": "за: свежая публикация; против: пересказывает чужие данные, издатель малоизвестен, автор не указан, не видно, чем подтверждены данные, признаки ненадёжности, отвечает на вопросы лишь частично",
+   "methodology_quote": null,
+   "limitation_quotes": []
+  },
+  {
+   "id": "S8",
+   "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8623061",
+   "site": "ncbi.nlm.nih.gov",
+   "title": "The Safe and Effective Use of Plant-Based Diets with Guidelines for Health Professionals - PMC",
+   "text": "",
+   "accessed_at": "2026-12-24T09:50:24.333471Z",
+   "truncated": true,
+   "published_date": "2021-11-19",
+   "quality": {
+    "source_type": "academic",
+    "is_primary": false,
+    "publisher": "MDPI",
+    "publisher_reputation": "recognized",
+    "author": "Winston J Craig",
+    "evidence_quote": "U.S. retail sales of plant-based foods (plant-based dairy alternatives and plant-based meats) increased 27% between 2019 and 2020, with a total plant-based market value estimated at $7 billion [7]",
+    "commercial_interest": false,
+    "relevance": "partial"
+   },
+   "reliability": "medium",
+   "reliability_reason": "за: известный издатель, указан автор, видно, чем подтверждены данные; против: пересказывает чужие данные, старше 3 лет, отвечает на вопросы лишь частично",
+   "methodology_quote": null,
+   "limitation_quotes": []
+  }
+ ],
+ "claims": [
+  {
+   "id": "C1",
+   "source_id": "S1",
+   "question_id": "Q1",
+   "statement": "Глобальные розничные продажи растительного мяса достигли 4,2 млрд долларов США с ростом на 24% по сравнению с 2019 годом.",
+   "quote": "Plant-based meat retail sales reached USD 4.2 billion globally with a 24% growth compared to 2019",
+   "type": "fact",
+   "data_period": null,
+   "original_source": null,
+   "figures": [
+    "USD 4.2 billion",
+    "24%"
+   ],
+   "dates": [
+    "2019"
+   ],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "retelling"
+  },
+  {
+   "id": "C2",
+   "source_id": "S1",
+   "question_id": "Q3",
+   "statement": "В США 65% респондентов употребляли растительные альтернативы мясу в предыдущем году, 20% делали это не реже раза в неделю, 22% — ежедневно.",
+   "quote": "In the USA, 65% of respondents had consumed plant-based alternatives (defined as products that attempt to mimic the flavor and texture of animal protein but are made with only plant products) in the previous year, while 20% consumed them at least weekly and 22% on a daily basis.",
+   "type": "fact",
+   "data_period": null,
+   "original_source": null,
+   "figures": [
+    "65%",
+    "20%",
+    "22%"
+   ],
+   "dates": [],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "retelling"
+  },
+  {
+   "id": "C3",
+   "source_id": "S1",
+   "question_id": "Q3",
+   "statement": "18% респондентов покупали растительные альтернативы мясу, но не намерены покупать их снова; 27% покупали и намерены купить снова; 23% не покупали, но могут попробовать в будущем.",
+   "quote": "Among the respondents, 18% have purchased plant-based meat alternatives but do not intend to buy them again, 27% have purchased and intend to buy again, while 23% have not purchased but might try them in the future",
+   "type": "fact",
+   "data_period": null,
+   "original_source": null,
+   "figures": [
+    "18%",
+    "27%",
+    "23%"
+   ],
+   "dates": [],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "retelling"
+  },
+  {
+   "id": "C4",
+   "source_id": "S1",
+   "question_id": "Q4",
+   "statement": "50% респондентов считают растительные продукты слишком дорогими.",
+   "quote": "Furthermore, 50% of respondents perceived plant-based food products to be too expensive",
+   "type": "fact",
+   "data_period": null,
+   "original_source": null,
+   "figures": [
+    "50%"
+   ],
+   "dates": [],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "retelling"
+  },
+  {
+   "id": "C5",
+   "source_id": "S1",
+   "question_id": "Q5",
+   "statement": "Барьерами для употребления растительных заменителей мяса называли предпочтение других источников белка, эстетическую непривлекательность, чрезмерную переработку и неестественность или искусственность продуктов.",
+   "quote": "These association were related to the most important personal drivers of (moral or ethical reasons, health or nutrition reasons and environmental friendliness) and barriers to (preference for other sources of protein, aesthetic appeal, too processed, unnatural or artificial products) plant-based meat substitutes consumption",
+   "type": "fact",
+   "data_period": null,
+   "original_source": null,
+   "figures": [],
+   "dates": [],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": "Речь об ассоциациях с продуктами, связанных с барьерами, а не о прямых ответах респондентов",
+   "basis": "retelling"
+  },
+  {
+   "id": "C6",
+   "source_id": "S2",
+   "question_id": "Q2",
+   "statement": "Выручка за 2024 год составила 326 452 000 долларов США.",
+   "quote": "Revenue: 326,452,000 USD, 2024-01-01 to 2024-12-31",
+   "type": "fact",
+   "data_period": "2024",
+   "original_source": null,
+   "figures": [
+    "326,452,000 USD"
+   ],
+   "dates": [
+    "2024-01-01",
+    "2024-12-31"
+   ],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "measurement"
+  },
+  {
+   "id": "C7",
+   "source_id": "S2",
+   "question_id": "Q2",
+   "statement": "Чистый убыток за 2024 год составил 160 278 000 долларов США.",
+   "quote": "Net income: -160,278,000 USD, 2024-01-01 to 2024-12-31",
+   "type": "fact",
+   "data_period": "2024",
+   "original_source": null,
+   "figures": [
+    "-160,278,000 USD"
+   ],
+   "dates": [
+    "2024-01-01",
+    "2024-12-31"
+   ],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "measurement"
+  },
+  {
+   "id": "C8",
+   "source_id": "S2",
+   "question_id": "Q2",
+   "statement": "Валовая прибыль за 2024 год составила 41 699 000 долларов США.",
+   "quote": "Gross profit: 41,699,000 USD, 2024-01-01 to 2024-12-31",
+   "type": "fact",
+   "data_period": "2024",
+   "original_source": null,
+   "figures": [
+    "41,699,000 USD"
+   ],
+   "dates": [
+    "2024-01-01",
+    "2024-12-31"
+   ],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "measurement"
+  },
+  {
+   "id": "C9",
+   "source_id": "S2",
+   "question_id": "Q2",
+   "statement": "Отрицательный собственный капитал на 31 декабря 2024 года составил 601 208 000 долларов США.",
+   "quote": "Stockholders' equity: -601,208,000 USD, as of 2024-12-31",
+   "type": "fact",
+   "data_period": "2024-12-31",
+   "original_source": null,
+   "figures": [
+    "-601,208,000 USD"
+   ],
+   "dates": [
+    "2024-12-31"
+   ],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "measurement"
+  },
+  {
+   "id": "C10",
+   "source_id": "S2",
+   "question_id": "Q1",
+   "statement": "Компания сообщает о дальнейшем снижении спроса в категории растительного мяса.",
+   "quote": "despite a further decrease in demand in the plant-based meat category, there will continue to be significant demand for additional plant-based meat products in the long-term",
+   "type": "fact",
+   "data_period": null,
+   "original_source": null,
+   "figures": [],
+   "dates": [],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "measurement"
+  },
+  {
+   "id": "C11",
+   "source_id": "S3",
+   "question_id": "Q1",
+   "statement": "Розничные продажи растительного мяса и морепродуктов в США в 2024 году составили $1.2bn, снизившись на 7%.",
+   "quote": "The same source had the category at $1.2bn in 2024 (down 7%)",
+   "type": "fact",
+   "data_period": "2024",
+   "original_source": "SPINS via GFI",
+   "figures": [
+    "$1.2bn",
+    "7%"
+   ],
+   "dates": [
+    "2024"
+   ],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "retelling"
+  },
+  {
+   "id": "C12",
+   "source_id": "S3",
+   "question_id": "Q1",
+   "statement": "В более раннем отчёте GFI розничные продажи растительного мяса в 2022 году оценивались в $1.4bn.",
+   "quote": "GFI's earlier report put retail at $1.4bn in 2022",
+   "type": "fact",
+   "data_period": "2022",
+   "original_source": "GFI",
+   "figures": [
+    "$1.4bn"
+   ],
+   "dates": [
+    "2022"
+   ],
+   "organizations": [
+    "GFI"
+   ],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "retelling"
+  },
+  {
+   "id": "C13",
+   "source_id": "S3",
+   "question_id": "Q1",
+   "statement": "Натуральный объём продаж растительного мяса снизился на 11% в 2025 году после снижения на 11% в 2024 году.",
+   "quote": "Units fell 11% in 2025 after an 11% fall in 2024",
+   "type": "fact",
+   "data_period": "2025",
+   "original_source": "SPINS via GFI",
+   "figures": [
+    "11%"
+   ],
+   "dates": [
+    "2025",
+    "2024"
+   ],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "retelling"
+  },
+  {
+   "id": "C14",
+   "source_id": "S3",
+   "question_id": "Q1",
+   "statement": "В охлаждённом сегменте продажи в долларах снизились на 12.1%, а в натуральном объёме на 14.4% за 52 недели до апреля 2025 года.",
+   "quote": "Refrigerated products are losing fastest: down 12.1% in dollars and 14.4% in units in the 52 weeks to April 2025",
+   "type": "fact",
+   "data_period": "52 weeks to April 2025",
+   "original_source": "SPINS via AgFunderNews",
+   "figures": [
+    "12.1%",
+    "14.4%"
+   ],
+   "dates": [
+    "April 2025"
+   ],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "retelling"
+  },
+  {
+   "id": "C15",
+   "source_id": "S3",
+   "question_id": "Q2",
+   "statement": "Выручка Beyond Meat в 2025 году составила $275.5m, что стало самым низким уровнем с момента листинга.",
+   "quote": "Beyond Meat's 2025 revenue of $275.5m was its lowest since listing",
+   "type": "fact",
+   "data_period": "2025",
+   "original_source": null,
+   "figures": [
+    "$275.5m"
+   ],
+   "dates": [
+    "2025"
+   ],
+   "organizations": [
+    "Beyond Meat"
+   ],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "retelling"
+  },
+  {
+   "id": "C16",
+   "source_id": "S3",
+   "question_id": "Q2",
+   "statement": "По данным GFI от широких дистрибьюторов, продажи растительных белков в фудсервисе в 2025 году составили $291m, снизившись на 7%.",
+   "quote": "GFI's foodservice data from broadline distributors show plant-based proteins (meat and seafood analogues plus tofu, tempeh and similar items) at $291m in 2025, down 7%.",
+   "type": "fact",
+   "data_period": "2025",
+   "original_source": "GFI",
+   "figures": [
+    "$291m",
+    "7%"
+   ],
+   "dates": [
+    "2025"
+   ],
+   "organizations": [
+    "GFI"
+   ],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "retelling"
+  },
+  {
+   "id": "C17",
+   "source_id": "S3",
+   "question_id": "Q3",
+   "statement": "По данным GFI, около 13% домохозяйств США покупают растительное мясо, а проникновение на рынок стабилизировалось.",
+   "quote": "GFI says about 13% of US households buy plant-based meat and that penetration has stabilised.",
+   "type": "fact",
+   "data_period": null,
+   "original_source": "GFI",
+   "figures": [
+    "13%"
+   ],
+   "dates": [],
+   "organizations": [
+    "GFI"
+   ],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "retelling"
+  },
+  {
+   "id": "C18",
+   "source_id": "S3",
+   "question_id": "Q5",
+   "statement": "По данным Circana, продажи обычного свежего мяса выросли на 6% за тот же 52-недельный период, в котором растительное мясо снизилось на 7.5%.",
+   "quote": "Circana data cited by AgFunderNews show conventional fresh meat sales rose 6% over the same 52-week period in which plant-based fell 7.5%.",
+   "type": "fact",
+   "data_period": "52 weeks to April 2025",
+   "original_source": "Circana via AgFunderNews",
+   "figures": [
+    "6%",
+    "7.5%"
+   ],
+   "dates": [],
+   "organizations": [
+    "Circana",
+    "AgFunderNews"
+   ],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "retelling"
+  },
+  {
+   "id": "C19",
+   "source_id": "S4",
+   "question_id": "Q2",
+   "statement": "Оценка выручки Impossible Foods составляет от 1,3 до 1,5 млрд долларов.",
+   "quote": "$1.3 to $1.5 billion",
+   "type": "estimate",
+   "data_period": "2026",
+   "original_source": null,
+   "figures": [
+    "$1.3 to $1.5 billion"
+   ],
+   "dates": [],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "retelling"
+  },
+  {
+   "id": "C20",
+   "source_id": "S4",
+   "question_id": "Q4",
+   "statement": "Упаковка котлет Impossible Burger, которая в 2022 году могла стоить 7,99 долларов, часто продавалась по 5,99 доллара или дешевле, что очень близко к цене сравнимой упаковки говядины USDA Choice.",
+   "quote": "A pack of Impossible Burger patties that might have cost $7.99 in 2022 was frequently on sale for $5.99 or less in 2026, very close to the price of a comparable pack of USDA Choice ground beef.",
+   "type": "estimate",
+   "data_period": "2022–2026",
+   "original_source": null,
+   "figures": [
+    "$7.99",
+    "$5.99"
+   ],
+   "dates": [
+    "2022",
+    "2026"
+   ],
+   "organizations": [
+    "USDA"
+   ],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": "5,99 доллара — цена в 2026 году; 7,99 — в 2022 году",
+   "basis": "retelling"
+  },
+  {
+   "id": "C21",
+   "source_id": "S5",
+   "question_id": "Q4",
+   "statement": "Розничное растительное мясо в США в 2025 году стоило на 76% дороже обычного мяса.",
+   "quote": "The RD reports that U.S. retail plant-based meat carried a 76% price premium over conventional meat in 2025.",
+   "type": "fact",
+   "data_period": "2025",
+   "original_source": "RD",
+   "figures": [
+    "76%"
+   ],
+   "dates": [
+    "2025"
+   ],
+   "organizations": [
+    "RD"
+   ],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "retelling"
+  },
+  {
+   "id": "C22",
+   "source_id": "S5",
+   "question_id": "Q3",
+   "statement": "Доля домохозяйств, покупавших растительное мясо и морепродукты, снизилась с 20% в 2021 году до 11% в 2025 году.",
+   "quote": "Household penetration for plant-based meat and seafood declined from 20% in 2021 to 11% in 2025.",
+   "type": "fact",
+   "data_period": "2021–2025",
+   "original_source": null,
+   "figures": [
+    "20%",
+    "11%"
+   ],
+   "dates": [
+    "2021",
+    "2025"
+   ],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "retelling"
+  },
+  {
+   "id": "C23",
+   "source_id": "S5",
+   "question_id": "Q3",
+   "statement": "В 2025 году 96% домохозяйств США, покупавших растительное мясо, также покупали обычное мясо.",
+   "quote": "In 2025, 96% of U.S. households buying plant-based meat also purchased conventional meat, according to the study.",
+   "type": "fact",
+   "data_period": "2025",
+   "original_source": "Maximize Market Research",
+   "figures": [
+    "96%"
+   ],
+   "dates": [
+    "2025"
+   ],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "retelling"
+  },
+  {
+   "id": "C24",
+   "source_id": "S5",
+   "question_id": "Q5",
+   "statement": "Ценовая премия, сомнения во вкусе и слабые повторные покупки замедлили розничный спрос на растительное мясо в США.",
+   "quote": "Price premiums, taste concerns and weak repeat purchases have slowed retail demand.",
+   "type": "estimate",
+   "data_period": null,
+   "original_source": null,
+   "figures": [],
+   "dates": [],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "retelling"
+  },
+  {
+   "id": "C25",
+   "source_id": "S5",
+   "question_id": "Q2",
+   "statement": "Спрос в фудсервисе растёт на 13,5% в год, тогда как спрос домохозяйств растёт на 9,5% в год.",
+   "quote": "Foodservice demand grows at 13.5% CAGR, compared with 9.5% for household consumers.",
+   "type": "forecast",
+   "data_period": null,
+   "original_source": null,
+   "figures": [
+    "13.5% CAGR",
+    "9.5%"
+   ],
+   "dates": [],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "retelling"
+  },
+  {
+   "id": "C26",
+   "source_id": "S6",
+   "question_id": "Q4",
+   "statement": "Согласно данным Neilson, растительное мясо за фунт сейчас в два раза дороже говядины, в три раза дороже свинины и в четыре раза дороже курицы.",
+   "quote": "Despite the fact that plant-based meat sales increased by 45 percent in 2020, Neilson data shows that plant-based meat is presently twice as expensive per pound as traditional beef, three times as expensive as hog, and four times as expensive as chicken.",
+   "type": "fact",
+   "data_period": null,
+   "original_source": "Neilson",
+   "figures": [],
+   "dates": [
+    "2020"
+   ],
+   "organizations": [
+    "Neilson"
+   ],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "retelling"
+  },
+  {
+   "id": "C27",
+   "source_id": "S6",
+   "question_id": "Q4",
+   "statement": "Стоимость растительного мяса, как ожидается, сравняется со стоимостью обычного мяса к 2023 году.",
+   "quote": "According to new data from the charity Good Food Institute (GFI), the cost of plant-based meat is expected to equal that of regular animal meat by 2023.",
+   "type": "forecast",
+   "data_period": null,
+   "original_source": "Good Food Institute (GFI)",
+   "figures": [],
+   "dates": [
+    "2023"
+   ],
+   "organizations": [
+    "Good Food Institute (GFI)"
+   ],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "retelling"
+  },
+  {
+   "id": "C28",
+   "source_id": "S6",
+   "question_id": "Q4",
+   "statement": "Потребители назвали цену вторым по значимости фактором при покупке растительного продукта после вкуса.",
+   "quote": "Consumers identified price as the second-most significant element (after taste) in purchasing a plant-based product in a recent study performed by GFI with consumer research company Mindlab that studied price as a driver of purchase intent.",
+   "type": "fact",
+   "data_period": null,
+   "original_source": "GFI и Mindlab",
+   "figures": [],
+   "dates": [],
+   "organizations": [
+    "GFI",
+    "Mindlab"
+   ],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "retelling"
+  },
+  {
+   "id": "C29",
+   "source_id": "S6",
+   "question_id": "Q4",
+   "statement": "Impossible Foods снизила рекомендованную розничную цену на растительный фарш на 20%, до 9,32 доллара за фунт.",
+   "quote": "Last year, plant-based business Impossible Foods announced its second price cut in a year for their plant-based ground beef, dropping the suggested retail price by 20% to $9.32 per pound.",
+   "type": "fact",
+   "data_period": null,
+   "original_source": null,
+   "figures": [
+    "20%",
+    "$9.32"
+   ],
+   "dates": [],
+   "organizations": [
+    "Impossible Foods"
+   ],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": "снижение произошло в прошлом году, вторая за год; данные 2023 года",
+   "basis": "retelling"
+  },
+  {
+   "id": "C31",
+   "source_id": "S6",
+   "question_id": "Q1",
+   "statement": "Продажи растительного мяса и морепродуктов в штуках снизились на 19% по сравнению с 2022 годом и на 26% по сравнению с 2021 годом, до 215 миллионов единиц.",
+   "quote": "Unit sales growth of plant-based meat and seafood were down 19% on 2022 and 26% on 2021 at 215 million units.",
+   "type": "fact",
+   "data_period": null,
+   "original_source": null,
+   "figures": [
+    "19%",
+    "26%",
+    "215 million units"
+   ],
+   "dates": [
+    "2022",
+    "2021"
+   ],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "retelling"
+  },
+  {
+   "id": "C32",
+   "source_id": "S6",
+   "question_id": "Q5",
+   "statement": "Растительная отрасль моложе животноводства и ещё не достигла таких же масштабов производства.",
+   "quote": "The plant-based industry, on the other hand, is younger and has yet to reach the same economies of scale.",
+   "type": "fact",
+   "data_period": null,
+   "original_source": null,
+   "figures": [],
+   "dates": [],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "retelling"
+  },
+  {
+   "id": "C34",
+   "source_id": "S7",
+   "question_id": "Q1",
+   "statement": "Размер рынка растительного мяса в 2026 году оценён в 6,8 млрд USD при изменении -40%.",
+   "quote": "| 2026 | USD 6.8B | -40% | Collapse |",
+   "type": "estimate",
+   "data_period": "2026",
+   "original_source": null,
+   "figures": [
+    "USD 6.8B",
+    "-40%"
+   ],
+   "dates": [
+    "2026"
+   ],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "retelling"
+  },
+  {
+   "id": "C35",
+   "source_id": "S7",
+   "question_id": "Q1",
+   "statement": "Размер рынка растительного мяса в 2024 году оценён в USD 11.2B при изменении -10%.",
+   "quote": "| 2024 | USD 11.2B | -10% | Declining |",
+   "type": "estimate",
+   "data_period": "2024",
+   "original_source": null,
+   "figures": [
+    "USD 11.2B",
+    "-10%"
+   ],
+   "dates": [
+    "2024"
+   ],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "retelling"
+  },
+  {
+   "id": "C36",
+   "source_id": "S7",
+   "question_id": "Q1",
+   "statement": "Продажи растительного мяса снизились на 40% год к году.",
+   "quote": "**Plant-based meat sales** down 40% year-over-year",
+   "type": "fact",
+   "data_period": null,
+   "original_source": null,
+   "figures": [
+    "40%"
+   ],
+   "dates": [],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "retelling"
+  },
+  {
+   "id": "C37",
+   "source_id": "S7",
+   "question_id": "Q3",
+   "statement": "Доля принятия растительного мяса застыла на уровне 5-8%, в основном среди энтузиастов.",
+   "quote": "Adoption plateaued at 5-8% (enthusiasts only)",
+   "type": "estimate",
+   "data_period": null,
+   "original_source": null,
+   "figures": [
+    "5-8%"
+   ],
+   "dates": [],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "retelling"
+  },
+  {
+   "id": "C38",
+   "source_id": "S8",
+   "question_id": "Q1",
+   "statement": "Розничные продажи растительных продуктов в США (включая растительные молочные альтернативы и растительное мясо) выросли на 27% в 2019–2020 годах.",
+   "quote": "U.S. retail sales of plant-based foods (plant-based dairy alternatives and plant-based meats) increased 27% between 2019 and 2020",
+   "type": "fact",
+   "data_period": "2019–2020",
+   "original_source": null,
+   "figures": [
+    "27%"
+   ],
+   "dates": [
+    "2019 and 2020"
+   ],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "retelling"
+  },
+  {
+   "id": "C39",
+   "source_id": "S8",
+   "question_id": "Q1",
+   "statement": "Общая стоимость рынка растительных продуктов оценивается примерно в 7 млрд долларов.",
+   "quote": "with a total plant-based market value estimated at $7 billion",
+   "type": "estimate",
+   "data_period": null,
+   "original_source": null,
+   "figures": [
+    "$7 billion"
+   ],
+   "dates": [],
+   "organizations": [],
+   "quote_verified": true,
+   "numbers_verified": true,
+   "context_verified": true,
+   "context_note": null,
+   "basis": "retelling"
+  }
+ ],
+ "answers": {
+  "evidence": {
+   "groups": [
+    {
+     "main_claim_id": "C11",
+     "supporting_claim_ids": [],
+     "contradicting": [
+      {
+       "claim_id": "C36",
+       "reason": "genuine"
+      },
+      {
+       "claim_id": "C34",
+       "reason": "definition"
+      }
+     ]
+    },
+    {
+     "main_claim_id": "C13",
+     "supporting_claim_ids": [],
+     "contradicting": []
+    },
+    {
+     "main_claim_id": "C31",
+     "supporting_claim_ids": [],
+     "contradicting": []
+    },
+    {
+     "main_claim_id": "C14",
+     "supporting_claim_ids": [],
+     "contradicting": []
+    },
+    {
+     "main_claim_id": "C15",
+     "supporting_claim_ids": [],
+     "contradicting": []
+    },
+    {
+     "main_claim_id": "C7",
+     "supporting_claim_ids": [],
+     "contradicting": []
+    },
+    {
+     "main_claim_id": "C16",
+     "supporting_claim_ids": [],
+     "contradicting": [
+      {
+       "claim_id": "C25",
+       "reason": "period"
+      }
+     ]
+    },
+    {
+     "main_claim_id": "C22",
+     "supporting_claim_ids": [],
+     "contradicting": [
+      {
+       "claim_id": "C17",
+       "reason": "definition"
+      },
+      {
+       "claim_id": "C37",
+       "reason": "definition"
+      }
+     ]
+    },
+    {
+     "main_claim_id": "C3",
+     "supporting_claim_ids": [],
+     "contradicting": []
+    },
+    {
+     "main_claim_id": "C23",
+     "supporting_claim_ids": [],
+     "contradicting": []
+    },
+    {
+     "main_claim_id": "C21",
+     "supporting_claim_ids": [],
+     "contradicting": [
+      {
+       "claim_id": "C26",
+       "reason": "period"
+      },
+      {
+       "claim_id": "C20",
+       "reason": "definition"
+      }
+     ]
+    },
+    {
+     "main_claim_id": "C24",
+     "supporting_claim_ids": [],
+     "contradicting": []
+    },
+    {
+     "main_claim_id": "C5",
+     "supporting_claim_ids": [],
+     "contradicting": []
+    },
+    {
+     "main_claim_id": "C18",
+     "supporting_claim_ids": [],
+     "contradicting": []
+    }
+   ],
+   "hypotheses": [
+    {
+     "hypothesis_id": "H1",
+     "claim_type": "fact",
+     "supporting_claim_ids": [],
+     "contradicting": [],
+     "together_claim_ids": [
+      "C31",
+      "C11",
+      "C13"
+     ],
+     "partial_claim_ids": [
+      "C10",
+      "C14",
+      "C18"
+     ]
+    },
+    {
+     "hypothesis_id": "H2",
+     "claim_type": "fact",
+     "supporting_claim_ids": [],
+     "contradicting": [],
+     "together_claim_ids": [
+      "C11",
+      "C13"
+     ],
+     "partial_claim_ids": [
+      "C14"
+     ]
+    },
+    {
+     "hypothesis_id": "H3",
+     "claim_type": "fact",
+     "supporting_claim_ids": [
+      "C24"
+     ],
+     "contradicting": [],
+     "together_claim_ids": [],
+     "partial_claim_ids": [
+      "C3"
+     ]
+    },
+    {
+     "hypothesis_id": "H4",
+     "claim_type": "fact",
+     "supporting_claim_ids": [
+      "C24"
+     ],
+     "contradicting": [],
+     "together_claim_ids": [],
+     "partial_claim_ids": [
+      "C4",
+      "C28",
+      "C21"
+     ]
+    },
+    {
+     "hypothesis_id": "H5",
+     "claim_type": "fact",
+     "supporting_claim_ids": [],
+     "contradicting": [],
+     "together_claim_ids": [],
+     "partial_claim_ids": [
+      "C15"
+     ]
+    },
+    {
+     "hypothesis_id": "H6",
+     "claim_type": "fact",
+     "supporting_claim_ids": [],
+     "contradicting": [
+      {
+       "claim_id": "C16",
+       "reason": "genuine"
+      }
+     ],
+     "together_claim_ids": [],
+     "partial_claim_ids": [
+      "C25"
+     ]
+    }
+   ],
+   "same_origin": []
+  },
+  "recheck": {
+   "answers": [
+    {
+     "item_id": "H5",
+     "status": "partly",
+     "supporting_claim_ids": [],
+     "together_claim_ids": [],
+     "partial_claim_ids": [
+      "C15",
+      "C10"
+     ],
+     "contradicting_claim_ids": []
+    },
+    {
+     "item_id": "H6",
+     "status": "refuted",
+     "supporting_claim_ids": [],
+     "together_claim_ids": [],
+     "partial_claim_ids": [
+      "C25"
+     ],
+     "contradicting_claim_ids": [
+      "C16"
+     ]
+    }
+   ]
+  }
+ }
+}

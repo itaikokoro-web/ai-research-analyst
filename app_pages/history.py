@@ -1,16 +1,16 @@
-"""История: сохранённые отчёты."""
+"""History: saved reports."""
 
 import streamlit as st
 
 from research.errors import InputError
 from research.storage import report_ids
 from ui.data import load_summary, repeat
-from ui.text import plain
+from ui.text import plain, t, texts
 
 PER_PAGE = 10
 
 with st.container(key="hero"):
-    st.title("История исследований", anchor=False)
+    st.title(t("История исследований"), anchor=False)
 
 st.space("small")
 with st.container():
@@ -22,16 +22,16 @@ with st.container():
             broken += 1
 
     if broken:
-        st.caption(f"Не удалось прочитать файлов: {broken}.")
+        st.caption(t("Не удалось прочитать файлов: {count}.", count=broken))
     if not reports:
-        st.info("Здесь появятся отчёты завершённых исследований.")
-        if st.button("Новое исследование", type="primary", icon=":material/add:"):
+        st.info(t("Здесь появятся отчёты завершённых исследований."))
+        if st.button(t("Новое исследование"), type="primary", icon=":material/add:"):
             st.switch_page("app_pages/home.py")
         st.stop()
 
-    words = st.text_input("Поиск по теме", icon=":material/search:", placeholder="Например: рынок")
+    words = st.text_input(t("Поиск по теме"), icon=":material/search:", placeholder=t("Например: рынок"))
     found = [r for r in reports if words.strip().casefold() in r["topic"].casefold()]
-    st.caption(f"Отчётов: {len(found)}")
+    st.caption(t("Отчётов: {count}", count=len(found)))
 
     pages = max(1, -(-len(found) // PER_PAGE))
     page = st.pagination(pages) if pages > 1 else 1
@@ -40,15 +40,17 @@ with st.container():
             info = st.container(gap="xsmall", width="stretch")
             info.subheader(plain(item["topic"]), anchor=False)
             details = [
-                f"{item['created_at'].astimezone():%d.%m.%Y %H:%M}", item["scope"],
-                f"источников: {item['sources']}", f"утверждений: {item['claims']}",
+                texts().date(item["created_at"].astimezone(), time=True),
+                texts().assumption(item["scope"]),
+                t("источников: {count}", count=item["sources"]),
+                t("утверждений: {count}", count=item["claims"]),
             ]
             if item["cost_usd"] is not None:
                 details.append(f"${item['cost_usd']:.2f}")
             info.caption(plain(" · ".join(details)))
             with st.container(horizontal=True, width="content"):
-                if st.button("Открыть отчёт", key=f"open_{item['id']}", icon=":material/description:"):
+                if st.button(t("Открыть отчёт"), key=f"open_{item['id']}", icon=":material/description:"):
                     st.switch_page("app_pages/report.py", query_params={"id": item["id"]})
-                if st.button("Повторить", key=f"repeat_{item['id']}", type="tertiary",
+                if st.button(t("Повторить"), key=f"repeat_{item['id']}", type="tertiary",
                              icon=":material/replay:"):
                     repeat(item["options"])

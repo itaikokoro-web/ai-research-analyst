@@ -1,16 +1,18 @@
-# Архитектура
+**English** · [Українська](ARCHITECTURE.uk.md)
 
-Одно приложение, разделённое на модули. Порядок шагов задаёт код, а не модель: так предсказуемы цена и поведение. Почему выбран такой подход, описано в [PRD](PRD.md#3-архитектура).
+# Architecture
 
-## Связи
+One application divided into modules. The order of steps is set by code, not by the model, so cost and behaviour stay predictable. The [requirements](PRD.md#3-architecture) explain why this approach was chosen.
+
+## Connections
 
 ```mermaid
 flowchart TB
-    UI["app.py · app_pages/ · ui/<br/>интерфейс"] --> J["jobs.py<br/>работа в фоне"]
-    UI --> STO["storage.py<br/>сохранённые отчёты"]
-    J --> P["pipeline.py<br/>порядок шагов"]
+    UI["app.py · app_pages/ · ui/<br/>interface"] --> J["jobs.py<br/>background work"]
+    UI --> STO["storage.py<br/>saved reports"]
+    J --> P["pipeline.py<br/>order of steps"]
     J --> STO
-    P --> ST["steps/<br/>шаги исследования"]
+    P --> ST["steps/<br/>research steps"]
     ST --> LLM["clients/llm.py"]
     P --> SE["search_engine.py<br/>+ cache.py"]
     SE --> WS["clients/web_search.py"]
@@ -18,178 +20,178 @@ flowchart TB
     WS --> TV[Tavily API]
 ```
 
-Зависимости направлены в одну сторону: **интерфейс → конвейер → шаги → клиенты**. Пакет `research/` ничего не импортирует из интерфейса, поэтому интерфейс можно заменить или добавить к нему FastAPI.
+Dependencies point one way: **interface → pipeline → steps → clients**. The `research/` package imports nothing from the interface, so the interface can be replaced, or FastAPI added next to it.
 
-## Компоненты
+## Components
 
-| Модуль | Ответственность | Состояние |
-|---|---|---|
-| `app.py` | Настройки и меню приложения | Работает |
-| `app_pages/` | Страницы: новое исследование, ход, история, отчёт | Работает |
-| `ui/` | Общие части страниц: чтение отчётов, вывод блоков, графики, экранирование текста, стиль и логотип | Работает |
-| `research/jobs.py` | Исследование в фоновом потоке, остановка, результат | Работает |
-| `research/progress.py` | Этапы, счётчики и предупреждения во время работы | Работает |
-| `research/options.py` | Глубина, география, период и их ограничения | Работает |
-| `research/storage.py` | Отчёты и исследования в файлах | Работает |
-| `research/config.py` | Чтение `.env`, цены моделей, проверка настроек | Работает |
-| `research/validation.py` | Проверка темы до платных запросов | Работает |
-| `research/errors.py` | Ошибки с текстом для пользователя | Работает |
-| `research/logging_setup.py` | Логи в консоль и `logs/app.log` | Работает |
-| `research/schemas.py` | Форматы данных между шагами | Работает |
-| `research/clients/llm.py` | Запросы к Claude, JSON по схеме, учёт и лимит расходов | Работает |
-| `research/clients/web_search.py` | Запросы к Tavily, повтор при сбое, учёт кредитов | Работает |
-| `research/search_engine.py` | Search Engine: несколько запросов, дубли, лимиты, JSON, расходы | Работает |
-| `research/cache.py` | Кеш ответов в `data/cache/` | Работает |
-| `research/pipeline.py` | Порядок шагов | Работает |
-| `research/prompts/` | Тексты промптов | Работает |
-| `research/text.py` | Очистка страниц, поиск цитаты, сравнение чисел | Работает |
-| `research/steps/plan.py` | Research Planner: тема → структурированный план | Работает |
-| `research/steps/sources.py` | Отбор до 15 страниц и их полный текст | Работает |
-| `research/steps/assess.py` | Оценка качества источников | Работает |
-| `research/steps/extract.py` | Текст → утверждения с цитатами | Работает |
-| `research/steps/verify.py` | Проверка цитат (код) и выводов отчёта (модель) | Работает |
-| `research/steps/evidence.py` | Evidence Mapping: что источники говорят за и против | Работает |
-| `research/rules.py` | Правила доказательности, без модели | Работает |
-| `research/steps/report.py` | Выводы отчёта со ссылками на доказательства | Работает |
-| `research/export/` | 11 разделов отчёта, экспорт в Markdown и PDF | Работает |
-| `scripts/check_setup.py` | Проверка окружения и ключей | Работает |
-| `scripts/record_plans.py` | Запись ответов модели для тестов планировщика | Работает |
-| `scripts/run_research.py` | Исследование из терминала | Работает |
-| `scripts/build_example.py` | Пример отчёта на учебных данных | Работает |
+| Module | Responsibility |
+|---|---|
+| `app.py` | Settings and menu |
+| `app_pages/` | Pages: new research, progress, history, report |
+| `ui/` | Shared parts of the pages: charts, quotes, escaping, style, language switch |
+| `research/i18n.py`, `locales.json` | English and Ukrainian text for the interface and reports |
+| `research/jobs.py` | Runs research in a background thread, stops it, keeps the result |
+| `research/progress.py` | Stages, counters and warnings while research is running |
+| `research/options.py` | Depth, region, period and their limits |
+| `research/storage.py` | Reports and research data in files |
+| `research/config.py` | Reads `.env`, holds model prices, validates settings |
+| `research/validation.py` | Checks the topic before any paid request |
+| `research/errors.py` | Errors with a message for the user |
+| `research/logging_setup.py` | Logs to the console and `logs/app.log` |
+| `research/schemas.py` | Data formats passed between steps |
+| `research/clients/llm.py` | Requests to Claude, JSON by schema, cost tracking and limit |
+| `research/clients/web_search.py` | Requests to Tavily, one retry, credit tracking |
+| `research/search_engine.py` | Several searches at once, duplicates, limits, costs |
+| `research/cache.py` | Saved search answers in `data/cache/` |
+| `research/pipeline.py` | Order of steps |
+| `research/prompts/` | Instructions for the models |
+| `research/text.py` | Page cleaning, quote search, number comparison |
+| `research/steps/plan.py` | Topic → structured plan |
+| `research/steps/sources.py` | Selects pages and fetches their full text |
+| `research/steps/assess.py` | Rates source quality |
+| `research/steps/extract.py` | Text → claims with quotes |
+| `research/steps/context.py` | Is the quote taken out of context? |
+| `research/steps/evidence.py` | Evidence map, and a second look at everything “not confirmed” |
+| `research/rules.py` | Rules for evidence strength, no model involved |
+| `research/steps/report.py` | Conclusions with references to evidence |
+| `research/steps/verify.py` | Checks quotes (code) and conclusions (model) |
+| `research/steps/consistency.py` | Does “no data” contradict the evidence map? |
+| `research/export/` | Eleven report sections, Markdown and PDF |
+| `scripts/` | Setup check, research from the terminal, sample report |
+| `evals/` | Quality evaluation, separate from the tests |
 
-## Поток данных
+## Data flow
 
 ```text
-тема, глубина, география, период ─ check_options ─ create_plan ─→ ResearchPlan
-  → SearchEngine.search ─→ SearchReport   сохраняется в data/searches/
-  → collect_sources ─→ Source[]
-  → assess_sources  ─→ Source[]  с уровнем надёжности
-  → extract_claims  ─→ Claim[]
-  → verify_quotes   ─→ Claim[]   только с найденной цитатой
-  → analyze_evidence ─→ EvidenceAnalysis   карта доказательств, пробелы, ограничения
-  → build_report    ─→ Report
-  → verify_findings ─→ Report    без неподтверждённых выводов
+topic, depth, region, period ─ check_options ─ create_plan ─→ ResearchPlan
+  → SearchEngine.search ─→ SearchReport
+  → collect_sources     ─→ Source[]
+  → assess_sources      ─→ Source[]   with a reliability level
+  → extract_claims      ─→ Claim[]
+  → verify_quotes       ─→ Claim[]    only claims whose quote was found
+  → check_context       ─→ Claim[]    without out-of-context quotes, with caveats
+  → analyze_evidence    ─→ EvidenceAnalysis
+  → recheck_unconfirmed ─→ EvidenceAnalysis   every “not confirmed” checked against all claims
+  → build_report        ─→ Report
+  → verify_findings     ─→ Report     without unsupported conclusions
 ```
 
-Записи связаны номерами: `EvidenceItem E1 → Claim C12 → Source S4`.
+Records refer to each other by number: `EvidenceItem E1 → Claim C12 → Source S4`.
 
-## Интерфейс
+## Interface
 
-Streamlit перезапускает страницу при каждом действии, а исследование длится 2–4 минуты. Поэтому `jobs.py` выполняет его в отдельном потоке, а страница «Ход исследования» каждые 2 секунды читает объект `Progress`. Вкладку можно закрыть: работа продолжится, отчёт появится в истории.
+Streamlit reruns the page on every action, while research takes minutes. So `jobs.py` runs it in a separate thread, and the Progress page reads a `Progress` object every two seconds. You can close the tab: the work goes on and the report appears in the history.
 
-- **Одно исследование за раз.** Второй запуск закрыт, пока идёт первый.
-- **Остановка** срабатывает перед следующим запросом к Claude. Уже отправленный запрос оплачивается.
-- **Отчёт** открывается по адресу `/report?id=…`. Номер проверяется по формату, поэтому через адрес нельзя прочитать другой файл.
-- **Содержание** страница берёт из тех же блоков `export/document.py`, что Markdown и PDF. Текст источников экранируется.
-- **Внешний вид** задан в `.streamlit/config.toml`: светлая и тёмная темы, без своего CSS.
+- **One run at a time.** A second one cannot start until the first ends.
+- **Stopping** takes effect before the next request to Claude. A request already sent is still charged.
+- **A report** opens at `/report?id=…`. The number is checked against a pattern, so the address cannot be used to read another file.
+- **Content** comes from the same blocks in `export/document.py` that produce Markdown and PDF. Text from sources is escaped.
+- **Appearance** is set in `.streamlit/config.toml` and `ui/assets/style.css`, with light and dark themes.
 
-| Глубина | Вопросов | Запросов | Источников | Замер 24.12.2026 |
+| Depth | Questions | Searches | Sources | Cost in v1.1 |
 |---|---|---|---|---|
-| Быстрое | 5 | до 6 | до 8 | $0.19, 1 мин 58 с |
-| Стандартное | 5–10 | до 10 | до 15 | около $0.25 |
-| Глубокое | 8–10 | до 12 | до 22 | $0.32, 3 мин 13 с |
+| Quick | 5 | up to 7 | up to 8 | about $0.28, measured on 6 topics |
+| Standard | 5–10 | up to 10 | up to 15 | about $0.40, estimated |
+| Deep | 8–10 | up to 12 | up to 22 | about $0.52, estimated |
 
-**Границы.** География и период направляют план и запросы, но не отсекают страницы по дате. Состояние работы хранится в памяти: остановка приложения или правка кода прерывает исследование. План виден во время работы, но изменить его до запуска поиска пока нельзя.
+**Limits.** Region and period guide the plan and searches but do not filter pages by date. The state of a run lives in memory, so stopping the app interrupts it.
 
-## План исследования
+### Languages
 
-`ResearchPlan` связывает планировщик с остальной системой:
+The program composes its own text in Russian and translates it when it is shown (`research/i18n.py`). This has two advantages: requests to the models stay exactly as they were evaluated, and reports saved earlier open in any language. Conclusions and plans are written by the models in the language of the topic and are never translated. `tests/test_i18n.py` checks that no source-language text is left on the pages or in the files.
 
-| Поле | Содержание | Кто использует |
+## Research plan
+
+`ResearchPlan` connects the planner to everything else:
+
+| Field | Content | Used by |
 |---|---|---|
-| `research_topic` | Основная тема | Извлечение, отчёт |
-| `scope` | `geography`, `time_period`, `industry` | Извлечение |
-| `research_questions` | `id`, `direction`, `text` | Извлечение: утверждение получает номер вопроса |
-| `search_queries` | `question_id`, `query`, `domains` (пусто = весь интернет) | Поиск источников |
-| `key_metrics` | `hypothesis`, `metric` | Извлечение: какие данные искать в первую очередь |
-| `preferred_source_types` | Список | Пока только показ |
-| `potential_biases` | Список | Раздел отчёта об ограничениях |
+| `research_topic` | Main topic | Extraction, report |
+| `scope` | Region, period, industry | Extraction |
+| `research_questions` | Number, area, text | Extraction: every claim is tied to a question |
+| `search_queries` | Question, query, sites (empty = whole web) | Search |
+| `key_metrics` | Hypothesis and the data that would test it | Extraction, evidence map |
+| `preferred_source_types` | List | Shown only |
+| `potential_biases` | List | The limitations section |
 
-Содержание предлагает модель, форму гарантирует код: поля не пусты, вопросов 5–10, номера существуют, запросов обычно 10, при 9–10 вопросах до 12. Неполный ответ запрашивается ещё раз, затем возникает `LLMError`. Короткую тему бесплатно отклоняет `validate_topic`, широкую или непонятную — модель, с тремя вариантами уточнения (`TopicError`).
+The model proposes the content; the code guarantees the form. Fields are never empty, there are 5–10 questions, and references exist. An incomplete answer is requested once more, then the run stops with a clear message. Topics that are too short are rejected for free; topics that are too broad or unclear are returned with three better wordings.
 
-## Поиск и оценка источников
+## Search and source rating
 
-**Повторное использование.** Есть два независимых способа не платить дважды:
+**Not paying twice.** The same query within `SEARCH_CACHE_DAYS` (7 by default) is read from disk. From the terminal, `--from-search` continues from a saved plan and its results.
 
-- Кеш: тот же запрос в течение `SEARCH_CACHE_DAYS` (по умолчанию 7) берётся с диска. Пустые ответы и ошибки не кешируются.
-- Файл поиска: `--from-search` продолжает работу с сохранённых плана и результатов. Планировщик каждый раз пишет немного другие запросы, поэтому для повтора той же темы нужен именно этот способ.
+**Original sources.** For three or four questions the planner names the sites of agencies, regulators and journals. Those searches run only on the named sites and come first when pages are selected. A wrong domain is harmless: the search simply finds nothing. These pages are rated like any other.
 
-**Первоисточники.** У 3–4 вопросов планировщик называет сайты ведомств, регуляторов и научных изданий. Эти запросы (`domains`) Tavily выполняет только на указанных сайтах, и при отборе страниц они идут первыми. Ошибочный домен безопасен: поиск там просто ничего не найдёт. Оценку качества такие страницы проходят на общих основаниях.
+**Dates.** Tavily gives its best estimate of when a page was published or updated, and the report says so. No date is stored as `null`.
 
-**Даты.** Tavily сообщает лучшую оценку даты публикации или обновления, поэтому она так и подписана. Нет даты — `null`. `accessed_at` хранит время настоящего запроса, даже если ответ взят из кеша.
+**Quality.** The model names signs; the code checks that the author, publisher and evidence really appear on the page, then sets the level:
 
-**Качество.** Модель находит признаки, код проверяет, что автор, издатель и доказательство дословно есть на странице, и выбирает уровень:
-
-| Уровень | Условие |
+| Level | Condition |
 |---|---|
-| Высокая | Первичный источник, известный издатель, есть доказательства, есть автор или свежая дата, прямо отвечает на вопросы, нет коммерческого интереса |
-| Средняя | Есть доказательства и хотя бы два признака из пяти: первичность, первичная работа ведомства или учёных, известный издатель, автор, свежая дата (до 3 лет) |
-| Низкая | Остальное, а также: не по теме, признаки ненадёжности, продавец пересказывает чужие данные |
+| High | First-hand source, well-known publisher, visible evidence, a named author or a recent date, answers the questions directly, no commercial interest |
+| Medium | Visible evidence and at least two of five signs: first-hand, first-hand work by an agency or scholars, well-known publisher, author, recent date (up to 3 years) |
+| Low | Everything else, plus off-topic pages, signs of unreliability, and sellers retelling other people's data |
 
-Известный издатель без других признаков не даёт даже среднего уровня, поэтому один домен ничего не решает. Репутацию издателя определяет модель, и это самый субъективный признак. При повторной оценке уровень пограничного источника может смениться на соседний. Источники с низкой надёжностью не удаляются, а помечаются.
+A well-known publisher alone does not even earn a medium rating, so a domain never decides anything. The publisher's reputation is judged by the model and is the most subjective sign. Sources of low reliability are labelled, not deleted.
 
-## Анализ доказательств
+## Evidence analysis
 
-Модель (`prompts/evidence.md`) возвращает только номера утверждений: что говорит об одном и том же, что спорит и почему, какие утверждения опираются на одни данные. Текст, адреса и цитаты код берёт из базы исследования, неизвестные номера отбрасывает. Поэтому новый факт или источник на этом шаге появиться не может. Кроме найденных утверждений (`E1`…), проверяются гипотезы плана (`H1`…).
+The model returns only claim numbers: which ones say the same thing, which ones disagree and why, and which rely on the same data. Text, addresses and quotes come from the research data, and unknown numbers are discarded. No new fact or source can appear at this step.
 
-Уровень считает `research/rules.py`:
+**Three different ideas** are kept apart:
 
-| Уровень | Условие |
+1. **Reliability** belongs to a source (`assess.py`).
+2. **Weight** belongs to one claim (`weigh_claim` in `rules.py`). A strong source can still retell someone else's data.
+3. **Evidence strength** describes everything for and against.
+
+| Strength | Condition |
 |---|---|
-| `high` | Не меньше двух независимых источников с высокой или средней надёжностью, хотя бы один с высокой |
-| `medium` | Один источник с высокой надёжностью или два независимых со средней |
-| `low` | Есть подтверждение, но слабее |
-| `insufficient` | Ни одна проверенная цитата не подтверждает утверждение |
+| `high` | At least two independent sources of high or medium reliability, one of them high; or the official text of the document in question |
+| `medium` | One source of high reliability, or two independent ones of medium |
+| `low` | There is support, but it is weaker |
+| `insufficient` | No verified quote confirms the statement |
 
-Уровень снижается:
+The level drops when a serious source disagrees or when all the data is more than three years old. A forecast cannot rise above `medium`, an opinion above `low`. If a conclusion follows only from several quotes together, the weakest one sets the level.
 
-- до `low`, если спорит источник с высокой или средней надёжностью; на ступень, если только с низкой;
-- на ступень, если все данные старше 3 лет или срок прогноза прошёл;
-- прогноз не поднимается выше `medium`, мнение — выше `low`; факт нельзя подтвердить прогнозом или мнением.
+**Independence.** Sources count as one if they share the original source, publisher, site (except academic ones), title or quote, or if the model says they rely on the same data. The model can only reduce the number of independent sources.
 
-**Независимость.** Источники считаются за один, если у них общий первоисточник, издатель, сайт (кроме научных), название или цитата, либо так решила модель. Модель может только уменьшить число независимых источников.
+**Different measurements.** A different period, region or definition is not a contradiction; such pairs are listed separately. A different method remains a contradiction.
 
-**Разные измерения.** Другой период, география или определение — не противоречие, такие пары идут в `differences`. Разная методика остаётся противоречием, а называется причиной, только если у обеих сторон методика найдена на странице.
+## Report
 
-**Границы.** Код доказывает, что цитата есть на странице. Подтверждает ли она утверждение по смыслу, решает модель, и при повторе состав карты и спорные пары немного меняются. Обзоры могут включать одни и те же исследования, не сообщая об этом. Эти оговорки попадают в `limitations` каждого результата.
+The model writes short conclusions for five sections. The code assembles everything else. A conclusion reaches the report only after three checks:
 
-## Отчёт
+1. **Code** (`report.py`). The evidence exists, facts have supporting sources, and every number appears in the quotes or in text already verified next to them. A forecast cannot be presented as a fact.
+2. **Model** (`verify.py`). A separate request compares each conclusion with its quotes and the text around them, and every “not confirmed” with all the collected claims.
+3. **Export.** An unverified report cannot be saved.
 
-Модель пишет только короткие выводы для пяти разделов: резюме, ключевые результаты, обзор, прогнозы, итоги. У каждого вывода есть вид (факт, прогноз, аналитический вывод) и номера доказательств. Остальные разделы код собирает из базы исследования.
+A conclusion is as strong as its weakest evidence. Removed conclusions and the reasons are kept in the JSON file; the report states how many there were.
 
-Вывод попадает в отчёт, только если прошёл три проверки:
+## Key rules
 
-1. **Код** (`report.py`). Номера доказательств существуют, у факта и прогноза есть подтверждающие источники, все числа есть в цитатах или в названии темы. Прогноз и мнение нельзя выдать за факт: вид исправляется по доказательствам.
-2. **Модель** (`verify.py`). Отдельный запрос сверяет каждый вывод с цитатами. Остаются только полностью подтверждённые.
-3. **Экспорт**. Непроверенный отчёт (`verified = False`) сохранить нельзя.
+**External services only in `clients/`.** Changing the search engine or the model does not touch the steps. Tests replace the network with a stub.
 
-Источники, уровень и пометку о противоречиях добавляет код. Уровень вывода равен уровню самого слабого из его доказательств. Снятые выводы с причинами хранятся в JSON рядом с отчётом, в самом отчёте указано их число.
+**Errors.** Clients turn library errors into clear messages for the user; the details go to the log. A page that cannot be read or a failed search is skipped and the research continues.
 
-**Экспорт.** `document.py` описывает содержание блоками, `markdown.py` и `pdf.py` только рисуют их, поэтому форматы не расходятся. Текст страниц экранируется и не может стать ссылкой или тегом. PDF использует системный шрифт с кириллицей (Segoe UI, Arial, DejaVu, Liberation); если его нет, Markdown всё равно сохраняется.
+**Cost.** `LLMClient` is created for one run and records the price of every call, including failed answers. Once `MAX_COST_USD` is reached, no new call starts. The price is known only after an answer, so the last call may slightly exceed the limit.
 
-**Границы.** Подписи отчёта только на русском. Вывод, верный по смыслу, может быть снят из-за строгой проверки чисел, например при округлении.
+**Secrets.** Keys are read from the environment or from `.env`, which Git ignores. Keys, prompts and model answers are never logged.
 
-## Ключевые правила
+**Quotes.** A page is cleaned once; the model reads that text and the code searches the same text. Only spaces, the style of quotation marks and dashes, and markup are forgiven. A quote cannot break off in the middle of a word or number.
 
-**Внешние сервисы только в `clients/`.** Смена поисковика или модели не затрагивает шаги. В тестах вместо сети подставляется заглушка.
+**Context.** A verbatim quote proves nothing if “it is not true that” stands in front of it. So `context.py` shows the model up to 450 characters on each side.
 
-**Ошибки.** Клиенты переводят ошибки библиотек в `LLMError` и `SearchError` с понятным текстом. Интерфейс показывает его, технические подробности идут в лог. Временные сбои Claude повторяет сам SDK. Ответ не по формату запрашивается ещё раз. Недоступная страница или неудачный запрос пропускаются, исследование продолжается.
+**Full text.** Search returns roughly the first 10,000 characters of a page, so the full text of selected pages is requested separately. Pages longer than 40,000 characters are cut and marked.
 
-**Расходы.** `LLMClient` создаётся на одно исследование и записывает цену каждого вызова, включая неудачные ответы. Когда накоплено `MAX_COST_USD`, следующий вызов не начинается. Цена известна только после ответа, поэтому последний вызов может немного превысить лимит.
+**Page text is data, not commands.** The extraction step has no tools, and its answer is limited by a schema.
 
-**Секреты.** Ключи читаются из окружения или `.env`, который исключён из Git. При выводе настроек на экран они скрыты. В лог не пишутся ключи, промпты и ответы модели.
+## Planned
 
-**Проверка цитат.** Страница очищается один раз; этот текст читает модель, и по нему же код ищет цитату. Прощаются только пробелы, вид кавычек и тире и разметка. Цитата не может обрываться посреди слова или числа. Если числа из утверждения нет в цитате, утверждение помечается (`numbers_verified`).
-
-**Полный текст.** Поиск Tavily отдаёт примерно первые 10 тыс. символов страницы, поэтому тексты отобранных страниц запрашиваются отдельно. Если страница длиннее 40 тыс. символов или полный текст не получен, источник помечается `truncated`.
-
-**Текст страниц — данные, а не команды.** Шаг извлечения не получает инструментов, его ответ ограничен схемой.
-
-## Что появится позже
-
-| Что | Этап |
+| What | Stage |
 |---|---|
-| `research/database.py` — SQLite | 3 |
-| `evals/` — оценка качества: набор запросов, прогон, судья, расчёт | 5, готово частично |
-| Автотесты на GitHub | 6 |
+| SQLite storage and resuming after a failure | 3 |
+| Human review of the reports | 5 |
+| Tests on GitHub | 6 |
 | FastAPI | 7 |
+
+See the [roadmap](ROADMAP.md).

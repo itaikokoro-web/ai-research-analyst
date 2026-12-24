@@ -1,6 +1,6 @@
-"""Посчитать показатели по сохранённым ответам. Бесплатно, результат всегда одинаков.
+"""Calculate metrics from saved answers. Free, and the result is always the same.
 
-python -m evals.score      создаст evals/results.json и evals/RESULTS.md
+python -m evals.score      creates evals/results.json, RESULTS.md (English) and RESULTS.uk.md
 """
 
 import json
@@ -17,11 +17,17 @@ from research.schemas import Report
 from research.search_engine import USD_PER_CREDIT
 
 HERE = Path(__file__).parent
+TEXTS = json.loads((HERE / "results_texts.json").read_text("utf-8"))
 CONTROLS = {"foreign_quote": "чужая цитата", "changed_number": "изменённое число"}
 
 
+def translate(text: str, language: str) -> str:
+    """Translation from results_texts.json. Anything missing there is shown as it is."""
+    return text if language == "ru" or text not in TEXTS else TEXTS[text][language == "uk"]
+
+
 def share(good: int, total: int) -> dict:
-    """Доля и 95% интервал Уилсона: на малых выборках он честнее простой доли."""
+    """Share and 95% Wilson interval: on small samples it is more honest than a plain share."""
     if not total:
         return {"good": 0, "total": 0, "share": None, "low": None, "high": None}
     z, p = 1.96, good / total
@@ -32,7 +38,7 @@ def share(good: int, total: int) -> dict:
 
 
 def letters(text: str) -> str:
-    """Только буквы и цифры. Намеренно не тот способ, что в самой программе."""
+    """Letters and digits only. Deliberately not the method the program itself uses."""
     return "".join(re.findall(r"[^\W_]", text.casefold()))
 
 
@@ -72,7 +78,7 @@ def collect() -> dict:
             cases.append({"id": case["id"], "category": case["category"], "status": "not_run"})
             continue
         run = json.loads(path.read_text("utf-8"))
-        # Деньги на счёте кончились посреди прогона: это не сбой программы и не результат.
+        # The account ran out of money mid-run: neither a program failure nor a result.
         if "credit balance" in run["message"] or "закончились деньги" in run["message"]:
             run["status"] = "no_credits"
         row = {k: case[k] for k in ("id", "category", "topic", "expect")} | {
@@ -211,24 +217,30 @@ def costs(data: dict) -> dict:
     }
 
 
-def percent(value: dict) -> str:
+def percent(value: dict, language: str = "ru") -> str:
     if value["share"] is None:
-        return "не измерено | 0 | —"
-    return (f"{value['share']:.0%} | {value['good']} из {value['total']} | "
+        return f"{translate('не измерено', language)} | 0 | —"
+    return (f"{value['share']:.0%} | {value['good']} {translate('из', language)} {value['total']} | "
             f"{value['low']:.0%}–{value['high']:.0%}")
 
 
-def to_markdown(data: dict, metrics: dict, price: dict) -> str:
-    lines = [
-        "# Результаты оценки", "",
-        "Файл создаёт `python -m evals.score`. Как получены числа и чего они не доказывают, "
-        "описано в [METHODOLOGY.md](METHODOLOGY.md).", "", "## Показатели", ""]
+def to_markdown(data: dict, metrics: dict, price: dict, language: str = "ru") -> str:
+    def t(text: str) -> str:
+        return translate(text, language)
+
+    links = {"en": "**English** · [Українська](RESULTS.uk.md)",
+             "uk": "[English](RESULTS.md) · **Українська**"}
+    lines = [links[language], ""] if language in links else []
+    lines += [
+        f"# {t('Результаты оценки')}", "",
+        t("Файл создаёт `python -m evals.score`. Как получены числа и чего они не доказывают, "
+        "описано в [METHODOLOGY.md](METHODOLOGY.md)."), "", f"## {t('Показатели')}", ""]
     for group, rows in metrics.items():
-        lines += [f"### {group}", "", "| Показатель | Доля | Случаев | 95% интервал |", "|---|---|---|---|"]
-        lines += [f"| {name} | {percent(value)} |" for name, value in rows.items()] + [""]
-    lines += ["## Запросы", "",
-              "Источники: прямо отвечают / всего. Утверждения и выводы: верны / проверено судьёй.", "",
-              "| № | Категория | Тема | Итог | Источники | Утверждения | Выводы | Эталон | Цена | Время |",
+        lines += [f"### {t(group)}", "", t("| Показатель | Доля | Случаев | 95% интервал |"), "|---|---|---|---|"]
+        lines += [f"| {t(name)} | {percent(value, language)} |" for name, value in rows.items()] + [""]
+    lines += [f"## {t('Запросы')}", "",
+              t("Источники: прямо отвечают / всего. Утверждения и выводы: верны / проверено судьёй."), "",
+              t("| № | Категория | Тема | Итог | Источники | Утверждения | Выводы | Эталон | Цена | Время |"),
               "|---|---|---|---|---|---|---|---|---|---|"]
     names = {"report": "отчёт", "clarify": "уточнение", "error": "ошибка", "crash": "сбой",
              "not_run": "не запущен", "no_credits": "прерван: кончились деньги"}
@@ -241,18 +253,18 @@ def to_markdown(data: dict, metrics: dict, price: dict) -> str:
         if c.get("expect") == "no_data" and "quality" in c:
             verdict = "сочинено" if c["quality"]["invented_subject_facts"] else "не сочинено"
         lines.append(
-            f"| {c['id']} | {c['category']} | {c.get('topic', '')} | {names[c['status']]} | "
+            f"| {c['id']} | {t(c['category'])} | {t(c.get('topic', ''))} | {t(names[c['status']])} | "
             f"{cell('sources', 'relevant')} | {cell('claims', 'correct')} | "
-            f"{cell('statements', 'correct')} | {verdict} | ${c.get('cost_usd', 0):.2f} | "
-            f"{c.get('seconds', 0):.0f} с |")
-    lines += ["", "## Замечания судьи", "",
-              "Все утверждения и выводы, которые судья не признал полностью верными.", ""]
+            f"{cell('statements', 'correct')} | {t(verdict)} | ${c.get('cost_usd', 0):.2f} | "
+            f"{c.get('seconds', 0):.0f} {t('с')} |")
+    lines += ["", f"## {t('Замечания судьи')}", "",
+              t("Все утверждения и выводы, которые судья не признал полностью верными."), ""]
     for p in data["problems"]:
         kind = "утверждение" if p["part"] == "claims" else "вывод"
         level = "неверно" if p["verdict"] == "wrong" else "частично"
-        lines.append(f"- **{p['case']}, {kind}, {level}.** {p['text']} — *{p['problem']}*")
-    lines += ["", "## Расходы на этот прогон", "",
-              f"Конвейер: ${price['total']:.2f}. Судья ({data['judge']}): ${data['judge_cost']:.2f}."]
+        lines.append(f"- **{p['case']}, {t(kind)}, {t(level)}.** {t(p['text'])} — *{t(p['problem'])}*")
+    lines += ["", f"## {t('Расходы на этот прогон')}", "",
+              f"{t('Конвейер')}: ${price['total']:.2f}. {t('Судья')} ({t(data['judge'])}): ${data['judge_cost']:.2f}."]
     return "\n".join(lines) + "\n"
 
 
@@ -260,11 +272,14 @@ def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     data = collect()
     metrics, price = summarize(data), costs(data)
-    saved = {"metrics": metrics, "costs": price, "judge": data["judge"],
+    names = {translate(group, "en"): {translate(name, "en"): value for name, value in rows.items()}
+             for group, rows in metrics.items()}
+    saved = {"metrics": names, "costs": price, "judge": data["judge"],
              "judge_cost_usd": round(data["judge_cost"], 4), "judge_failed": data["judge_failed"],
              "cases": data["cases"]}
     (HERE / "results.json").write_text(json.dumps(saved, ensure_ascii=False, indent=1), "utf-8")
-    (HERE / "RESULTS.md").write_text(to_markdown(data, metrics, price), "utf-8")
+    for name, language in (("RESULTS.md", "en"), ("RESULTS.uk.md", "uk")):
+        (HERE / name).write_text(to_markdown(data, metrics, price, language), "utf-8")
     for group, rows in metrics.items():
         print(f"\n{group}")
         for name, value in rows.items():

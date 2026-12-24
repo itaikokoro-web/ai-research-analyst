@@ -1,7 +1,7 @@
-"""Research Planner.
+"""Research planner.
 
-Ответы в fixtures/plans/ записаны с настоящей модели (scripts/record_plans.py) и здесь
-только воспроизводятся: тесты бесплатны и проверяют код на реальных данных.
+Answers in fixtures/plans/ were recorded from a real model (scripts/record_plans.py) and are
+only replayed here: the tests are free and check the code on real data.
 """
 
 import json
@@ -20,8 +20,8 @@ from research.steps.plan import MAX_QUERIES, create_plan
 
 FIXTURES = Path(__file__).parent / "fixtures" / "plans"
 
-# Тема → география и слова, хотя бы одно из которых есть в каждом вопросе или в его
-# поисковых запросах. Так видно, что поиск по этому вопросу не уйдёт от темы.
+# Topic → region and words, at least one of which is in every question or its queries. This shows
+# that the search for that question will not drift off topic.
 TOPICS = {
     "technology": (["Европ"], ["AI", "ИИ"]),
     "economics": (["Польш"], ["зарплат", "wage", "płac"]),
@@ -36,7 +36,7 @@ def load(name):
 
 
 def replay(*answers):
-    """Настоящий LLMClient, который получает заготовленные ответы по очереди."""
+    """The real LLMClient, which receives prepared answers one by one."""
     queue = [json.dumps(answer, ensure_ascii=False) for answer in answers]
     requests = []
 
@@ -80,8 +80,8 @@ def test_real_plans_are_complete_and_on_topic(name):
     plan = create_plan(recorded["topic"], llm, "claude-sonnet-5-6")
     data = json.loads(plan.model_dump_json())
 
-    # Формат: ровно оговорённые поля, ничего пустого. Исключение — domains:
-    # пустой список означает «искать по всему интернету».
+    # Format: exactly the agreed fields, nothing empty. The exception is domains: an empty list
+    # means "search the whole web".
     assert list(data) == [
         "research_topic", "scope", "research_questions", "search_queries",
         "preferred_source_types", "key_metrics", "potential_biases",
@@ -91,16 +91,16 @@ def test_real_plans_are_complete_and_on_topic(name):
                        for query in data["search_queries"]]
     assert_no_empty_values(data | {"search_queries": without_domains})
 
-    # Количество: 5–10 вопросов, у каждого есть запрос, поисков не больше 10.
+    # Quantity: 5–10 questions, each has a query, at most 10 searches.
     ids = [question["id"] for question in data["research_questions"]]
     assert 5 <= len(ids) <= 10
     assert {query["question_id"] for query in data["search_queries"]} == set(ids)
     assert len(data["search_queries"]) <= MAX_QUERIES
 
-    # Часть поисков идёт по сайтам первоисточников.
+    # Some searches go to the sites of original sources.
     assert 2 <= sum(1 for query in data["search_queries"] if query["domains"]) <= 4
 
-    # Содержание: рамки и вопросы относятся к теме.
+    # Content: the scope and questions relate to the topic.
     places, words = TOPICS[name]
     assert any(place.lower() in data["scope"]["geography"].lower() for place in places)
     assert any(char.isdigit() for char in data["scope"]["time_period"])
@@ -156,7 +156,7 @@ def test_incomplete_json_is_asked_again_and_never_accepted(answer, damage):
     broken = deepcopy(answer)
     damage(broken["plan"])
 
-    assert plan_from(broken, answer).research_questions  # вторая попытка удачна
+    assert plan_from(broken, answer).research_questions  # the second attempt succeeds
     with pytest.raises(LLMError):
         plan_from(broken, broken)
 
@@ -181,7 +181,7 @@ def test_official_sites_come_first_within_the_limit(answer, count, official, tot
     ]
     queries = plan_from(answer).search_queries
     assert [bool(q.domains) for q in queries] == [True] * official + [False] * (total - official)
-    # Обычный запрос при этом есть у каждого вопроса.
+    # Every question still has an ordinary query.
     assert {q.question_id for q in queries if not q.domains} == {f"Q{i}" for i in range(1, count + 1)}
 
 
@@ -208,7 +208,7 @@ def test_every_question_gets_a_query_before_anyone_gets_a_second(answer):
 
 
 def test_edited_plan_is_checked_too(answer):
-    """Позже план сможет править пользователь, поэтому проверяет сам формат."""
+    """Later the user will be able to edit the plan, so the format validates itself."""
     data = plan_from(answer).model_dump()
     data["search_queries"][0]["question_id"] = "Q99"
     with pytest.raises(ValidationError, match="несуществующий вопрос"):

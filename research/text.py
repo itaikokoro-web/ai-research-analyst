@@ -1,10 +1,10 @@
-"""Обработка текста страниц: очистка и сравнение с цитатой."""
+"""Processing page text: cleaning and comparing with a quote."""
 
 import re
 import secrets
 import unicodedata
 
-# Ссылка или картинка в markdown. От ссылки оставляем текст, адрес не нужен.
+# A link or an image in Markdown. The link text stays, the address is not needed.
 _IMAGE = re.compile(r"!\[[^\]]*\]\([^)]*\)")
 _LINK = re.compile(r"\[([^\[\]]*)\]\([^)]*\)")
 
@@ -12,13 +12,15 @@ _SAME_CHARS = str.maketrans(
     dict.fromkeys("“”„«»", '"') | dict.fromkeys("‘’‚`", "'") | dict.fromkeys("‐‑‒–—−", "-")
 )
 
-# Число с пробелами между тысячами (12 000) либо обычное (12,000 или 1.5).
-# Цифра сразу после буквы — часть названия (HbA1c, H2), а не число.
+# A number with spaces between thousands (12 000) or an ordinary one (12,000 or 1.5). A digit right
+# after a letter is part of a name (HbA1c, H2), not a number.
 _NUMBER = re.compile(
     r"(?<![^\W_])\d{1,3}(?:[ \u00a0\u202f]\d{3})+(?!\d)(?:[.,]\d+)?|(?<![^\W_])\d+(?:[.,]\d+)*"
 )
 
-# Числа, которые в цитатах часто пишут словами: «over five years».
+CONTEXT_CHARS = 450  # how much text before and after a quote the context check reads
+
+# Numbers that quotes often spell out: "over five years".
 _NUMBER_WORDS = {
     word: number
     for number, word in enumerate(
@@ -28,7 +30,7 @@ _NUMBER_WORDS = {
 
 
 def one_line(text: str) -> str:
-    """Ввод пользователя одной строкой, без невидимых и управляющих символов."""
+    """User input as one line, without invisible and control characters."""
     text = " ".join(text.split())
     return " ".join(
         "".join(c for c in text if not unicodedata.category(c).startswith("C")).split()
@@ -36,12 +38,12 @@ def one_line(text: str) -> str:
 
 
 def clean_page(text: str) -> str:
-    """Убрать из текста страницы картинки, адреса ссылок и невидимые символы.
+    """Remove images, link addresses and invisible characters from the page text.
 
-    Очищенный текст читает модель, и по нему же проверяются цитаты.
+    The model reads the cleaned text, and quotes are checked against the same text.
     """
     text = _LINK.sub(r"\1", _IMAGE.sub("", text))
-    # Категории C*: управляющие и невидимые символы. Переносы строк сохраняем.
+    # Categories C*: control and invisible characters. Line breaks are kept.
     text = "".join(
         char for char in text if char in "\n\t" or not unicodedata.category(char).startswith("C")
     )
@@ -50,39 +52,62 @@ def clean_page(text: str) -> str:
 
 
 def isolate_page(title: str, text: str) -> str:
-    """Обернуть страницу в тег со случайным именем.
+    """Wrap a page in a tag with a random name.
 
-    Страница не сможет «закрыть» такой тег и выдать свой текст за инструкции.
+    The page cannot "close" such a tag and pass its own text off as instructions.
     """
     tag = f"page_{secrets.token_hex(8)}"
     return f"<{tag}>\n{title}\n\n{text}\n</{tag}>"
 
 
 def normalize(text: str) -> str:
-    """Привести к одному виду то, что не меняет смысла: пробелы, кавычки, тире, разметку."""
+    """Unify what does not change the meaning: spaces, quotation marks, dashes, markup."""
     text = unicodedata.normalize("NFKC", text).translate(_SAME_CHARS)
     text = re.sub(r"[*_#|\\]", " ", text)
     return " ".join(text.split())
 
 
 def contains_quote(normalized_page: str, quote: str) -> bool:
-    """Есть ли цитата в тексте, уже обработанном `normalize`."""
+    """Whether the quote is in text already processed by `normalize`."""
+    return _find_quote(normalized_page, quote) is not None
+
+
+def quote_context(page: str, quote: str, radius: int = CONTEXT_CHARS) -> tuple[str, str] | None:
+    """Page text before and after a quote, up to `radius` characters on each side.
+
+    None if the quote is not on the page. Words at the edges are not cut.
+    """
+    page = normalize(page)
+    found = _find_quote(page, quote)
+    if found is None:
+        return None
+    before, after = page[: found.start()], page[found.end() :]
+    if len(before) > radius:
+        before = before[-radius:].split(" ", 1)[-1]
+    if len(after) > radius:
+        after = after[:radius].rsplit(" ", 1)[0]
+    return before.strip(), after.strip()
+
+
+def _find_quote(normalized_page: str, quote: str) -> re.Match | None:
     quote = normalize(quote).strip("\"' ")
     if not quote:
-        return False
-    # Цитата не может обрываться посреди слова или числа: «выросло на 15» — это не
-    # «выросло на 150» и не «выросло на 15,5».
+        return None
+    # A quote cannot break off in the middle of a word or number: "rose by 15" is neither "rose by
+    # 150" nor "rose by 15.5".
     before = r"(?<!\w)(?<!\d[.,])" if quote[0].isalnum() else ""
     after = r"(?!\w)(?![.,]\d)" if quote[-1].isalnum() else ""
-    return re.search(before + re.escape(quote) + after, normalized_page) is not None
+    return re.search(before + re.escape(quote) + after, normalized_page)
 
 
 def numbers_supported(statement: str, quote: str) -> bool:
-    """Все ли числа утверждения есть в цитате. Запись 12,000 и 12 000 — одно число."""
-    # «[1.36,3.55]» — границы интервала без пробела, а не одно число.
+    """Whether every number of the claim is in the quote. 12,000 and 12 000 are one number."""
+    # "[1.36,3.55]" is an interval written without a space, not one number.
     quote = re.sub(r"(?<=\d)(\.\d+),(?=\d+\.\d)", r"\1 ; ", quote)
-    # Цифра в названии — «STEP-1», «COVID-19» — не показатель.
+    # A digit in a name, as in "STEP-1" or "COVID-19", is not a metric.
     statement = re.sub(r"(?<=[^\W\d_]-)\d+(?![\d.,]*\d|\s*%)", "", statement)
+    # On pages "type 2 diabetes" is often written as T2DM: it is the name of a disease.
+    statement = re.sub(r"\d+(?=(?:-?го)? типа\b)|(?<=\btype )\d+", "", statement)
     in_quote = [_number_values(token) for token in _NUMBER.findall(quote)]
     words = re.findall(r"[a-z]+", quote.lower())
     in_quote += [{float(_NUMBER_WORDS[word])} for word in words if word in _NUMBER_WORDS]
@@ -93,7 +118,7 @@ def numbers_supported(statement: str, quote: str) -> bool:
 
 
 def _number_values(token: str) -> set[float]:
-    """Возможные значения записи: 1,234 — это и 1234, и 1.234, смотря в какой стране."""
+    """Possible values: 1,234 is either 1234 or 1.234, depending on the country."""
     token = re.sub(r"\s", "", token)
     values = set()
     if re.fullmatch(r"\d+([.,]\d+)?", token):
@@ -104,5 +129,5 @@ def _number_values(token: str) -> set[float]:
         values.add(float(token.replace(",", "")))
     if re.fullmatch(r"\d{1,3}(\.\d{3})+,\d+", token):
         values.add(float(token.replace(".", "").replace(",", ".")))
-    # Остальное (версия 1.2.3, дата 01.02.2026) сравниваем как набор цифр.
+    # Everything else (version 1.2.3, date 01.02.2026) is compared as a set of digits.
     return values or {float(re.sub(r"\D", "", token))}

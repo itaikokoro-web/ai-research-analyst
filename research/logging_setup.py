@@ -1,4 +1,4 @@
-"""Логирование: краткие записи в консоль и в файл logs/app.log."""
+"""Logging: short records to the console and to logs/app.log."""
 
 import logging
 from logging.handlers import RotatingFileHandler
@@ -10,15 +10,15 @@ LOGGER_NAME = "research"
 
 
 def setup_logging(level: str = "INFO", log_dir: Path = PROJECT_ROOT / "logs") -> None:
-    """Включить логи приложения. Повторный вызов безопасен.
+    """Turn on application logs. Safe to call again.
 
-    Настраиваем только логгер `research`, а не корневой: иначе в наш файл попали бы
-    подробные записи сторонних библиотек.
+    Only the `research` logger is configured, not the root one: otherwise detailed records of
+    third-party libraries would end up in our file.
     """
     logger = logging.getLogger(LOGGER_NAME)
     logger.setLevel(level)
-    # Streamlit перезапускает скрипт при каждом действии пользователя. Без этой
-    # проверки обработчики копились бы и каждая запись дублировалась.
+    # Streamlit reruns the script on every user action. Without this check handlers would pile up
+    # and every record would be duplicated.
     if logger.handlers:
         return
 
@@ -26,7 +26,7 @@ def setup_logging(level: str = "INFO", log_dir: Path = PROJECT_ROOT / "logs") ->
     formatter = logging.Formatter("%(asctime)s %(levelname)s %(name)s: %(message)s")
     handlers = [
         logging.StreamHandler(),
-        # Не больше 1 МБ на файл и трёх старых копий.
+        # At most 1 MB per file and three old copies.
         RotatingFileHandler(
             log_dir / "app.log", maxBytes=1_000_000, backupCount=3, encoding="utf-8"
         ),

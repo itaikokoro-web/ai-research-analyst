@@ -1,11 +1,11 @@
-"""Оценить результаты прогона судьёй. Методика: evals/METHODOLOGY.md.
+"""Score the results of a run with a judge. Method: evals/METHODOLOGY.md.
 
-python -m evals.judge --export     записать задания в data/evals/tasks/, бесплатно
-python -m evals.judge --import     собрать ответы из data/evals/answers/, бесплатно
-python -m evals.judge --api        спросить Opus через пакетный режим, ПЛАТНО
+python -m evals.judge --export     write tasks to data/evals/tasks/, free
+python -m evals.judge --import     collect answers from data/evals/answers/, free
+python -m evals.judge --api        ask Opus in batch mode, PAID
 
-Среди настоящих примеров спрятаны заведомо испорченные: по ним видно, замечает ли судья
-ошибки. В файлах заданий они никак не помечены.
+Deliberately spoiled examples are hidden among the real ones to see whether the judge notices
+errors. Nothing in the task files marks them.
 """
 
 import argparse
@@ -101,7 +101,7 @@ TYPES = {"sources": SourcesAnswer, "claims": TextsAnswer, "statements": TextsAns
 
 
 def around(source: Source, quote: str, width: int) -> str:
-    """Текст страницы вокруг цитаты: видно, не вырвана ли она из контекста."""
+    """Page text around a quote: shows whether it was taken out of context."""
     pattern = r"\W+".join(re.escape(word) for word in re.findall(r"\w+", quote))
     found = re.search(pattern, source.text)
     if not found:
@@ -110,7 +110,8 @@ def around(source: Source, quote: str, width: int) -> str:
 
 
 def change_number(text: str) -> str | None:
-    """Испортить первое число. Даты и мелкие числа не трогаем: ошибка была бы неясной."""
+    """Spoil the first number. Dates and small numbers are left alone: the error would be unclear.
+    """
     for match in re.finditer(r"(?<![\w.,-])\d+(?:[.,]\d+)?(?=\s?%| млн| млрд| тыс)", text):
         value = float(match.group().replace(",", "."))
         return f"{text[:match.start()]}{round(value * 1.7 + 3, 1):g}{text[match.end():]}"
@@ -118,9 +119,9 @@ def change_number(text: str) -> str | None:
 
 
 def with_controls(items: list[dict], rng: random.Random) -> list[dict]:
-    """Добавить испорченный пример: изменённое число или чужие цитаты.
+    """Add a spoiled example: a changed number or someone else's quotes.
 
-    Он делается из двух последних, запасных примеров: рядом с оригиналом подлог был бы заметен.
+    It is made from the last two, spare examples: next to the original the swap would be obvious.
     """
     if len(items) < 4:
         return [item | {"control": None} for item in items]
@@ -136,8 +137,8 @@ def with_controls(items: list[dict], rng: random.Random) -> list[dict]:
 
 
 def build_tasks(case: dict, report: Report) -> dict[str, tuple[str, list[dict]]]:
-    """Запросы к судье и то, что в них спрятано."""
-    rng = random.Random(case["id"])  # выборка одинакова при каждом запуске
+    """Requests to the judge and what is hidden in them."""
+    rng = random.Random(case["id"])  # the sample is the same on every run
     by_id = {source.id: source for source in report.sources}
     questions = "\n".join(f"- {q.text}" for q in report.plan.research_questions)
     head = f"Тема: {case['topic']}\nВопросы исследования:\n{questions}\n\n"
@@ -155,7 +156,7 @@ def build_tasks(case: dict, report: Report) -> dict[str, tuple[str, list[dict]]]
     if items:
         tasks["claims"] = (_numbered(items), items)
 
-    # Выводы об отсутствии данных опираются на пустое доказательство: это видно судье.
+    # Conclusions about missing data rest on empty evidence, and the judge can see that.
     evidence = {}
     for item in report.analysis.evidence_map:
         lines = [f"{item.id}. {item.claim}"]
@@ -193,7 +194,7 @@ def _numbered(items: list[dict]) -> str:
 
 
 def all_tasks() -> dict[str, tuple[str, list[dict]]]:
-    """Все задания: «T01-claims» → текст для судьи и ключ к нему."""
+    """All tasks: "T01-claims" → text for the judge and its key."""
     tasks = {}
     for case in load_dataset():
         path = FOLDER / f"{case['id']}.json"
@@ -222,7 +223,7 @@ def export_tasks() -> None:
 
 
 def import_answers(judge: str) -> None:
-    """Ответы лежат по одному файлу JSON на задание, формат тот же, что у модели."""
+    """Answers are stored as one JSON file per task, in the same format a model returns."""
     tasks = all_tasks()
     answers = {path.stem: TYPES[path.stem.split("-")[1]].model_validate_json(path.read_text("utf-8"))
                for path in ANSWERS.glob("*.json") if path.stem in tasks}
@@ -256,7 +257,7 @@ def ask_api() -> None:
         try:
             answers[entry.custom_id] = TYPES[entry.custom_id.split("-")[1]].model_validate_json(text)
         except ValidationError:
-            continue  # окажется в списке неполученных
+            continue  # will be listed as not received
     save(JUDGE, cost, answers, tasks)
 
 
