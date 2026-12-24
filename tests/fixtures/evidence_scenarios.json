@@ -1,0 +1,626 @@
+{
+  "independent_sources_agree": {
+    "about": "Несколько независимых источников подтверждают утверждение",
+    "sources": [
+      {
+        "id": "S1",
+        "site": "stat.example",
+        "reliability": "high",
+        "published_date": "2026-05-01",
+        "text": "In 2026, 32% of firms used AI agents.",
+        "source_type": "official",
+        "publisher": null
+      },
+      {
+        "id": "S2",
+        "site": "university.example",
+        "reliability": "medium",
+        "published_date": "2026-05-01",
+        "text": "Our survey shows that 32% of companies used AI agents in 2026.",
+        "source_type": "academic",
+        "publisher": null
+      }
+    ],
+    "claims": [
+      {
+        "id": "C1",
+        "source_id": "S1",
+        "statement": "32% компаний использовали AI-агентов",
+        "quote": "In 2026, 32% of firms used AI agents.",
+        "type": "fact",
+        "data_period": "2026"
+      },
+      {
+        "id": "C2",
+        "source_id": "S2",
+        "statement": "32% компаний использовали AI-агентов",
+        "quote": "Our survey shows that 32% of companies used AI agents in 2026.",
+        "type": "fact",
+        "data_period": "2026"
+      }
+    ],
+    "answer": {
+      "groups": [
+        {
+          "main_claim_id": "C1",
+          "supporting_claim_ids": [
+            "C2"
+          ],
+          "contradicting": []
+        }
+      ],
+      "hypotheses": [],
+      "same_origin": []
+    },
+    "expected": {
+      "strength": "high",
+      "type": "fact",
+      "supporting": [
+        "S1",
+        "S2"
+      ],
+      "contradicting": [],
+      "words": [
+        "независимых источников 2"
+      ]
+    }
+  },
+  "sources_contradict": {
+    "about": "Источники противоречат друг другу",
+    "sources": [
+      {
+        "id": "S1",
+        "site": "stat.example",
+        "reliability": "high",
+        "published_date": "2026-05-01",
+        "text": "In 2026, 32% of firms used AI agents.",
+        "source_type": "official",
+        "publisher": null
+      },
+      {
+        "id": "S2",
+        "site": "university.example",
+        "reliability": "high",
+        "published_date": "2026-05-01",
+        "text": "Our survey shows that 32% of companies used AI agents in 2026.",
+        "source_type": "academic",
+        "publisher": null
+      },
+      {
+        "id": "S3",
+        "site": "bank.example",
+        "reliability": "medium",
+        "published_date": "2026-05-01",
+        "text": "Only 15% of companies used AI agents in 2026.",
+        "source_type": "analyst",
+        "publisher": null
+      }
+    ],
+    "claims": [
+      {
+        "id": "C1",
+        "source_id": "S1",
+        "statement": "32% компаний использовали AI-агентов",
+        "quote": "In 2026, 32% of firms used AI agents.",
+        "type": "fact",
+        "data_period": "2026"
+      },
+      {
+        "id": "C2",
+        "source_id": "S2",
+        "statement": "32% компаний использовали AI-агентов",
+        "quote": "Our survey shows that 32% of companies used AI agents in 2026.",
+        "type": "fact",
+        "data_period": "2026"
+      },
+      {
+        "id": "C3",
+        "source_id": "S3",
+        "statement": "15% компаний использовали AI-агентов",
+        "quote": "Only 15% of companies used AI agents in 2026.",
+        "type": "fact",
+        "data_period": "2026"
+      }
+    ],
+    "answer": {
+      "groups": [
+        {
+          "main_claim_id": "C1",
+          "supporting_claim_ids": [
+            "C2"
+          ],
+          "contradicting": [
+            {
+              "claim_id": "C3",
+              "reason": "genuine"
+            }
+          ]
+        }
+      ],
+      "hypotheses": [],
+      "same_origin": []
+    },
+    "expected": {
+      "strength": "low",
+      "type": "fact",
+      "supporting": [
+        "S1",
+        "S2"
+      ],
+      "contradicting": [
+        "S3"
+      ],
+      "words": [
+        "Против"
+      ]
+    }
+  },
+  "outdated_data": {
+    "about": "Информация устарела",
+    "sources": [
+      {
+        "id": "S1",
+        "site": "stat.example",
+        "reliability": "high",
+        "published_date": "2020-01-10",
+        "text": "In 2019, 4% of firms used AI agents.",
+        "source_type": "official",
+        "publisher": null
+      }
+    ],
+    "claims": [
+      {
+        "id": "C1",
+        "source_id": "S1",
+        "statement": "4% компаний использовали AI-агентов",
+        "quote": "In 2019, 4% of firms used AI agents.",
+        "type": "fact",
+        "data_period": "2019"
+      }
+    ],
+    "answer": {
+      "groups": [
+        {
+          "main_claim_id": "C1",
+          "supporting_claim_ids": [],
+          "contradicting": []
+        }
+      ],
+      "hypotheses": [],
+      "same_origin": []
+    },
+    "expected": {
+      "strength": "low",
+      "type": "fact",
+      "supporting": [
+        "S1"
+      ],
+      "contradicting": [],
+      "words": [
+        "старше 3 лет"
+      ]
+    }
+  },
+  "single_source": {
+    "about": "Найден только один источник",
+    "sources": [
+      {
+        "id": "S1",
+        "site": "stat.example",
+        "reliability": "high",
+        "published_date": "2026-05-01",
+        "text": "In 2026, 32% of firms used AI agents.",
+        "source_type": "official",
+        "publisher": null
+      }
+    ],
+    "claims": [
+      {
+        "id": "C1",
+        "source_id": "S1",
+        "statement": "32% компаний использовали AI-агентов",
+        "quote": "In 2026, 32% of firms used AI agents.",
+        "type": "fact",
+        "data_period": "2026"
+      }
+    ],
+    "answer": {
+      "groups": [
+        {
+          "main_claim_id": "C1",
+          "supporting_claim_ids": [],
+          "contradicting": []
+        }
+      ],
+      "hypotheses": [],
+      "same_origin": []
+    },
+    "expected": {
+      "strength": "medium",
+      "type": "fact",
+      "supporting": [
+        "S1"
+      ],
+      "contradicting": [],
+      "words": [
+        "Независимого подтверждения нет"
+      ]
+    }
+  },
+  "no_support": {
+    "about": "Источники не содержат подтверждения гипотезы",
+    "sources": [
+      {
+        "id": "S1",
+        "site": "stat.example",
+        "reliability": "high",
+        "published_date": "2026-05-01",
+        "text": "In 2026, 32% of firms used AI agents.",
+        "source_type": "official",
+        "publisher": null
+      }
+    ],
+    "claims": [
+      {
+        "id": "C1",
+        "source_id": "S1",
+        "statement": "32% компаний использовали AI-агентов",
+        "quote": "In 2026, 32% of firms used AI agents.",
+        "type": "fact",
+        "data_period": "2026"
+      }
+    ],
+    "answer": {
+      "groups": [],
+      "hypotheses": [
+        {
+          "hypothesis_id": "H1",
+          "claim_type": "fact",
+          "supporting_claim_ids": [],
+          "contradicting": []
+        }
+      ],
+      "same_origin": []
+    },
+    "expected": {
+      "strength": "insufficient",
+      "type": "fact",
+      "supporting": [],
+      "contradicting": [],
+      "words": [
+        "Недостаточно данных",
+        "Ни один источник"
+      ]
+    }
+  },
+  "forecast_is_not_a_fact": {
+    "about": "Источник содержит прогноз, а гипотеза утверждает факт",
+    "sources": [
+      {
+        "id": "S1",
+        "site": "agency.example",
+        "reliability": "high",
+        "published_date": "2026-05-01",
+        "text": "By 2030, 70% of firms will use AI agents.",
+        "source_type": "official",
+        "publisher": null
+      }
+    ],
+    "claims": [
+      {
+        "id": "C1",
+        "source_id": "S1",
+        "statement": "К 2030 году 70% компаний будут использовать AI-агентов",
+        "quote": "By 2030, 70% of firms will use AI agents.",
+        "type": "forecast",
+        "data_period": "2030"
+      }
+    ],
+    "answer": {
+      "groups": [],
+      "hypotheses": [
+        {
+          "hypothesis_id": "H1",
+          "claim_type": "fact",
+          "supporting_claim_ids": [
+            "C1"
+          ],
+          "contradicting": []
+        }
+      ],
+      "same_origin": []
+    },
+    "expected": {
+      "strength": "insufficient",
+      "type": "fact",
+      "supporting": [],
+      "contradicting": [],
+      "words": [
+        "Не учтены прогнозы"
+      ]
+    }
+  },
+  "forecast_as_forecast": {
+    "about": "Прогноз двух сильных источников остаётся прогнозом",
+    "sources": [
+      {
+        "id": "S1",
+        "site": "agency.example",
+        "reliability": "high",
+        "published_date": "2026-05-01",
+        "text": "By 2030, 70% of firms will use AI agents.",
+        "source_type": "official",
+        "publisher": null
+      },
+      {
+        "id": "S2",
+        "site": "bank.example",
+        "reliability": "high",
+        "published_date": "2026-05-01",
+        "text": "By 2030, 70% of firms will use AI agents. Other text.",
+        "source_type": "analyst",
+        "publisher": null
+      }
+    ],
+    "claims": [
+      {
+        "id": "C1",
+        "source_id": "S1",
+        "statement": "К 2030 году 70% компаний будут использовать AI-агентов",
+        "quote": "By 2030, 70% of firms will use AI agents.",
+        "type": "forecast",
+        "data_period": "2030"
+      },
+      {
+        "id": "C2",
+        "source_id": "S2",
+        "statement": "К 2030 году 70% компаний будут использовать AI-агентов",
+        "quote": "70% of firms will use AI agents.",
+        "type": "forecast",
+        "data_period": "2030"
+      }
+    ],
+    "answer": {
+      "groups": [
+        {
+          "main_claim_id": "C1",
+          "supporting_claim_ids": [
+            "C2"
+          ],
+          "contradicting": []
+        }
+      ],
+      "hypotheses": [],
+      "same_origin": []
+    },
+    "expected": {
+      "strength": "medium",
+      "type": "forecast",
+      "supporting": [
+        "S1",
+        "S2"
+      ],
+      "contradicting": [],
+      "words": [
+        "Это прогноз"
+      ]
+    }
+  },
+  "retellings_of_one_report": {
+    "about": "Два пересказа одного отчёта не добавляют независимости",
+    "sources": [
+      {
+        "id": "S1",
+        "site": "stat.example",
+        "reliability": "high",
+        "published_date": "2026-05-01",
+        "text": "In 2026, 32% of firms used AI agents.",
+        "source_type": "official",
+        "publisher": "Example Statistics"
+      },
+      {
+        "id": "S2",
+        "site": "news.example",
+        "reliability": "medium",
+        "published_date": "2026-05-01",
+        "text": "Our survey shows that 32% of companies used AI agents in 2026.",
+        "source_type": "media",
+        "publisher": null
+      },
+      {
+        "id": "S3",
+        "site": "blog.example",
+        "reliability": "medium",
+        "published_date": "2026-05-01",
+        "text": "According to a survey, 32% of firms use agents.",
+        "source_type": "blog",
+        "publisher": null
+      }
+    ],
+    "claims": [
+      {
+        "id": "C1",
+        "source_id": "S1",
+        "statement": "32% компаний использовали AI-агентов",
+        "quote": "In 2026, 32% of firms used AI agents.",
+        "type": "fact",
+        "data_period": "2026"
+      },
+      {
+        "id": "C2",
+        "source_id": "S2",
+        "statement": "32% компаний использовали AI-агентов",
+        "quote": "Our survey shows that 32% of companies used AI agents in 2026.",
+        "type": "fact",
+        "data_period": "2026",
+        "original_source": "Example Statistics"
+      },
+      {
+        "id": "C3",
+        "source_id": "S3",
+        "statement": "32% компаний использовали AI-агентов",
+        "quote": "According to a survey, 32% of firms use agents.",
+        "type": "fact",
+        "data_period": "2026"
+      }
+    ],
+    "answer": {
+      "groups": [
+        {
+          "main_claim_id": "C1",
+          "supporting_claim_ids": [
+            "C2",
+            "C3"
+          ],
+          "contradicting": []
+        }
+      ],
+      "hypotheses": [],
+      "same_origin": [
+        [
+          "C1",
+          "C3"
+        ]
+      ]
+    },
+    "expected": {
+      "strength": "medium",
+      "type": "fact",
+      "supporting": [
+        "S1",
+        "S2",
+        "S3"
+      ],
+      "contradicting": [],
+      "words": [
+        "одни и те же данные"
+      ]
+    }
+  },
+  "different_period_is_not_a_contradiction": {
+    "about": "Данные за разные годы не противоречат друг другу",
+    "sources": [
+      {
+        "id": "S1",
+        "site": "stat.example",
+        "reliability": "high",
+        "published_date": "2026-05-01",
+        "text": "In 2026, 32% of firms used AI agents.",
+        "source_type": "official",
+        "publisher": null
+      },
+      {
+        "id": "S2",
+        "site": "bank.example",
+        "reliability": "high",
+        "published_date": "2026-05-01",
+        "text": "In 2019, 4% of firms used AI agents.",
+        "source_type": "analyst",
+        "publisher": null
+      }
+    ],
+    "claims": [
+      {
+        "id": "C1",
+        "source_id": "S1",
+        "statement": "32% компаний использовали AI-агентов",
+        "quote": "In 2026, 32% of firms used AI agents.",
+        "type": "fact",
+        "data_period": "2026"
+      },
+      {
+        "id": "C2",
+        "source_id": "S2",
+        "statement": "4% компаний использовали AI-агентов",
+        "quote": "In 2019, 4% of firms used AI agents.",
+        "type": "fact",
+        "data_period": "2019"
+      }
+    ],
+    "answer": {
+      "groups": [
+        {
+          "main_claim_id": "C1",
+          "supporting_claim_ids": [],
+          "contradicting": [
+            {
+              "claim_id": "C2",
+              "reason": "period"
+            }
+          ]
+        }
+      ],
+      "hypotheses": [],
+      "same_origin": []
+    },
+    "expected": {
+      "strength": "medium",
+      "type": "fact",
+      "supporting": [
+        "S1"
+      ],
+      "contradicting": [],
+      "words": [
+        "различается период"
+      ]
+    }
+  },
+  "invented_numbers_are_ignored": {
+    "about": "Модель назвала утверждения, которых нет в базе",
+    "sources": [
+      {
+        "id": "S1",
+        "site": "stat.example",
+        "reliability": "high",
+        "published_date": "2026-05-01",
+        "text": "In 2026, 32% of firms used AI agents.",
+        "source_type": "official",
+        "publisher": null
+      }
+    ],
+    "claims": [
+      {
+        "id": "C1",
+        "source_id": "S1",
+        "statement": "32% компаний использовали AI-агентов",
+        "quote": "In 2026, 32% of firms used AI agents.",
+        "type": "fact",
+        "data_period": "2026"
+      }
+    ],
+    "answer": {
+      "groups": [
+        {
+          "main_claim_id": "C1",
+          "supporting_claim_ids": [
+            "C77"
+          ],
+          "contradicting": [
+            {
+              "claim_id": "C99",
+              "reason": "genuine"
+            }
+          ]
+        },
+        {
+          "main_claim_id": "C55",
+          "supporting_claim_ids": [],
+          "contradicting": []
+        }
+      ],
+      "hypotheses": [],
+      "same_origin": []
+    },
+    "expected": {
+      "strength": "medium",
+      "type": "fact",
+      "supporting": [
+        "S1"
+      ],
+      "contradicting": [],
+      "words": [
+        "Независимого подтверждения нет"
+      ]
+    }
+  }
+}

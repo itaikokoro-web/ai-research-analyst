@@ -1,0 +1,150 @@
+{
+  "topic": "Насколько эффективна телемедицина при наблюдении пациентов с диабетом 2 типа?",
+  "answer": {
+    "status": "ok",
+    "comment": "",
+    "suggestions": [],
+    "plan": {
+      "research_topic": "Эффективность телемедицины при наблюдении пациентов с диабетом 2 типа по сравнению с обычным очным наблюдением",
+      "scope": {
+        "geography": "Весь мир (предположение)",
+        "time_period": "2016–2026 годы (предположение)",
+        "industry": "Здравоохранение: дистанционное наблюдение взрослых с диабетом 2 типа (предположение)"
+      },
+      "questions": [
+        {
+          "direction": "Гликемический контроль",
+          "text": "Как телемедицинское наблюдение влияет на уровень HbA1c по сравнению с обычной помощью по данным метаанализов и рандомизированных исследований?",
+          "queries": [
+            "telemedicine type 2 diabetes HbA1c meta-analysis randomized trials",
+            "telehealth vs usual care type 2 diabetes systematic review 2025"
+          ],
+          "primary": {
+            "query": "telemedicine type 2 diabetes HbA1c",
+            "domains": [
+              "pubmed.ncbi.nlm.nih.gov",
+              "cochranelibrary.com",
+              "diabetesjournals.org",
+              "jmir.org"
+            ]
+          }
+        },
+        {
+          "direction": "Форматы вмешательств",
+          "text": "Какие форматы телемедицины (видеоконсультации, телемониторинг, мобильные приложения, звонки и сообщения) и какие их компоненты дают наибольший эффект и для каких групп пациентов?",
+          "queries": [
+            "type 2 diabetes telehealth components network meta-analysis HbA1c",
+            "telemonitoring mobile apps diabetes subgroup baseline HbA1c age effect"
+          ],
+          "primary": null
+        },
+        {
+          "direction": "Клинические исходы",
+          "text": "Как телемедицина влияет на давление, липиды, вес, осложнения, госпитализации и смертность при диабете 2 типа?",
+          "queries": [
+            "telemedicine type 2 diabetes blood pressure lipids hospitalization mortality outcomes",
+            "telehealth diabetes complications long-term cohort study"
+          ],
+          "primary": {
+            "query": "telehealth diabetes hospitalization mortality",
+            "domains": [
+              "pubmed.ncbi.nlm.nih.gov",
+              "ahrq.gov",
+              "diabetesjournals.org",
+              "thelancet.com"
+            ]
+          }
+        },
+        {
+          "direction": "Долгосрочный эффект",
+          "text": "Сохраняется ли эффект телемедицины после 12 месяцев и насколько пациенты продолжают пользоваться дистанционными сервисами?",
+          "queries": [
+            "telemedicine diabetes long-term effect beyond 12 months HbA1c",
+            "digital health type 2 diabetes adherence attrition rates"
+          ],
+          "primary": null
+        },
+        {
+          "direction": "Экономика",
+          "text": "Окупается ли телемедицинское наблюдение при диабете 2 типа по сравнению с очным?",
+          "queries": [
+            "cost-effectiveness telemedicine type 2 diabetes QALY",
+            "telemonitoring diabetes economic evaluation systematic review"
+          ],
+          "primary": {
+            "query": "telemedicine diabetes cost-effectiveness",
+            "domains": [
+              "nice.org.uk",
+              "cadth.ca",
+              "ahrq.gov",
+              "pubmed.ncbi.nlm.nih.gov"
+            ]
+          }
+        },
+        {
+          "direction": "Ограничения и риски",
+          "text": "Какие неудачи, риски и барьеры телемедицины при диабете описаны, включая нулевые результаты, цифровое неравенство и пропуск осложнений?",
+          "queries": [
+            "telehealth diabetes no significant effect trial limitations harms",
+            "digital divide telemedicine diabetes missed screening barriers"
+          ],
+          "primary": null
+        },
+        {
+          "direction": "Рекомендации",
+          "text": "Что рекомендуют клинические руководства и международные организации о применении телемедицины при диабете 2 типа?",
+          "queries": [
+            "diabetes guidelines telehealth recommendations 2026",
+            "WHO telemedicine diabetes guidance"
+          ],
+          "primary": {
+            "query": "diabetes telehealth recommendations",
+            "domains": [
+              "who.int",
+              "diabetes.org",
+              "nice.org.uk",
+              "idf.org"
+            ]
+          }
+        }
+      ],
+      "preferred_source_types": [
+        "Кокрейновские и другие систематические обзоры и метаанализы",
+        "Рандомизированные контролируемые исследования в рецензируемых журналах",
+        "Крупные когортные исследования на данных электронных медкарт и страховых регистров",
+        "Оценки медицинских технологий (NICE, CADTH, AHRQ)",
+        "Клинические рекомендации (ADA, NICE, IDF) и доклады ВОЗ"
+      ],
+      "key_metrics": [
+        {
+          "hypothesis": "Телемедицина снижает HbA1c сильнее, чем обычное наблюдение, на клинически значимую величину",
+          "metric": "Разница средних изменений HbA1c, процентные пункты (с 95% доверительным интервалом)"
+        },
+        {
+          "hypothesis": "Форматы с обратной связью от медиков и коррекцией лечения эффективнее простого сбора данных",
+          "metric": "Разница изменений HbA1c по форматам и компонентам, процентные пункты"
+        },
+        {
+          "hypothesis": "Эффект ослабевает при наблюдении дольше 12 месяцев",
+          "metric": "Разница HbA1c на 6, 12 и 24 месяцах, процентные пункты; доля выбывших, %"
+        },
+        {
+          "hypothesis": "Телемедицина уменьшает число госпитализаций и осложнений",
+          "metric": "Отношение рисков или частота госпитализаций и осложнений на 1000 пациенто-лет"
+        },
+        {
+          "hypothesis": "Телемедицинское наблюдение экономически оправданно",
+          "metric": "Дополнительные затраты на QALY, доллары США; затраты на пациента в год"
+        }
+      ],
+      "potential_biases": [
+        "Публикационное смещение и малые короткие исследования могут завышать эффект",
+        "Под «телемедициной» понимают очень разные вмешательства, что затрудняет сравнение",
+        "В исследования чаще попадают мотивированные и технически грамотные пациенты",
+        "Разработчики платформ и производители устройств заинтересованы в положительных результатах",
+        "Невозможность ослепления и более частые контакты в группе вмешательства затрудняют отделение эффекта технологии от эффекта дополнительного внимания",
+        "Данные периода пандемии COVID-19 могут быть несопоставимы с обычными условиями"
+      ]
+    }
+  }
+}

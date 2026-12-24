@@ -1,0 +1,574 @@
+{
+  "plan": {
+    "research_topic": "Использование AI-агентов предприятиями ЕС: распространение, эффект и препятствия",
+    "scope": {
+      "geography": "Европейский союз",
+      "time_period": "2021–2026, прогнозы до 2030",
+      "industry": "Все отрасли, предприятия от 10 сотрудников"
+    },
+    "research_questions": [
+      {
+        "id": "Q1",
+        "direction": "Распространение",
+        "text": "Какая доля предприятий ЕС использует AI-агентов?"
+      },
+      {
+        "id": "Q2",
+        "direction": "Эффект",
+        "text": "Какой измеримый результат получают предприятия?"
+      },
+      {
+        "id": "Q3",
+        "direction": "Препятствия",
+        "text": "Что мешает внедрению?"
+      },
+      {
+        "id": "Q4",
+        "direction": "Прогнозы",
+        "text": "Как изменится использование к 2030 году?"
+      },
+      {
+        "id": "Q5",
+        "direction": "Регулирование",
+        "text": "Как регулирование влияет на внедрение?"
+      }
+    ],
+    "search_queries": [
+      {
+        "question_id": "Q1",
+        "query": "AI agents EU enterprises share"
+      }
+    ],
+    "preferred_source_types": [
+      "официальная статистика",
+      "научные опросы"
+    ],
+    "key_metrics": [
+      {
+        "hypothesis": "Крупные предприятия используют AI-агентов чаще малых",
+        "metric": "доля по размеру предприятия, %"
+      },
+      {
+        "hypothesis": "Внедрение AI-агентов сокращает число рабочих мест",
+        "metric": "изменение занятости, %"
+      },
+      {
+        "hypothesis": "К 2030 году AI-агентов будет использовать большинство предприятий ЕС",
+        "metric": "прогноз доли, %"
+      }
+    ],
+    "potential_biases": [
+      "Поставщики публикуют в основном успешные примеры",
+      "Источники по-разному определяют AI-агента"
+    ]
+  },
+  "sources": [
+    {
+      "id": "S1",
+      "url": "https://statistics.example/report",
+      "site": "statistics.example",
+      "title": "Use of AI agents in enterprises, 2026",
+      "accessed_at": "2026-12-20T10:00:00Z",
+      "published_date": "2026-09-15",
+      "reliability": "high",
+      "reliability_reason": "за: первичный источник, известный издатель, свежая публикация; против: автор не указан",
+      "text": "In 2026, 32% of EU enterprises with 10 or more employees used at least one AI agent.\nAI agents were used by 71% of large and 27% of small EU enterprises in 2026.\nLack of skilled staff was the most cited barrier, reported by 64% of enterprises.\nThe data come from the annual enterprise survey covering 150,000 enterprises.\nEnterprises with fewer than 10 employees are not covered.",
+      "quality": {
+        "source_type": "official",
+        "is_primary": true,
+        "publisher": "Example Statistics Office",
+        "publisher_reputation": "recognized",
+        "author": null,
+        "evidence_quote": null,
+        "commercial_interest": false,
+        "relevance": "high"
+      },
+      "methodology_quote": "The data come from the annual enterprise survey covering 150,000 enterprises.",
+      "limitation_quotes": [
+        "Enterprises with fewer than 10 employees are not covered."
+      ]
+    },
+    {
+      "id": "S2",
+      "url": "https://university.example/report",
+      "site": "university.example",
+      "title": "AI agents at work: a survey of 1,200 enterprises",
+      "accessed_at": "2026-12-20T10:00:00Z",
+      "published_date": "2026-06-02",
+      "reliability": "high",
+      "reliability_reason": "за: первичный источник, известный издатель, указан автор, свежая публикация",
+      "text": "Our survey of 1,200 EU enterprises shows that 32% used AI agents in 2026.\nAmong adopters, 58% reported shorter request processing times.\nA shortage of skilled staff was named as a barrier by 61% of surveyed enterprises.\nWe surveyed 1,200 enterprises between January and March 2026.\nProcessing times were self-reported and were not measured independently.",
+      "quality": {
+        "source_type": "academic",
+        "is_primary": true,
+        "publisher": "Example University",
+        "publisher_reputation": "recognized",
+        "author": "A. Sample, B. Specimen",
+        "evidence_quote": null,
+        "commercial_interest": false,
+        "relevance": "high"
+      },
+      "methodology_quote": "We surveyed 1,200 enterprises between January and March 2026.",
+      "limitation_quotes": [
+        "Processing times were self-reported and were not measured independently."
+      ]
+    },
+    {
+      "id": "S3",
+      "url": "https://consulting.example/report",
+      "site": "consulting.example",
+      "title": "Enterprise AI pulse 2026",
+      "accessed_at": "2026-12-20T10:00:00Z",
+      "published_date": "2026-04-10",
+      "reliability": "medium",
+      "reliability_reason": "за: первичный источник, известный издатель, свежая публикация; против: автор не указан, коммерческая заинтересованность",
+      "text": "Only 15% of EU companies used AI agents in 2026, according to our client interviews.\nOur base case is that about 40% of EU enterprises will use AI agents by 2030.",
+      "quality": {
+        "source_type": "analyst",
+        "is_primary": true,
+        "publisher": "Example Consulting",
+        "publisher_reputation": "recognized",
+        "author": null,
+        "evidence_quote": null,
+        "commercial_interest": true,
+        "relevance": "high"
+      }
+    },
+    {
+      "id": "S4",
+      "url": "https://institute.example/report",
+      "site": "institute.example",
+      "title": "Digital Europe outlook to 2030",
+      "accessed_at": "2026-12-20T10:00:00Z",
+      "published_date": "2026-03-01",
+      "reliability": "high",
+      "reliability_reason": "за: первичный источник, известный издатель, указан автор, свежая публикация",
+      "text": "We expect 60% of EU enterprises to use AI agents by 2030.",
+      "quality": {
+        "source_type": "analyst",
+        "is_primary": true,
+        "publisher": "Example Policy Institute",
+        "publisher_reputation": "recognized",
+        "author": "C. Placeholder",
+        "evidence_quote": null,
+        "commercial_interest": false,
+        "relevance": "high"
+      },
+      "truncated": true
+    },
+    {
+      "id": "S5",
+      "url": "https://vendor.example/blog",
+      "site": "vendor.example",
+      "title": "Why AI agents pay off",
+      "accessed_at": "2026-12-20T10:00:00Z",
+      "published_date": null,
+      "reliability": "low",
+      "reliability_reason": "против: издатель малоизвестен, автор не указан, дата неизвестна, коммерческая заинтересованность",
+      "text": "Our customers see payback on AI agents in just 3 months.",
+      "quality": {
+        "source_type": "company",
+        "is_primary": true,
+        "publisher": "Example Vendor",
+        "publisher_reputation": "unknown",
+        "author": null,
+        "evidence_quote": null,
+        "commercial_interest": true,
+        "relevance": "high"
+      }
+    },
+    {
+      "id": "S6",
+      "url": "https://archive.example/report",
+      "site": "archive.example",
+      "title": "Enterprise technology survey 2021",
+      "accessed_at": "2026-12-20T10:00:00Z",
+      "published_date": "2022-01-20",
+      "reliability": "high",
+      "reliability_reason": "за: первичный источник, известный издатель; против: старше 3 лет",
+      "text": "In 2021, 4% of EU enterprises used AI agents.",
+      "quality": {
+        "source_type": "official",
+        "is_primary": true,
+        "publisher": "Example Data Archive",
+        "publisher_reputation": "recognized",
+        "author": null,
+        "evidence_quote": null,
+        "commercial_interest": false,
+        "relevance": "high"
+      }
+    },
+    {
+      "id": "S7",
+      "url": "https://news.example/report",
+      "site": "news.example",
+      "title": "One in three firms now uses AI agents",
+      "accessed_at": "2026-12-20T10:00:00Z",
+      "published_date": "2026-09-16",
+      "reliability": "medium",
+      "reliability_reason": "за: известный издатель, указан автор, свежая публикация; против: пересказывает чужие данные",
+      "text": "The statistics office says 32% of EU enterprises now use AI agents.",
+      "quality": {
+        "source_type": "media",
+        "is_primary": false,
+        "publisher": "Example News",
+        "publisher_reputation": "recognized",
+        "author": "D. Reporter",
+        "evidence_quote": null,
+        "commercial_interest": false,
+        "relevance": "high"
+      }
+    }
+  ],
+  "claims": [
+    {
+      "id": "C1",
+      "source_id": "S1",
+      "question_id": "Q1",
+      "statement": "В 2026 году 32% предприятий ЕС с 10 и более сотрудниками использовали хотя бы одного AI-агента.",
+      "quote": "In 2026, 32% of EU enterprises with 10 or more employees used at least one AI agent.",
+      "type": "fact",
+      "data_period": "2026"
+    },
+    {
+      "id": "C2",
+      "source_id": "S2",
+      "question_id": "Q1",
+      "statement": "32% обследованных предприятий ЕС использовали AI-агентов в 2026 году.",
+      "quote": "Our survey of 1,200 EU enterprises shows that 32% used AI agents in 2026.",
+      "type": "fact",
+      "data_period": "2026"
+    },
+    {
+      "id": "C3",
+      "source_id": "S3",
+      "question_id": "Q1",
+      "statement": "В 2026 году AI-агентов использовали 15% компаний ЕС.",
+      "quote": "Only 15% of EU companies used AI agents in 2026, according to our client interviews.",
+      "type": "fact",
+      "data_period": "2026"
+    },
+    {
+      "id": "C4",
+      "source_id": "S1",
+      "question_id": "Q1",
+      "statement": "В 2026 году AI-агентов использовали 71% крупных и 27% малых предприятий ЕС.",
+      "quote": "AI agents were used by 71% of large and 27% of small EU enterprises in 2026.",
+      "type": "fact",
+      "data_period": "2026"
+    },
+    {
+      "id": "C5",
+      "source_id": "S6",
+      "question_id": "Q1",
+      "statement": "В 2021 году AI-агентов использовали 4% предприятий ЕС.",
+      "quote": "In 2021, 4% of EU enterprises used AI agents.",
+      "type": "fact",
+      "data_period": "2021"
+    },
+    {
+      "id": "C6",
+      "source_id": "S2",
+      "question_id": "Q2",
+      "statement": "58% предприятий, внедривших AI-агентов, сообщили о сокращении времени обработки заявок.",
+      "quote": "Among adopters, 58% reported shorter request processing times.",
+      "type": "fact",
+      "data_period": "2026"
+    },
+    {
+      "id": "C7",
+      "source_id": "S5",
+      "question_id": "Q2",
+      "statement": "Клиенты поставщика окупают AI-агентов за 3 месяца.",
+      "quote": "Our customers see payback on AI agents in just 3 months.",
+      "type": "fact",
+      "data_period": null
+    },
+    {
+      "id": "C8",
+      "source_id": "S1",
+      "question_id": "Q3",
+      "statement": "Главным препятствием предприятия назвали нехватку специалистов: 64%.",
+      "quote": "Lack of skilled staff was the most cited barrier, reported by 64% of enterprises.",
+      "type": "fact",
+      "data_period": "2026"
+    },
+    {
+      "id": "C9",
+      "source_id": "S2",
+      "question_id": "Q3",
+      "statement": "Нехватку специалистов назвали препятствием 61% обследованных предприятий.",
+      "quote": "A shortage of skilled staff was named as a barrier by 61% of surveyed enterprises.",
+      "type": "fact",
+      "data_period": "2026"
+    },
+    {
+      "id": "C10",
+      "source_id": "S4",
+      "question_id": "Q4",
+      "statement": "К 2030 году AI-агентов будут использовать 60% предприятий ЕС.",
+      "quote": "We expect 60% of EU enterprises to use AI agents by 2030.",
+      "type": "forecast",
+      "data_period": "2030"
+    },
+    {
+      "id": "C11",
+      "source_id": "S3",
+      "question_id": "Q4",
+      "statement": "К 2030 году доля предприятий ЕС с AI-агентами составит около 40%.",
+      "quote": "Our base case is that about 40% of EU enterprises will use AI agents by 2030.",
+      "type": "forecast",
+      "data_period": "2030"
+    },
+    {
+      "id": "C12",
+      "source_id": "S7",
+      "question_id": "Q1",
+      "statement": "Учебная газета сообщает, что AI-агентов использует 32% предприятий ЕС.",
+      "quote": "The statistics office says 32% of EU enterprises now use AI agents.",
+      "type": "fact",
+      "data_period": "2026",
+      "original_source": "Example Statistics Office"
+    }
+  ],
+  "mapping": {
+    "groups": [
+      {
+        "main_claim_id": "C1",
+        "supporting_claim_ids": [
+          "C2",
+          "C12"
+        ],
+        "contradicting": [
+          {
+            "claim_id": "C3",
+            "reason": "genuine"
+          },
+          {
+            "claim_id": "C5",
+            "reason": "period"
+          }
+        ]
+      },
+      {
+        "main_claim_id": "C4",
+        "supporting_claim_ids": [],
+        "contradicting": []
+      },
+      {
+        "main_claim_id": "C8",
+        "supporting_claim_ids": [
+          "C9"
+        ],
+        "contradicting": []
+      },
+      {
+        "main_claim_id": "C6",
+        "supporting_claim_ids": [],
+        "contradicting": []
+      },
+      {
+        "main_claim_id": "C7",
+        "supporting_claim_ids": [],
+        "contradicting": []
+      },
+      {
+        "main_claim_id": "C10",
+        "supporting_claim_ids": [],
+        "contradicting": [
+          {
+            "claim_id": "C11",
+            "reason": "genuine"
+          }
+        ]
+      },
+      {
+        "main_claim_id": "C5",
+        "supporting_claim_ids": [],
+        "contradicting": []
+      }
+    ],
+    "hypotheses": [
+      {
+        "hypothesis_id": "H1",
+        "claim_type": "fact",
+        "supporting_claim_ids": [
+          "C4"
+        ],
+        "contradicting": []
+      },
+      {
+        "hypothesis_id": "H2",
+        "claim_type": "fact",
+        "supporting_claim_ids": [],
+        "contradicting": []
+      },
+      {
+        "hypothesis_id": "H3",
+        "claim_type": "forecast",
+        "supporting_claim_ids": [
+          "C10"
+        ],
+        "contradicting": [
+          {
+            "claim_id": "C11",
+            "reason": "genuine"
+          }
+        ]
+      }
+    ],
+    "same_origin": [
+      [
+        "C1",
+        "C12"
+      ]
+    ]
+  },
+  "draft": {
+    "summary": [
+      {
+        "text": "По данным статистического ведомства и университетского опроса, в 2026 году AI-агентов использовали 32% предприятий ЕС, но консалтинговая компания называет 15%.",
+        "kind": "fact",
+        "evidence_ids": [
+          "E1"
+        ]
+      },
+      {
+        "text": "Крупные предприятия используют AI-агентов чаще малых: 71% против 27%.",
+        "kind": "fact",
+        "evidence_ids": [
+          "E2"
+        ]
+      },
+      {
+        "text": "Нехватка специалистов — самое частое препятствие для предприятий ЕС.",
+        "kind": "fact",
+        "evidence_ids": [
+          "E3"
+        ]
+      },
+      {
+        "text": "Собранные источники не подтверждают, что внедрение AI-агентов сокращает число рабочих мест.",
+        "kind": "analysis",
+        "evidence_ids": [
+          "H2"
+        ]
+      }
+    ],
+    "key_findings": [
+      {
+        "text": "Нехватку специалистов назвали препятствием 64% предприятий в официальном обследовании и 61% в университетском опросе.",
+        "kind": "fact",
+        "evidence_ids": [
+          "E3"
+        ]
+      },
+      {
+        "text": "В 2026 году AI-агентов использовали 71% крупных и 27% малых предприятий ЕС.",
+        "kind": "fact",
+        "evidence_ids": [
+          "E2"
+        ]
+      },
+      {
+        "text": "Два независимых источника оценивают долю предприятий ЕС с AI-агентами в 32%, третий — в 15%.",
+        "kind": "fact",
+        "evidence_ids": [
+          "E1"
+        ]
+      },
+      {
+        "text": "Среди предприятий, внедривших AI-агентов, 58% сообщили о сокращении времени обработки заявок.",
+        "kind": "fact",
+        "evidence_ids": [
+          "E4"
+        ]
+      }
+    ],
+    "overview": [
+      {
+        "text": "В 2021 году AI-агентов использовали 4% предприятий ЕС.",
+        "kind": "fact",
+        "evidence_ids": [
+          "E7"
+        ]
+      },
+      {
+        "text": "За 2021–2026 годы доля предприятий с AI-агентами выросла, хотя оценки текущего уровня расходятся: 32% или 15%.",
+        "kind": "analysis",
+        "evidence_ids": [
+          "E7",
+          "E1"
+        ]
+      },
+      {
+        "text": "О сокращении времени обработки заявок сообщили сами внедрившие предприятия.",
+        "kind": "fact",
+        "evidence_ids": [
+          "E4"
+        ]
+      },
+      {
+        "text": "Один поставщик сообщает, что его клиенты окупают AI-агентов за 3 месяца.",
+        "kind": "fact",
+        "evidence_ids": [
+          "E5"
+        ]
+      },
+      {
+        "text": "О нехватке специалистов говорят и официальное обследование, и университетский опрос.",
+        "kind": "fact",
+        "evidence_ids": [
+          "E3"
+        ]
+      }
+    ],
+    "outlook": [
+      {
+        "text": "Аналитический институт ожидает, что к 2030 году AI-агентов будут использовать 60% предприятий ЕС, консалтинговая компания — около 40%.",
+        "kind": "forecast",
+        "evidence_ids": [
+          "E6"
+        ]
+      },
+      {
+        "text": "Оба прогноза предполагают более высокую долю, чем оценки 2026 года, но расходятся в масштабе роста.",
+        "kind": "analysis",
+        "evidence_ids": [
+          "E6",
+          "E1"
+        ]
+      }
+    ],
+    "conclusions": [
+      {
+        "text": "Крупные предприятия ЕС используют AI-агентов чаще малых.",
+        "kind": "fact",
+        "evidence_ids": [
+          "E2"
+        ]
+      },
+      {
+        "text": "Точная доля предприятий с AI-агентами остаётся спорной: источники называют 32% и 15%.",
+        "kind": "analysis",
+        "evidence_ids": [
+          "E1"
+        ]
+      },
+      {
+        "text": "Данные об окупаемости исходят от одного поставщика, независимого подтверждения среди собранных источников нет.",
+        "kind": "analysis",
+        "evidence_ids": [
+          "E5"
+        ]
+      },
+      {
+        "text": "Влияние AI-агентов на число рабочих мест по собранным источникам установить нельзя.",
+        "kind": "analysis",
+        "evidence_ids": [
+          "H2"
+        ]
+      }
+    ]
+  }
+}

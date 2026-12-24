@@ -1,0 +1,19 @@
+# Секреты: никогда не публикуем
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Личные данные и логи
+data/
+logs/
+
+# Python
+.venv/
+__pycache__/
+.pytest_cache/
+
+# Личные настройки инструментов
+.claude/settings.local.json
+.vscode/
+.idea/

@@ -1,0 +1,163 @@
+{
+  "topic": "Когда зелёный водород станет дешевле серого в ЕС?",
+  "answer": {
+    "status": "ok",
+    "comment": "",
+    "suggestions": [],
+    "plan": {
+      "research_topic": "Когда и при каких условиях производство зелёного водорода в ЕС станет дешевле производства серого",
+      "scope": {
+        "geography": "Европейский союз (с разбивкой по странам, где различия существенны)",
+        "time_period": "2021–2026 годы (фактические данные) и прогнозы на 2030–2050 годы (предположение)",
+        "industry": "Водородная энергетика: производство водорода электролизом на возобновляемой электроэнергии и паровой конверсией природного газа"
+      },
+      "questions": [
+        {
+          "direction": "Текущие затраты",
+          "text": "Какова сейчас приведённая стоимость зелёного и серого водорода в странах ЕС и насколько велик разрыв между ними?",
+          "queries": [
+            "levelised cost of hydrogen renewable vs grey EU 2025 2026 EUR/kg",
+            "ACER European hydrogen markets monitoring report 2026 costs"
+          ],
+          "primary": {
+            "query": "levelised cost hydrogen production Europe",
+            "domains": [
+              "acer.europa.eu",
+              "observatory.clean-hydrogen.europa.eu",
+              "iea.org"
+            ]
+          }
+        },
+        {
+          "direction": "Прогнозы паритета",
+          "text": "В каком году разные исследования ожидают паритета стоимости зелёного и серого водорода в ЕС и при каких допущениях?",
+          "queries": [
+            "green hydrogen cost parity grey hydrogen Europe forecast 2030 2040 2050",
+            "renewable hydrogen cost competitiveness breakeven year EU study"
+          ],
+          "primary": {
+            "query": "renewable hydrogen cost projections 2050",
+            "domains": [
+              "irena.org",
+              "iea.org",
+              "joint-research-centre.ec.europa.eu",
+              "sciencedirect.com"
+            ]
+          }
+        },
+        {
+          "direction": "Электроэнергия",
+          "text": "Как стоимость возобновляемой электроэнергии, загрузка электролизёров и правила ЕС для RFNBO влияют на себестоимость зелёного водорода?",
+          "queries": [
+            "renewable hydrogen cost electricity price electrolyser full load hours Europe",
+            "RFNBO additionality temporal correlation rules impact hydrogen cost 2026"
+          ],
+          "primary": null
+        },
+        {
+          "direction": "Электролизёры",
+          "text": "Как меняются капитальные затраты, эффективность и срок службы электролизёров в Европе и какое снижение затрат ожидается?",
+          "queries": [
+            "electrolyser system CAPEX Europe 2026 cost reduction projections",
+            "electrolyzer cost overruns learning rate 2025 2026"
+          ],
+          "primary": {
+            "query": "electrolyser capital cost efficiency",
+            "domains": [
+              "observatory.clean-hydrogen.europa.eu",
+              "clean-hydrogen.europa.eu",
+              "iea.org",
+              "irena.org"
+            ]
+          }
+        },
+        {
+          "direction": "Газ и углерод",
+          "text": "При каких ценах природного газа и квот EU ETS серый водород становится дороже зелёного, и какие цены прогнозируются, с учётом отмены бесплатных квот и CBAM?",
+          "queries": [
+            "breakeven carbon price gas price green vs grey hydrogen EU",
+            "EU ETS price forecast 2030 2040 natural gas price outlook Europe"
+          ],
+          "primary": {
+            "query": "EU ETS carbon price projections",
+            "domains": [
+              "climate.ec.europa.eu",
+              "eea.europa.eu",
+              "acer.europa.eu",
+              "iea.org"
+            ]
+          }
+        },
+        {
+          "direction": "Господдержка",
+          "text": "Насколько субсидии, аукционы Европейского водородного банка и обязательные квоты на RFNBO сокращают ценовой разрыв?",
+          "queries": [
+            "European Hydrogen Bank auction results 2026 premium EUR/kg",
+            "RED III RFNBO targets state aid renewable hydrogen price gap"
+          ],
+          "primary": {
+            "query": "Hydrogen Bank auction results",
+            "domains": [
+              "climate.ec.europa.eu",
+              "energy.ec.europa.eu",
+              "cinea.ec.europa.eu"
+            ]
+          }
+        },
+        {
+          "direction": "Риски",
+          "text": "Какие факторы могут отсрочить или исключить паритет и насколько реальные проекты и цели ЕС отстают от плана?",
+          "queries": [
+            "green hydrogen projects cancelled delayed Europe cost 2025 2026",
+            "European Court of Auditors renewable hydrogen targets criticism"
+          ],
+          "primary": {
+            "query": "renewable hydrogen targets progress challenges",
+            "domains": [
+              "eca.europa.eu",
+              "acer.europa.eu",
+              "iea.org"
+            ]
+          }
+        }
+      ],
+      "preferred_source_types": [
+        "отчёты ACER о мониторинге водородных рынков и данные European Hydrogen Observatory",
+        "официальные документы и результаты аукционов Европейской комиссии, доклады Счётной палаты ЕС",
+        "отчёты IEA, IRENA и Объединённого исследовательского центра ЕС",
+        "рецензируемые научные статьи с моделированием стоимости водорода",
+        "аналитика независимых исследовательских центров (Agora Energiewende, Oxford Institute for Energy Studies)",
+        "отраслевые и консалтинговые прогнозы (Hydrogen Europe, BloombergNEF) с проверкой допущений"
+      ],
+      "key_metrics": [
+        {
+          "hypothesis": "Без субсидий зелёный водород в большинстве стран ЕС не достигнет паритета с серым до 2035 года",
+          "metric": "Приведённая стоимость обоих видов водорода по странам и годам, евро/кг"
+        },
+        {
+          "hypothesis": "В регионах с дешёвой солнечной и ветровой энергией паритет наступит раньше, чем в среднем по ЕС",
+          "metric": "Цена возобновляемой электроэнергии (евро/МВт·ч), загрузка электролизёров (часов в год) и стоимость водорода (евро/кг) по регионам"
+        },
+        {
+          "hypothesis": "Роста цены квот EU ETS самого по себе недостаточно для закрытия ценового разрыва к 2030 году",
+          "metric": "Пороговая и прогнозная цена CO2, евро/т, при разных ценах газа, евро/МВт·ч"
+        },
+        {
+          "hypothesis": "Капитальные затраты на электролизёры снижаются медленнее, чем предполагали прогнозы начала 2020-х годов",
+          "metric": "Фактические и прогнозные капитальные затраты на электролизные системы, евро/кВт, по годам публикации"
+        },
+        {
+          "hypothesis": "Субсидии и квоты позволяют отдельным проектам конкурировать с серым водородом раньше рыночного паритета",
+          "metric": "Премии на аукционах Водородного банка и ценовой разрыв, евро/кг"
+        }
+      ],
+      "potential_biases": [
+        "Производители электролизёров, водородные ассоциации и получатели субсидий заинтересованы в оптимистичных прогнозах, а поставщики газа и сторонники прямой электрификации могут подчёркивать высокие затраты",
+        "Расчёты стоимости несопоставимы из-за разных допущений о ставке капитала, загрузке, ценах электроэнергии, газа и CO2, включении сетевых тарифов, хранения и транспорта, а также разных ценовых годах",
+        "Понятия «зелёный», «возобновляемый (RFNBO)», «низкоуглеродный» и «голубой» водород могут смешиваться",
+        "Старые прогнозы, сделанные до энергетического кризиса и роста процентных ставок, могут занижать затраты, а цены газа кризисных лет — преувеличивать близость паритета",
+        "Рыночные цены водорода мало прозрачны, поэтому расчётную себестоимость легко принять за фактическую цену"
+      ]
+    }
+  }
+}
